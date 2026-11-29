@@ -77,7 +77,7 @@ type View = 'days' | 'months' | 'years';
   styles: `
     /* Figma 59674:30649 (Calendar=Simple/Range, 559x413). Banda de rango = neutral-200; velos negros: hover 10 %, foco 20 %. */
     :host { display: block; width: 559px; max-width: 100%; --cal-border: var(--rama-border-default); --cal-band: var(--rama-neutral-200);
-      --cal-sel-text: var(--rama-text-information); --cal-range-text: #232222; /* text/primary de Figma: sin token Rama equivalente */ }
+      --cal-sel-text: var(--rama-text-information); --cal-range-text: var(--rama-text-default-black); /* Figma: Text/Base/Default Black (antes #232222 del kit Material) */ }
     .cal { background: var(--rama-bg-default-white); border: 1px solid var(--cal-border); border-radius: 10px; /* 10px: sin token de radio */
       box-shadow: var(--rama-shadow-large); overflow: hidden; font-family: var(--rama-font); container-type: inline-size; }
     /* Panel de fechas: 336px en Figma (5 semanas) menos los 2px del borde exterior, que Figma dibuja hacia adentro → 413px en total. Crece si el mes ocupa 6. */

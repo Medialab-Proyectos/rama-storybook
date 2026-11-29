@@ -144,6 +144,7 @@ class IconGallery {
 
 const meta: Meta<RamaIcon> = {
   title: 'Fundamentos/Íconos',
+  tags: ['!autodocs'],
   component: RamaIcon,
   decorators: [moduleMetadata({ imports: [RamaIcon, IconGallery] })],
   parameters: { layout: 'padded' },

@@ -30,14 +30,14 @@ export const TABLE_BUTTON_ICONS: Record<TableButtonType, string> = {
       display: inline-flex; align-items: center; justify-content: center; gap: var(--rama-space-8);
       height: 36px; min-width: 36px; padding: var(--rama-space-8); border: 0; border-radius: var(--rama-radius-small);
       font: var(--rama-weight-bold) 14px/16px var(--rama-font); white-space: nowrap; cursor: pointer;
-      background-color: var(--tb-bg); color: var(--tb-fg); transition: background-color .15s;
+      background-color: var(--tb-bg); color: var(--tb-fg); transition: background-color .15s, box-shadow .15s;
     }
-    /* Hover en Figma: velo blanco del 10 % sobre el fondo del tipo. */
-    .tbtn:hover, :host(.is-hover) .tbtn { background-image: linear-gradient(var(--rama-white-10), var(--rama-white-10)); }
-    .tbtn:active, :host(.is-pressed) .tbtn { background-color: var(--tb-pressed); background-image: none; }
+    /* Hover en Figma: fondo 100 del tipo (el mismo de Pressed) y borde interior de 1px en el color del texto. */
+    .tbtn:hover, :host(.is-hover) .tbtn { background-color: var(--tb-pressed); box-shadow: inset 0 0 0 var(--rama-border-width-thin) var(--tb-fg); }
+    .tbtn:active, :host(.is-pressed) .tbtn { background-color: var(--tb-pressed); box-shadow: none; }
     .tbtn:focus-visible { outline: none; box-shadow: var(--rama-focus-ring); }
     /* Disabled (sin variante en Figma): completado con tokens. */
-    .tbtn:disabled, .tbtn:disabled:hover { cursor: not-allowed; background: var(--rama-bg-subtle); background-image: none; color: var(--rama-text-disabled); }
+    .tbtn:disabled, .tbtn:disabled:hover { cursor: not-allowed; background: var(--rama-bg-subtle); box-shadow: none; color: var(--rama-text-disabled); }
 
     .primary { --tb-bg: var(--rama-primary-50); --tb-fg: var(--rama-text-primary); --tb-pressed: var(--rama-primary-100); }
     .search { --tb-bg: var(--rama-purple-50); --tb-fg: var(--rama-purple-700); --tb-pressed: var(--rama-purple-100); }

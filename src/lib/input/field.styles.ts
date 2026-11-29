@@ -33,7 +33,8 @@ export const FIELD_STYLES = `
   }
   .box:focus-within, :host(.is-focus) .box { border-color: var(--rama-border-primary); box-shadow: var(--rama-focus-ring); }
   :host(.has-error) .box { border-color: var(--rama-border-error-emphasis); box-shadow: none; }
-  :host(.is-disabled) .box { background: var(--rama-bg-subtle); border-color: var(--rama-border-disabled); box-shadow: none; cursor: not-allowed; color: var(--rama-text-disabled); }
+  /* Disabled (Figma): fondo Background/Base/Disabled y sin borde; Text Area agrega Border/Base/Disabled. */
+  :host(.is-disabled) .box { background: var(--rama-bg-disabled); border-color: transparent; box-shadow: none; cursor: not-allowed; color: var(--rama-text-disabled); }
   .control {
     flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0;
     font: var(--rama-weight-regular) 16px/normal var(--rama-font); color: var(--rama-text-default-black);
@@ -56,10 +57,12 @@ export const FIELD_STYLES = `
   :host(.size-small) .box { min-height: 44px; padding: 0 var(--rama-space-12); }
   :host(.size-small) .control { font-size: 14px; line-height: 16px; }
   :host(.size-small) .lower { font-size: 12px; line-height: 16px; }
+  /* Size=XSmall (solo Input Text): igual que Small con caja de 36px. */
+  :host(.size-xsmall) .box { min-height: 36px; }
 `;
 
-/** Tamaños de los campos Rama (Figma: Size=Medium · Size=Small). */
-export type FieldSize = 'medium' | 'small';
+/** Tamaños de los campos Rama (Figma: Size=Medium · Size=Small · Size=XSmall, este último solo en Input Text). */
+export type FieldSize = 'medium' | 'small' | 'xsmall';
 
 let nextId = 0;
 export const uniqueFieldId = (prefix: string) => `${prefix}-${++nextId}`;

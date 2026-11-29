@@ -101,8 +101,7 @@
               "src/styles.scss",
               ".storybook/doc.css"
             ],
-            "tsConfig": ".storybook/tsconfig.json",
-            "compodoc": false
+            "tsConfig": ".storybook/tsconfig.json"
           }
         },
         "build-storybook": {
@@ -115,8 +114,7 @@
               "src/styles.scss",
               ".storybook/doc.css"
             ],
-            "tsConfig": ".storybook/tsconfig.json",
-            "compodoc": false
+            "tsConfig": ".storybook/tsconfig.json"
           }
         }
       }

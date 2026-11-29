@@ -11,7 +11,7 @@ export type CardSize = 'small' | 'large';
  * Las acciones (botón "Agregar" + ícono) se proyectan con el atributo `card-actions`.
  * Con `interactive` la tarjeta es enfocable y tiene hover/focus; `disabled` la deshabilita.
  * Figma rotula Hover/Focus/Disabled pero no los dibuja: se completaron con tokens
- * (sombra small + borde primario, `--rama-focus-ring`, bg-subtle/border-disabled/text-disabled).
+ * (sombra small + borde primario, `--rama-focus-ring`, bg-disabled/border-disabled/text-disabled).
  */
 @Component({
   selector: 'rama-card',
@@ -54,7 +54,7 @@ export type CardSize = 'small' | 'large';
     :host(.interactive:hover), :host(.is-hover) { box-shadow: var(--rama-shadow-small); border-color: var(--rama-border-primary); }
     :host(.interactive:focus-visible), :host(.is-focus) { outline: none; box-shadow: var(--rama-focus-ring); border-color: var(--rama-border-primary); }
     :host(.disabled) {
-      cursor: not-allowed; box-shadow: none; background: var(--rama-bg-subtle);
+      cursor: not-allowed; box-shadow: none; background: var(--rama-bg-disabled);
       border-color: var(--rama-border-disabled); color: var(--rama-text-disabled);
     }
     :host(.disabled) .slot { filter: grayscale(1); opacity: .6; }

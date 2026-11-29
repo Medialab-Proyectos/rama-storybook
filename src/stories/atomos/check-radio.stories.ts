@@ -13,6 +13,8 @@ const states = [
 
 const meta: Meta = {
   title: 'Átomos/Checkbox y Radio',
+  component: RamaCheckbox,
+  subcomponents: { RamaRadio: RamaRadio, RamaRadioGroup: RamaRadioGroup },
   decorators: [moduleMetadata({ imports: [RamaCheckbox, RamaRadio, RamaRadioGroup, FormsModule] })],
   parameters: { layout: 'padded' },
 };

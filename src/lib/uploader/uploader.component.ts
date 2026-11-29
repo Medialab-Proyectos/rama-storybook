@@ -76,7 +76,7 @@ let nextId = 0;
     .drop.dragging { background: var(--rama-primary-50); border-style: dashed; }
     .drop.has-error { border-color: var(--rama-border-error-emphasis); }
     /* Disabled: fondo blanco, borde #EAECF0; título y ayuda conservan su color. */
-    .drop.disabled { background: var(--rama-bg-default-white); border-color: var(--rama-border-default); }
+    .drop.disabled { background: var(--rama-bg-default-white); border-color: var(--rama-border-inset); }
     /* Figma: título en neutral-600 (#4D4D56); solo con documentos ya cargados pasa a muted. */
     .title { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--rama-weight-bold); color: var(--rama-neutral-600); }
     .drop.loaded .title { color: var(--rama-text-muted); }
@@ -87,7 +87,7 @@ let nextId = 0;
     .drop-btn, .drop-link { width: 164px; box-sizing: border-box; border-radius: var(--rama-radius-small); font: var(--rama-weight-bold) 12px/20px var(--rama-font); cursor: pointer; }
     .drop-btn { padding: var(--rama-space-8) var(--rama-space-16); background: var(--rama-bg-default-white);
       border: var(--rama-border-width-thin) solid var(--rama-border-primary); color: var(--rama-text-primary); }
-    .drop-btn:disabled { border-color: var(--rama-border-default); color: var(--rama-text-disabled); cursor: not-allowed; }
+    .drop-btn:disabled { border-color: var(--rama-text-subtle); color: var(--rama-text-subtle); cursor: not-allowed; }
     /* Segundo botón: enlace de texto 12/20 regular (Figma secondButton 12017:15251). */
     .drop-link { padding: var(--rama-space-10) var(--rama-space-16); border: 0; background: transparent; color: var(--rama-text-primary); font-weight: var(--rama-weight-regular); }
     .drop-link:disabled { color: var(--rama-text-disabled); cursor: not-allowed; }

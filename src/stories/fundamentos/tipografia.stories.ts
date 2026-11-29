@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { fontWeights, letterSpacings, responsiveText, textStyles } from '../../tokens/tokens';
+import { fontWeights, letterSpacings, responsiveText, responsiveTextTablet, textStyles } from '../../tokens/tokens';
 
 const weights = Object.entries(fontWeights).filter(([k]) => k !== 'heavy').map(([name, value]) => ({ name, value }));
 
 const meta: Meta = {
   title: 'Fundamentos/Tipografía',
+  tags: ['!autodocs'],
   parameters: { layout: 'padded' },
   argTypes: {
     weight: { control: 'select', options: weights.map(w => w.name) },
@@ -59,6 +60,27 @@ export const Pesos: StoryObj<Args> = {
   }),
 };
 
+export const ResponsiveTablet: StoryObj<Args> = {
+  name: 'Responsive (tablet ≤ 1280px)',
+  render: (args) => ({
+    props: { ...args, rows: responsiveTextTablet },
+    template: `
+      <div class="sb-doc">
+        <h2>Tamaños en tablet</h2>
+        <p class="sb-lead">Colección <b>Responsive</b>, modo Tablet. Las clases <code>.rama-*</code> cambian a estos tamaños con un media query de 1280px; por debajo de 440px aplican los de móvil.</p>
+        <table class="sb-table">
+          <thead><tr><th style="width:200px">Estilo</th><th style="width:150px">Tamaño / interlineado</th><th>Muestra</th></tr></thead>
+          <tbody>
+            @for (r of rows; track r.label) {
+              <tr><td><b>{{ r.label }}</b></td><td>{{ r.size }}px / {{ r.lineHeight }}px</td>
+                <td><span [style.font-size.px]="r.size" [style.line-height.px]="r.lineHeight">{{ sample }}</span></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>`,
+  }),
+};
+
 export const Responsive: StoryObj<Args> = {
   name: 'Responsive (móvil ≤ 440px)',
   render: (args) => ({
@@ -66,7 +88,7 @@ export const Responsive: StoryObj<Args> = {
     template: `
       <div class="sb-doc">
         <h2>Tamaños en móvil</h2>
-        <p class="sb-lead">Colección <b>Responsive</b> (device size 440). Las clases <code>.rama-*</code> cambian a estos tamaños con un media query de 440px.</p>
+        <p class="sb-lead">Colección <b>Responsive</b>, modo Mobile (device size 440). Las clases <code>.rama-*</code> cambian a estos tamaños con un media query de 440px.</p>
         <table class="sb-table">
           <thead><tr><th style="width:200px">Estilo</th><th style="width:150px">Tamaño / interlineado</th><th>Muestra</th></tr></thead>
           <tbody>

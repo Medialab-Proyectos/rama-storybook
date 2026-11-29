@@ -29,7 +29,7 @@ export function passwordStrength(value: string): PasswordStrength | null {
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RamaInput), multi: true }],
   host: {
-    '[class.has-error]': '!!error()', '[class.is-disabled]': 'isDisabled()', '[class.size-small]': "size() === 'small'", '[class.is-filled]': '!!value()',
+    '[class.has-error]': '!!error()', '[class.is-disabled]': 'isDisabled()', '[class.size-small]': "size() === 'small' || size() === 'xsmall'", '[class.size-xsmall]': "size() === 'xsmall'", '[class.is-filled]': '!!value()',
     '[class.label-primary]': "labelColor() === 'primary'", '[class.label-secondary]': "labelColor() === 'secondary'",
   },
   template: `

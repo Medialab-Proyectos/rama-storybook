@@ -75,6 +75,7 @@ type Args = { selectable: boolean; expandable: boolean; pageSize: number };
 
 const meta: Meta<Args> = {
   title: 'Organismos/Table',
+  component: RamaTable,
   decorators: [moduleMetadata({ imports: [RamaTable, RamaTableButton, RamaPercentage] })],
   parameters: { layout: 'padded' },
   argTypes: { pageSize: { control: { type: 'number', min: 0, max: 10 } } },

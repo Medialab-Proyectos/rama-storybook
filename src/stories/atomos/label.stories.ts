@@ -5,6 +5,7 @@ import { RamaInput } from '../../lib/input/input.component';
 
 const meta: Meta = {
   title: 'Átomos/Label',
+  component: RamaLabel,
   decorators: [moduleMetadata({ imports: [RamaLabel, RamaInput] })],
   parameters: { layout: 'padded' },
 };

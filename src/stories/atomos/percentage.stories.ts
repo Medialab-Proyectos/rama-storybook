@@ -4,6 +4,7 @@ import { RamaPercentage } from '../../lib/table/percentage.component';
 
 const meta: Meta = {
   title: 'Átomos/Porcentaje',
+  component: RamaPercentage,
   decorators: [moduleMetadata({ imports: [RamaPercentage] })],
   parameters: { layout: 'padded' },
 };

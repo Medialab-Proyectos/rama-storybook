@@ -4,6 +4,7 @@ import { RamaTableButton } from '../../lib/table/table-button.component';
 
 const meta: Meta = {
   title: 'Átomos/Table button',
+  component: RamaTableButton,
   decorators: [moduleMetadata({ imports: [RamaTableButton] })],
   parameters: { layout: 'padded' },
 };

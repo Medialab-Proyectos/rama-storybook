@@ -97,8 +97,10 @@ export type { QuickEntryGroup } from '../sidebar/nav-data';
     .menu { display: flex; padding: var(--rama-space-12); border: 0; border-radius: var(--rama-radius-small); background: none; color: var(--rama-text-default-black); }
     .home { display: flex; padding: var(--rama-space-8); border: var(--rama-border-width-thin) solid var(--rama-border-default); border-radius: var(--rama-radius-small);
       background: var(--rama-bg-default-white); color: var(--rama-text-default-black); }
-    /* "Entradas rapidas": fondo primary-surface, texto 14/16 bold primary-on-fill */
-    .quick { display: inline-flex; align-items: center; gap: var(--rama-space-8); padding: var(--rama-space-8) var(--rama-space-12); border: 0;
+    /* "Entradas rapidas": fondo primary-surface, borde Border/Semantic/Primary 2, texto 14/16 bold primary-on-fill.
+       El borde va por dentro (como en Figma): el relleno descuenta 1px para mantener 36px de alto. */
+    .quick { display: inline-flex; align-items: center; gap: var(--rama-space-8); padding: calc(var(--rama-space-8) - 1px) calc(var(--rama-space-12) - 1px);
+      border: var(--rama-border-width-thin) solid var(--rama-border-primary-2);
       border-radius: var(--rama-radius-small); background: var(--rama-primary-surface); color: var(--rama-primary-on-fill);
       font: var(--rama-weight-bold) 14px/16px var(--rama-font); white-space: nowrap; }
     .quick.open .caret { transform: rotate(180deg); }

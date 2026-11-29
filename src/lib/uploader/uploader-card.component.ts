@@ -9,7 +9,7 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
 /**
  * Uploader card Rama (Figma: 22 Uploaders · "Uploader card", 606×195). Una sola plantilla por tarjeta:
  * - `default`: ícono add-circle, título y formato; clic o arrastrar para elegir el archivo.
- * - `disabled`: gris (#F9F9F9 / borde #A0A9B4), sin interacción.
+ * - `disabled`: fondo Background/Disabled y borde Border/Inset, sin interacción.
  * - `loading`: "Subiendo tu documento..." con spinner.
  * - `analysis`: "Haciendo los cálculos anuales..." + avance ("100 de 120").
  * - `success`: borde verde, botones Reemplazar archivo / Consultar documento / Reporte general
@@ -70,10 +70,10 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
     }
   `,
   styles: `
-    /* Figma usa colores del kit Flowkit (#0092ED, #FD7575, #FC5555); se usan los tokens Rama más cercanos
-       para que la tarjeta siga la paleta y cambie con el tema. */
+    /* Figma "Uploader/Dropezone" (59925:72992): acento Primary 2 (Primary/550), error e inválido con
+       Border/Semantic/Warning Emphasis 2 (rojo error) y texto inválido en Background/Semantic/Error/Fill. */
     :host {
-      --uc-accent: var(--rama-primary-600); --uc-error-border: var(--rama-red-300); --uc-error-msg: var(--rama-red-400);
+      --uc-accent: var(--rama-border-primary-2); --uc-error-border: var(--rama-border-error-emphasis); --uc-error-msg: var(--rama-error-fill);
       display: flex; flex-direction: column; gap: var(--rama-space-8); width: 100%; max-width: 606px; font-family: var(--rama-font);
     }
     .card {
@@ -85,9 +85,9 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
     }
     .card[role='button'] { cursor: pointer; }
     .card[role='button']:focus-visible { box-shadow: var(--rama-focus-ring); }
-    /* Hover y arrastre no están en Figma: se completan con tokens. */
+    /* Hover no está en Figma: se completa con tokens. Arrastre = estado Focus de Figma: fondo Primary/Selected y borde punteado 8/8. */
     .card[role='button']:hover { background: var(--rama-bg-subtle); }
-    .card.dragging { background: var(--rama-primary-50); border-style: dashed; }
+    .card.dragging { background: var(--rama-primary-selected); border-style: dashed; }
     .btn.filled:hover { background: var(--rama-primary-700); border-color: var(--rama-primary-700); }
     .btn.outlined:hover, .btn.error-btn:hover { background: var(--rama-bg-inset); }
     .bg { position: absolute; left: 50%; top: -309px; width: 992px; height: 992px; transform: translateX(-50%); pointer-events: none; }
@@ -99,7 +99,7 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
     .hint { margin: 0; font-size: 14px; line-height: 20px; font-weight: var(--rama-weight-medium); color: var(--rama-text-muted); }
     .add { color: var(--uc-accent); }
     .status { display: flex; align-items: center; justify-content: center; gap: var(--rama-space-8); height: 22px; margin: 0; padding: 1px 12px;
-      font-size: 14px; line-height: 20px; font-weight: var(--rama-weight-bold); color: var(--uc-accent); }
+      font-size: 14px; line-height: 20px; font-weight: var(--rama-weight-bold); color: var(--rama-text-primary-2); /* Figma 6.2 animación de carga: Text/Semantic/Primary -2 */ }
     .spin { transform: rotate(180deg); animation: uc-spin 1s linear infinite; }
     @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
     @keyframes uc-spin { from { transform: rotate(180deg); } to { transform: rotate(540deg); } }
@@ -114,7 +114,7 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
     .btn.outlined { height: 36px; background: var(--rama-bg-default-white); color: var(--uc-accent); font-weight: var(--rama-weight-regular); }
 
     /* Estados */
-    .card.disabled { padding: var(--rama-space-32) var(--rama-space-16); background: var(--rama-neutral-100); border-color: var(--rama-text-subtle); }
+    .card.disabled { padding: var(--rama-space-32) var(--rama-space-16); background: var(--rama-bg-disabled); border-color: var(--rama-border-inset); }
     .card.disabled .title, .card.disabled .hint, .card.disabled .add { color: var(--rama-text-subtle); }
     .card.success { border-color: var(--rama-text-success); }
     .card.error { border-color: var(--uc-error-border); }

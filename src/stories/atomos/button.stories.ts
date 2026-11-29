@@ -3,6 +3,7 @@ import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaButton } from '../../lib/button/button.component';
 
 const variants = ['filled', 'outlined', 'ghost'];
+const tones = ['primary', 'secondary'];
 const sizes = ['xs', 'small', 'medium', 'large', 'xl'];
 const states = [
   { label: 'Default', cls: '', disabled: false },
@@ -21,40 +22,44 @@ const meta: Meta<Args> = {
   parameters: { layout: 'padded' },
   argTypes: {
     variant: { control: 'inline-radio', options: variants },
+    tone: { control: 'inline-radio', options: tones, description: 'Figma «Focus»: primary = Principal 2 (550); secondary = relleno Primary/300.' },
     size: { control: 'inline-radio', options: sizes },
     leadIcon: { control: 'select', options: [undefined, 'info-circle', 'dot', 'plus', 'download', 'search'] },
     trailIcon: { control: 'select', options: [undefined, 'arrow-down', 'dot', 'chevron-right'] },
   },
-  args: { label: 'Click to action', variant: 'filled', size: 'medium', disabled: false, leadIcon: 'info-circle', trailIcon: 'arrow-down' },
+  args: { label: 'Click to action', variant: 'filled', tone: 'primary', size: 'medium', disabled: false, leadIcon: 'info-circle', trailIcon: 'arrow-down' },
 };
 export default meta;
 
 export const Playground: StoryObj<Args> = {
   render: (args) => ({
     props: args,
-    template: `<rama-button [variant]="variant" [size]="size" [disabled]="disabled" [leadIcon]="leadIcon" [trailIcon]="trailIcon">{{ label }}</rama-button>`,
+    template: `<rama-button [variant]="variant" [tone]="tone" [size]="size" [disabled]="disabled" [leadIcon]="leadIcon" [trailIcon]="trailIcon">{{ label }}</rama-button>`,
   }),
 };
 
 export const Estados: StoryObj<Args> = {
   name: 'Tipos × estados',
   render: (args) => ({
-    props: { ...args, variants, states },
+    props: { ...args, variants, states, tones },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Filled para la acción principal, Outlined para la secundaria y Ghost para acciones terciarias o dentro de tablas. Hover, Pressed y Focus salen solos con el mouse y el teclado; aquí se muestran fijos.</p>
+        <p class="sb-lead">Filled para la acción principal, Outlined para la secundaria y Ghost para acciones terciarias o dentro de tablas. Hover, Pressed y Focus salen solos con el mouse y el teclado; aquí se muestran fijos. Cada tipo tiene dos tonos (en Figma, propiedad «Focus»): <b>primary</b> usa Principal 2 (Primary/550) y <b>secondary</b> el relleno Primary/300 con texto y borde Primary/400. En hover, Filled y Outlined quedan rellenos con blanco al 20 % encima.</p>
+        @for (t of tones; track t) {
+        <h3 style="margin:16px 0 8px">tone = {{ t }}</h3>
         <table class="sb-table" style="width:auto">
           <thead><tr><th></th>@for (s of states; track s.label) { <th>{{ s.label }}</th> }</tr></thead>
           <tbody>
             @for (v of variants; track v) {
               <tr><td><b>{{ v }}</b></td>
                 @for (s of states; track s.label) {
-                  <td><rama-button [class]="s.cls" [variant]="v" [size]="size" [disabled]="s.disabled" leadIcon="info-circle" trailIcon="arrow-down">{{ label }}</rama-button></td>
+                  <td><rama-button [class]="s.cls" [variant]="v" [tone]="t" [size]="size" [disabled]="s.disabled" leadIcon="info-circle" trailIcon="arrow-down">{{ label }}</rama-button></td>
                 }
               </tr>
             }
           </tbody>
         </table>
+        }
       </div>`,
   }),
 };

@@ -191,12 +191,15 @@ interface SearchGroup { path: string; module: string; section: string; links: Na
     .quick { display: flex; flex-direction: column; gap: var(--rama-space-12); align-items: flex-start; }
     /* .Link menu con ícono: 14/16 semibold información + share 20; hover en primary */
     .link-ic { display: inline-flex; align-items: center; gap: var(--rama-space-8); font: var(--rama-weight-semibold) 14px/16px var(--rama-font); color: var(--rama-text-information); cursor: pointer; }
-    .link-ic:hover { color: var(--rama-text-primary); }
+    /* Hover de .Link menu: color primario y desplazamiento a la derecha (12px; 16px con ícono). */
+    .link-ic, .link { transition: color .15s ease, transform .15s ease; }
+    .link-ic:hover { color: var(--rama-text-primary); transform: translateX(16px); }
     .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rama-space-24); }
     .col { display: flex; flex-direction: column; gap: var(--rama-space-12); align-items: flex-start; }
     .col-title { margin: 0; font: var(--rama-weight-semibold) 14px/16px var(--rama-font); color: var(--rama-text-subtle); }
     .link { font: var(--rama-weight-semibold) 14px/16px var(--rama-font); color: var(--rama-text-default-black); cursor: pointer; }
-    .link:hover { color: var(--rama-text-primary); }
+    .link:hover { color: var(--rama-text-primary); transform: translateX(12px); }
+    @media (prefers-reduced-motion: reduce) { .link-ic, .link { transition: none; } }
     /* Help center: fondo neutral-100, radio 17, relleno 16; tarjetas con imagen redonda de 60 */
     .help { display: flex; flex-direction: column; gap: var(--rama-space-24); padding: var(--rama-space-16); border-radius: 17px; background: var(--rama-neutral-100); }
     .help-title { margin: 0; font: var(--rama-weight-semibold) 14px/16px var(--rama-font); color: var(--rama-text-information); }

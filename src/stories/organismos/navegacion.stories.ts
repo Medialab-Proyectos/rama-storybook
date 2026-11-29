@@ -5,6 +5,8 @@ import { RamaTopbar } from '../../lib/topbar/topbar.component';
 
 const meta: Meta = {
   title: 'Organismos/Menú y Sidebar',
+  component: RamaSidebar,
+  subcomponents: { RamaTopbar: RamaTopbar },
   decorators: [moduleMetadata({ imports: [RamaTopbar, RamaSidebar] })],
   parameters: { layout: 'fullscreen' },
 };

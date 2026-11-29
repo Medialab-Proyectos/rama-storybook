@@ -4,8 +4,8 @@
 .rama-h3 { font: 400 60px/68px var(--rama-font); }
 .rama-h4 { font: 400 48px/52px var(--rama-font); }
 .rama-s1 { font: 400 36px/40px var(--rama-font); }
-.rama-s2 { font: 400 30px/36px var(--rama-font); }
-.rama-b1 { font: 400 24px/28.8px var(--rama-font); }
+.rama-s2 { font: 400 30px/32px var(--rama-font); }
+.rama-b1 { font: 400 24px/28px var(--rama-font); }
 .rama-overline { font: 400 20px/24px var(--rama-font); }
 .rama-btn1 { font: 400 18px/28px var(--rama-font); }
 .rama-b2 { font: 400 16px/20px var(--rama-font); }
@@ -19,6 +19,20 @@
 .rama-w-semibold { font-weight: var(--rama-weight-semibold); }
 .rama-w-bold { font-weight: var(--rama-weight-bold); }
 
+/* Tablet (colección Responsive, modo Tablet). */
+@media (max-width: 1280px) {
+  .rama-h1 { font-size: 64px; line-height: 72px; }
+  .rama-h2 { font-size: 56px; line-height: 64px; }
+  .rama-h3 { font-size: 48px; line-height: 56px; }
+  .rama-h4 { font-size: 40px; line-height: 48px; }
+  .rama-s1 { font-size: 32px; line-height: 36px; }
+  .rama-s2 { font-size: 28px; line-height: 32px; }
+  .rama-b1 { font-size: 22px; line-height: 28px; }
+  .rama-overline { font-size: 18px; line-height: 24px; }
+  .rama-btn1 { font-size: 16px; line-height: 24px; }
+}
+
+/* Móvil (colección Responsive, modo Mobile). */
 @media (max-width: 440px) {
   .rama-h1 { font-size: 44px; line-height: 52px; }
   .rama-h2 { font-size: 40px; line-height: 48px; }

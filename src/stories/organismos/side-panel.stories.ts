@@ -331,7 +331,7 @@ export const JuntoAlDashboard: StoryObj<RamaSidePanel> = {
       'Desde 1280px el dashboard se angosta; por debajo el panel queda encima; por debajo de 768px es una hoja a pantalla completa.',
       'Nivel 1 = listado de la responsabilidad (título + ⤢ + ✕); nivel 2 = documento ("← listado" + ‹ › + ⤢ + ✕). Esc cierra y el foco vuelve a la fila (`returnFocus`).',
       'El aviso al guardar es la alerta compacta existente (`rama-alert variant="compact"`) posicionada como aviso flotante (4 s, se pausa con hover/foco).',
-      '```html\n<main [style.margin-right.px]="reserva()">…</main>\n<rama-side-panel mode="docked" [(open)]="open" panelWidth="m" [expandable]="true" [(expanded)]="ampliado"\n  [returnFocus]="fila" (dockedWidth)="reserva.set($event)" … />\n```',
+      '```html\n<main [style.margin-right.px]="reserva()">…</main>\n<rama-side-panel mode="docked" [(open)]="open" panelWidth="revo" [expandable]="true" [(expanded)]="ampliado"\n  [returnFocus]="fila" (dockedWidth)="reserva.set($event)" … />\n```',
     ].join('\n\n') } },
   },
   render: () => ({
@@ -369,7 +369,7 @@ export const JuntoAlDashboard: StoryObj<RamaSidePanel> = {
         </rama-card>
       </div>
 
-      <rama-side-panel mode="docked" [(open)]="open" panelWidth="m" [expandable]="true" [(expanded)]="ampliado"
+      <rama-side-panel mode="docked" [(open)]="open" panelWidth="revo" [expandable]="true" [(expanded)]="ampliado"
         [returnFocus]="fila()" (dockedWidth)="reserva.set($event)" (closed)="cerrado()"
         [title]="nivel() === 2 ? (registro()?.titulo ?? '') : (sel()?.nombre ?? '')"
         [backLabel]="nivel() === 2 ? sel()?.nombre : undefined" (back)="volver()"
@@ -382,33 +382,38 @@ export const JuntoAlDashboard: StoryObj<RamaSidePanel> = {
 };
 
 export const AnchosSML: StoryObj<RamaSidePanel> = {
-  name: 'Anchos S / M / L',
-  parameters: { docs: { description: { story: '`panelWidth`: **S 458px** (detalle solo lectura), **M 720px** (formulario de una entidad), **L 960px** (entrega de turno, bandejas). Gana sobre `width` (que sigue funcionando). **En REVO todas las responsabilidades usan el mismo ancho, M (720px), por consistencia; para contenido más ancho se usa Ampliar.** Con `expandable` + `expanded` el panel ocupa todo el ancho disponible. Sin token de tamaño en Rama: los px están documentados en el componente. Los botones abren cada ancho en modo `docked`.' } } },
+  name: 'Anchos Small / Medium / Large / REVO',
+  parameters: { docs: { description: { story: '`panelWidth` sigue el Figma "Panel lateral": **small 390px**, **medium 436px** y **large 900px**, más **revo 720px**. **En REVO todas las responsabilidades usan el mismo ancho, `revo` (720px), por consistencia; para contenido más ancho se usa Ampliar.** `s`, `m` y `l` siguen funcionando como alias (s → small, m → revo, l → large). Gana sobre `width`. Con `expandable` + `expanded` el panel ocupa todo el ancho disponible. Sin token de tamaño en Rama: los px están documentados en el componente. Los botones abren cada ancho en modo `docked`.' } } },
   render: () => {
     const open = signal(false);
-    const ancho = signal<SidePanelWidth>('s');
+    const anchos: Record<string, string> = { small: '390 px', medium: '436 px', large: '900 px', revo: '720 px' };
+    const ancho = signal<SidePanelWidth>('small');
     return {
-      props: { open, ancho, ampliado: signal(false), abrir: (w: SidePanelWidth) => { ancho.set(w); open.set(true); } },
+      props: { open, ancho, anchos, ampliado: signal(false), abrir: (w: SidePanelWidth) => { ancho.set(w); open.set(true); } },
       template: `
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px">
-          <rama-button variant="outlined" (click)="abrir('s')">Abrir S (458)</rama-button>
-          <rama-button variant="outlined" (click)="abrir('m')">Abrir M (720)</rama-button>
-          <rama-button variant="outlined" (click)="abrir('l')">Abrir L (960)</rama-button>
+          <rama-button variant="outlined" (click)="abrir('small')">Abrir Small (390)</rama-button>
+          <rama-button variant="outlined" (click)="abrir('medium')">Abrir Medium (436)</rama-button>
+          <rama-button variant="outlined" (click)="abrir('large')">Abrir Large (900)</rama-button>
+          <rama-button variant="outlined" (click)="abrir('revo')">Abrir REVO (720)</rama-button>
         </div>
         <div style="display:flex;flex-direction:column;gap:32px;align-items:flex-start">
-          <rama-side-panel mode="inline" size="small" panelWidth="s" [open]="true" [closable]="false" title="S · Cumplimiento de rondas del turno" description="Detalle de solo lectura (KPI).">
+          <rama-side-panel mode="inline" size="small" panelWidth="small" [open]="true" [closable]="false" title="Small · Cumplimiento de rondas del turno" description="Detalle de solo lectura (KPI).">
             <rama-panel-field label="Cumplimiento">92 % · 11 de 12 rondas</rama-panel-field>
           </rama-side-panel>
-          <rama-side-panel mode="inline" size="small" panelWidth="m" [open]="true" [closable]="false" title="M · Registro de contención primaria" description="Formulario de una entidad.">
+          <rama-side-panel mode="inline" size="small" panelWidth="medium" [open]="true" [closable]="false" title="Medium · Documentos" description="Carga y revisión de documentos.">
+            <rama-panel-field label="Documento">Acta de aprobación · PDF</rama-panel-field>
+          </rama-side-panel>
+          <rama-side-panel mode="inline" size="small" panelWidth="revo" [open]="true" [closable]="false" title="REVO · Registro de contención primaria" description="Ancho de todas las responsabilidades de REVO.">
             <rama-panel-field label="Registro">Fuga en válvula V-301 · Área 3.2</rama-panel-field>
           </rama-side-panel>
-          <rama-side-panel mode="inline" size="small" panelWidth="l" [open]="true" [closable]="false" title="L · Entrega de turno por documentar" description="Entrega de turno y bandejas (lista + detalle).">
+          <rama-side-panel mode="inline" size="small" panelWidth="large" [open]="true" [closable]="false" title="Large · Entrega de turno por documentar" description="Entrega de turno y bandejas (lista + detalle).">
             <rama-panel-field label="Puesto de trabajo">Operador-Seccion Crudos EC2 · Turno A8 06-14</rama-panel-field>
           </rama-side-panel>
         </div>
         <rama-side-panel mode="docked" [(open)]="open" [panelWidth]="ancho()" [expandable]="true" [(expanded)]="ampliado"
-          [title]="'Panel ' + ancho().toUpperCase()" description="Panel sin fondo: la página sigue activa.">
-          <rama-panel-field label="Ancho">{{ ampliado() ? 'Ampliado: todo el ancho' : (ancho() === 's' ? '458 px' : ancho() === 'm' ? '720 px' : '960 px') }}</rama-panel-field>
+          [title]="'Panel ' + ancho()" description="Panel sin fondo: la página sigue activa.">
+          <rama-panel-field label="Ancho">{{ ampliado() ? 'Ampliado: todo el ancho' : anchos[ancho()] }}</rama-panel-field>
         </rama-side-panel>`,
     };
   },

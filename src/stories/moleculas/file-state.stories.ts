@@ -4,6 +4,7 @@ import { RamaFileState } from '../../lib/uploader/file-state.component';
 
 const meta: Meta = {
   title: 'Moléculas/File state',
+  component: RamaFileState,
   decorators: [moduleMetadata({ imports: [RamaFileState] })],
   parameters: { layout: 'padded' },
 };

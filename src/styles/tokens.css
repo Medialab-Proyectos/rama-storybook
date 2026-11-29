@@ -6,6 +6,7 @@
   --rama-primary-300: #46c2ed;
   --rama-primary-400: #04b5eb;
   --rama-primary-500: #00a8e9;
+  --rama-primary-550: #0092ed;
   --rama-primary-600: #009adb;
   --rama-primary-700: #0088c8;
   --rama-primary-800: #0077b4;
@@ -47,6 +48,7 @@
   --rama-blue-200: #b9dcff;
   --rama-blue-300: #91d0ff;
   --rama-blue-400: #5fb6f5;
+  --rama-blue-450: #0099ff;
   --rama-blue-500: #2e95d6;
   --rama-blue-600: #0073b8;
   --rama-blue-700: #00527c;
@@ -132,6 +134,7 @@
   --rama-text-contrast-black: #16161966;
   --rama-text-contrast-white: #ffffff66;
   --rama-text-primary: #04b5eb;
+  --rama-text-primary-2: #0092ed;
   --rama-text-information: #00527c;
   --rama-text-success: #0c5132;
   --rama-text-caution: #4f4700;
@@ -143,6 +146,7 @@
   --rama-bg-inverse: #303030;
   --rama-bg-inset: #f1f1f1;
   --rama-bg-subtle: #f6f8fa;
+  --rama-bg-disabled: #f2f4f7;
   --rama-neutro-surface: #ffffff;
   --rama-neutro-fill: #f3f3f3;
   --rama-neutro-on-fill: #ebebeb;
@@ -163,6 +167,7 @@
   --rama-error-on-fill: #290500;
   --rama-primary-surface: #b0e5f7;
   --rama-primary-fill: #46c2ed;
+  --rama-primary-fill-2: #0092ed;
   --rama-primary-on-fill: #005794;
   --rama-primary-selected: #eaf4ff;
   --rama-border-default: #eaecf0;
@@ -170,6 +175,7 @@
   --rama-border-disabled: #eaecf0;
   --rama-border-muted: #27272d;
   --rama-border-primary: #04b5eb;
+  --rama-border-primary-2: #0092ed;
   --rama-border-primary-emphasis: #005794;
   --rama-border-info: #91d0ff;
   --rama-border-info-emphasis: #002133;
@@ -241,6 +247,18 @@
   --rama-shadow-large: 0 12px 16px -4px #78849526, 0 4px 6px -2px #78849514;
   --rama-shadow-x-large: 10px 10px 15px 0 #7884951a;
   --rama-shadow-2x-large: 15px 15px 35px 0 #78849521;
+  --rama-shadow-blur-none: 0px;
+  --rama-shadow-blur-xsmall: 4px;
+  --rama-shadow-blur-small: 8px;
+  --rama-shadow-blur-medium: 16px;
+  --rama-shadow-blur-large: 24px;
+  --rama-shadow-blur-xlarge: 48px;
+  --rama-shadow-spread-none: 0px;
+  --rama-shadow-spread-xsmall: -4px;
+  --rama-shadow-spread-small: -8px;
+  --rama-shadow-spread-medium: -12px;
+  --rama-shadow-spread-large: -16px;
+  --rama-shadow-spread-xlarge: -24px;
   --rama-blur-none: 0px;
   --rama-blur-2xs: 5px;
   --rama-blur-xs: 7.5px;
@@ -259,6 +277,7 @@
   --rama-primary-300: #337a6b;
   --rama-primary-400: #004236;
   --rama-primary-500: #00382f;
+  --rama-primary-550: #004236;
   --rama-primary-600: #002e27;
   --rama-primary-700: #00241f;
   --rama-primary-800: #001a17;
@@ -277,7 +296,8 @@
   --rama-blue-100: #ccddf1;
   --rama-blue-200: #99bbe3;
   --rama-blue-300: #6699d5;
-  --rama-blue-400: #3377c7;
+  --rama-blue-400: #6699d5;
+  --rama-blue-450: #00214d;
   --rama-blue-500: #00214d;
   --rama-blue-600: #001c42;
   --rama-blue-700: #001737;
@@ -304,9 +324,11 @@
   --rama-orange-800: #803000;
   --rama-orange-900: #4d1d00;
   --rama-text-primary: #004236;
+  --rama-text-primary-2: #004236;
   --rama-text-information: #001737;
   --rama-text-caution: #6f6000;
   --rama-text-warning: #b33f00;
+  --rama-bg-disabled: #e4e1df;
   --rama-information-surface: #e6eef8;
   --rama-information-fill: #6699d5;
   --rama-information-on-fill: #000d20;
@@ -318,11 +340,13 @@
   --rama-warning-on-fill: #4d1d00;
   --rama-primary-surface: #cce5df;
   --rama-primary-fill: #337a6b;
+  --rama-primary-fill-2: #004236;
   --rama-primary-on-fill: #00110f;
   --rama-primary-selected: #e6eef8;
   --rama-border-default: #d2cecb;
   --rama-border-disabled: #d2cecb;
   --rama-border-primary: #004236;
+  --rama-border-primary-2: #004236;
   --rama-border-primary-emphasis: #00110f;
   --rama-border-info: #6699d5;
   --rama-border-info-emphasis: #000d20;

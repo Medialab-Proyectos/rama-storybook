@@ -63,13 +63,13 @@ const ICON_COMPACT: Record<AlertState, string> = {
     .close:hover { background: var(--rama-black-5); }
     .close:focus-visible { outline: none; box-shadow: var(--rama-focus-ring); }
 
-    /* Compacta (Semantic Notification): relleno 12, separación 16, radio 14 (sin token: está entre
-       medium 12 y large 16), título Bold y descripción Medium 14/20 separados 4px. */
-    .compact { gap: var(--rama-space-16); padding: var(--rama-space-12); border-radius: 14px; }
-    .compact .text { gap: var(--rama-space-4); }
-    .compact .title, .compact .desc { font-size: 14px; line-height: 20px; letter-spacing: -0.28px; }
-    .compact .title { font-weight: var(--rama-weight-bold); }
-    .compact .desc { font-weight: var(--rama-weight-medium); }
+    /* Compacta = Figma Alerts Size=Small (59106:29232): relleno 12, separación 16, radio 12, ícono destacado
+       de 26px con ícono de 16, título Bold 14/16 y descripción Regular 12/16 separados 8px. */
+    .compact { gap: var(--rama-space-16); padding: var(--rama-space-12); border-radius: var(--rama-radius-medium); }
+    .compact .featured { width: 26px; height: 26px; }
+    .compact .text { gap: var(--rama-space-8); }
+    .compact .title { font-size: 14px; line-height: 16px; letter-spacing: 0; font-weight: var(--rama-weight-bold); }
+    .compact .desc { font-size: 12px; line-height: 16px; letter-spacing: 0; font-weight: var(--rama-weight-regular); }
 
     /* Móvil: la tarjeta grande reduce relleno y separación para no comerse el ancho. */
     @media (max-width: 480px) {
@@ -95,7 +95,7 @@ export class RamaAlert {
 
   readonly icon = computed(() => (this.variant() === 'compact' ? ICON_COMPACT : ICON_DEFAULT)[this.state()]);
   /** En la notificación de error de Figma el ícono "alert" mide 18; el resto, 20. */
-  readonly iconSize = computed(() => (this.variant() === 'compact' && this.state() === 'error' ? 18 : 20));
+  readonly iconSize = computed(() => (this.variant() === 'compact' ? 16 : 20));
   protected readonly dismissed = signal(false);
 
   dismiss() {

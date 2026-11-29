@@ -9,6 +9,8 @@ const withTheme: Decorator = (story, context) => {
 };
 
 const preview: Preview = {
+  // Página Docs automática en todos los componentes: descripción, tabla de propiedades y código de cada ejemplo.
+  tags: ['autodocs'],
   decorators: [withTheme],
   globalTypes: {
     theme: {
@@ -40,7 +42,7 @@ const preview: Preview = {
         const LEVELS = ['Introducción', 'Fundamentos', 'Átomos', 'Moléculas', 'Organismos', 'Plantillas', 'Páginas', 'Guías'];
         const ORDER = [
           'Colores', 'Tipografía', 'Íconos', 'Sombras y desenfoques', 'Espacios, grillas y bordes',
-          'Button', 'Badge', 'Tag', 'Avatar', 'Label', 'Checkbox y Radio', 'Table button', 'Porcentaje',
+          'Button', 'Badge', 'Tag', 'Avatar', 'Label', 'Tooltip', 'Scroll bar', 'Checkbox y Radio', 'Table button', 'Porcentaje',
           'Input y Text area', 'Button group', 'Breadcrumb', 'Tabs', 'Search table', 'Dropdown list', 'Calendar', 'Alert', 'Card', 'File state', 'Uploader button',
           'Menú y Sidebar', 'Menú y Sidebar · versión actual', 'Formulario', 'Autocomplete', 'Search input', 'Datepicker', 'Table', 'Modal y Pop up', 'Panel lateral', 'Uploader card', 'Uploader de documentos',
           'Mis responsabilidades', 'Barra de filtros', 'Bandeja',

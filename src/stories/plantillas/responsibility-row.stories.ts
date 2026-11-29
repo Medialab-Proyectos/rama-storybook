@@ -185,7 +185,7 @@ const LIST = (title: string, sub: string) => `
       </ul>
     </div>
     <p class="status" role="status">{{ status() }}</p>
-    <rama-side-panel mode="docked" panelWidth="m" [open]="!!dirActual()" (closed)="cerrarDir()" [title]="dirActual()?.titulo ?? ''"
+    <rama-side-panel mode="docked" panelWidth="revo" [open]="!!dirActual()" (closed)="cerrarDir()" [title]="dirActual()?.titulo ?? ''"
       backLabel="Directrices por leer" (back)="cerrarDir()">
       @if (dirActual(); as d) {
         <div class="dir-body">

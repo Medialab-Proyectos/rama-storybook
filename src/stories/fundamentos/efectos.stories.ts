@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { blur, shadows } from '../../tokens/tokens';
 
-const meta: Meta = { title: 'Fundamentos/Sombras y desenfoques', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Fundamentos/Sombras y desenfoques', tags: ['!autodocs'], parameters: { layout: 'padded' } };
 export default meta;
 
 export const Sombras: StoryObj = {

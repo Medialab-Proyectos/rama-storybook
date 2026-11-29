@@ -1,0 +1,14 @@
+/* Utilidades Rama (Figma: 8 Utilidades). */
+
+/* 8.1 Scroll bar (Light version, 439:58043): carril de 16px sin fondo y barra de 8px en
+   Border/Base/Default con radio 8 (4px de margen a cada lado). Se aplica con la clase .rama-scroll
+   sobre cualquier contenedor con overflow. Firefox solo admite el modo "thin" y el color. */
+.rama-scroll { scrollbar-width: thin; scrollbar-color: var(--rama-border-default) transparent; }
+.rama-scroll::-webkit-scrollbar { width: var(--rama-space-16); height: var(--rama-space-16); }
+.rama-scroll::-webkit-scrollbar-track { background: transparent; }
+.rama-scroll::-webkit-scrollbar-thumb {
+  background: var(--rama-border-default); border: var(--rama-space-4) solid transparent;
+  background-clip: padding-box; border-radius: var(--rama-radius-small);
+}
+.rama-scroll::-webkit-scrollbar-thumb:hover { background-color: var(--rama-border-inset); }
+.rama-scroll::-webkit-scrollbar-corner { background: transparent; }

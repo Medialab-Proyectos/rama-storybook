@@ -16,11 +16,15 @@ export type SidePanelSize = 'big' | 'small' | 'full';
  *   Por debajo de 768px se convierte en hoja a pantalla completa.
  */
 export type SidePanelMode = 'overlay' | 'inline' | 'docked';
-/** Anchos del patrón REVO: S detalle de solo lectura, M formulario de una entidad, L entrega de turno / bandejas. */
-export type SidePanelWidth = 's' | 'm' | 'l';
+/**
+ * Anchos del Figma "Panel lateral" (7.2 Drawer, 59900:39932): Small 390, Medium 436 y Large 900 px,
+ * más `revo` = 720 px, el ancho acordado para todas las responsabilidades de REVO.
+ * `s`, `m` y `l` se mantienen como alias de compatibilidad (s → small, m → revo, l → large).
+ */
+export type SidePanelWidth = 'small' | 'medium' | 'large' | 'revo' | 's' | 'm' | 'l';
 
-/** Sin token de tamaño en Rama: S = 458 (ancho Figma "Component 185"), M = 720, L = 960 px. */
-const PANEL_WIDTHS: Record<SidePanelWidth, number> = { s: 458, m: 720, l: 960 };
+/** Sin token de tamaño en Rama: los px salen de Figma (y 720 del acuerdo de REVO). */
+const PANEL_WIDTHS: Record<SidePanelWidth, number> = { small: 390, medium: 436, large: 900, revo: 720, s: 390, m: 720, l: 900 };
 /** Desde este ancho de viewport la página reserva el espacio del panel docked; por debajo, el panel se superpone. */
 const DOCK_RESERVE_MIN = 1280;
 
@@ -120,12 +124,12 @@ const DOCK_RESERVE_MIN = 1280;
     .scrim { position: fixed; inset: 0; z-index: 400; background: var(--rama-black-20); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
     .scrim.open { visibility: visible; opacity: 1; }
 
-    /* Figma Component 185: fondo blanco, borde 1px border-default, radio 10 (sin token: entre small 8 y medium 12),
-       sombra 2X-Large. Big/Small flotan a 16px del borde; full va pegado al borde (sin radio). */
+    /* Figma Panel lateral: fondo blanco, borde 1px border-default, radio 20 (sin token: entre large 16 y xl 24),
+       sombra 2X-Large. Big/Small flotan a 16px del borde; full y docked van pegados al borde (sin radio). */
     .panel {
       box-sizing: border-box; max-width: calc(100vw - 2 * var(--rama-space-16)); display: flex; flex-direction: column; overflow: hidden;
       background: var(--rama-bg-default-white); color: var(--rama-text-default-black); font-family: var(--rama-font);
-      border: var(--rama-border-width-thin) solid var(--rama-border-default); border-radius: 10px;
+      border: var(--rama-border-width-thin) solid var(--rama-border-default); border-radius: 20px;
       box-shadow: var(--rama-shadow-2x-large); outline: none;
     }
     .scrim .panel { position: absolute; top: var(--rama-space-16); right: var(--rama-space-16); max-height: calc(100dvh - 2 * var(--rama-space-16));
@@ -222,7 +226,7 @@ export class RamaSidePanel {
   readonly mode = input<SidePanelMode>('overlay');
   /** Ancho en px. Si se define `panelWidth`, el preset gana. */
   readonly width = input(458);
-  /** Preset de ancho: `s` 458, `m` 720, `l` 960 px. */
+  /** Preset de ancho: `small` 390, `medium` 436, `large` 900 y `revo` 720 px (alias s/m/l). */
   readonly panelWidth = input<SidePanelWidth>();
   readonly closeOnBackdrop = input(true);
 

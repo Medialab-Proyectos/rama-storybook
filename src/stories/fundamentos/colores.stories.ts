@@ -31,6 +31,7 @@ const semantic = Object.entries(mapped.semantic).map(([group, roles]) => ({
 
 const meta: Meta = {
   title: 'Fundamentos/Colores',
+  tags: ['!autodocs'],
   parameters: { layout: 'padded' },
 };
 export default meta;

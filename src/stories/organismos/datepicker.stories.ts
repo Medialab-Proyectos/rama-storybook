@@ -8,6 +8,7 @@ const today = new Date(2025, 4, 17);
 
 const meta: Meta = {
   title: 'Organismos/Datepicker',
+  component: RamaDatepicker,
   decorators: [moduleMetadata({ imports: [RamaCalendar, RamaDatepicker] })],
   parameters: { layout: 'padded' },
 };

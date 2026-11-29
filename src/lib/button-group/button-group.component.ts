@@ -41,10 +41,12 @@ export interface ButtonGroupOption {
 
     .opt {
       display: inline-flex; align-items: center; gap: var(--rama-space-8); padding: var(--rama-space-12) var(--rama-space-16);
-      background: var(--rama-bg-default-white); color: var(--rama-text-default-black); border: 0; cursor: pointer;
+      background: var(--rama-bg-default-white); color: var(--rama-text-information); border: 0; cursor: pointer;
       font: var(--rama-weight-bold) 14px/16px var(--rama-font); white-space: nowrap; position: relative;
       transition: background-color .15s, color .15s;
     }
+    /* Bordes interiores como en Figma: se descuenta 1px del relleno vertical para mantener 44px de alto. */
+    .grouped .opt, .ungrouped .opt { padding-block: calc(var(--rama-space-12) - var(--rama-border-width-thin)); }
     .grouped .opt { border-right: var(--rama-border-width-thin) solid var(--rama-border-inset); }
     .grouped .opt:last-child { border-right: 0; }
     .ungrouped .opt { border: var(--rama-border-width-thin) solid var(--rama-border-inset); border-radius: var(--rama-radius-small); }
@@ -53,7 +55,7 @@ export interface ButtonGroupOption {
     .opt.selected { background: var(--rama-primary-50); color: var(--rama-text-information); }
     .opt:focus-visible, :host(.is-focus) .opt { outline: none; box-shadow: var(--rama-focus-ring); z-index: 1; }
     .opt:disabled { cursor: not-allowed; background: var(--rama-bg-default-white); color: var(--rama-text-disabled); }
-    /* Figma .Option ButtonG: los íconos van en text-information en todos los estados (el texto solo cambia en hover/selected). */
+    /* Figma .Option ButtonG: texto e íconos en text-information en todos los estados; cambia solo el fondo. */
     .opt rama-icon { color: var(--rama-text-information); }
     .opt:disabled rama-icon { color: var(--rama-text-disabled); }
   `,

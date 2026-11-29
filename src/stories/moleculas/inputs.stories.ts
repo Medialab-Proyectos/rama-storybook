@@ -14,7 +14,7 @@ const meta: Meta<Args> = {
   decorators: [moduleMetadata({ imports: [RamaInput, RamaTextarea, RamaLabel, RamaButton, FormsModule] })],
   parameters: { layout: 'padded' },
   argTypes: {
-    size: { control: 'inline-radio', options: ['medium', 'small'] },
+    size: { control: 'inline-radio', options: ['medium', 'small', 'xsmall'] },
     labelColor: { control: 'inline-radio', options: [undefined, 'primary', 'secondary'] },
     leadAddonType: { control: 'inline-radio', options: ['unfold', 'link'] },
     trailAddonType: { control: 'inline-radio', options: ['unfold', 'currency'] },
@@ -136,7 +136,7 @@ export const Tamanos: StoryObj<Args> = {
   render: () => ({
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Figma 13 Inputs · <code>Size=Medium</code> (caja de 48px, valor 16px) y <code>Size=Small</code> (caja de 44px, etiqueta 12px, valor 14px y textos de apoyo 12px).</p>
+        <p class="sb-lead">Figma 13 Inputs · <code>Size=Medium</code> (caja de 48px, valor 16px) <code>Size=Small</code> (caja de 44px, etiqueta 12px, valor 14px y textos de apoyo 12px) y, solo en Input Text, <code>Size=XSmall</code> (igual que Small con caja de 36px). Deshabilitado: fondo <code>--rama-bg-disabled</code>.</p>
         <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:960px">
           <div><code>Medium</code><br><br><rama-input label="Correo" placeholder="example@gmail.com" helper="Support text" [maxLength]="50" [required]="true" leadAddon="CO" trailIcon="arrow-down" /></div>
           <div><code>Small</code><br><br><rama-input size="small" label="Correo" placeholder="example@gmail.com" helper="Support text" [maxLength]="50" [required]="true" leadAddon="CO" trailIcon="arrow-down" /></div>
@@ -144,6 +144,7 @@ export const Tamanos: StoryObj<Args> = {
           <div><rama-input size="small" label="Error" placeholder="example@gmail.com" error="Campo obligatorio" [required]="true" /></div>
           <div><code>Text area · Medium</code><br><br><rama-textarea label="Observaciones" placeholder="Enter a description..." helper="Support text" [maxLength]="300" [required]="true" /></div>
           <div><code>Text area · Small</code><br><br><rama-textarea size="small" label="Observaciones" placeholder="Enter a description..." helper="Support text" [maxLength]="300" [required]="true" /></div>
+          <div><code>Input · XSmall (36px)</code><br><br><rama-input size="xsmall" label="Correo" placeholder="example@gmail.com" helper="Support text" [required]="true" /></div>
         </div>
       </div>`,
   }),

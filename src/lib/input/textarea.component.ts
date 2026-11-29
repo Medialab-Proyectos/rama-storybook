@@ -53,6 +53,7 @@ import { FIELD_STYLES, FieldSize, LabelColor, uniqueFieldId } from './field.styl
     .control { align-self: stretch; flex: 1 1 auto; resize: vertical; }
     .tip { display: inline-flex; cursor: help; color: var(--rama-text-subtle); }
     /* Hover (no está en Figma, completado con tokens), igual que el input. */
+    :host(.is-disabled) .box { border-color: var(--rama-border-disabled); }
     :host(:not(.has-error):not(.is-disabled):not(.is-focus)) .box:hover:not(:focus-within) { border-color: var(--rama-text-subtle); }
   `],
 })
