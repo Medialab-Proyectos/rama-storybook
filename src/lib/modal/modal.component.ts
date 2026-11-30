@@ -153,7 +153,7 @@ let nextId = 0;
        título (24 bold) y texto (14/16 medium, muted); botones en fila, separados 32px con 16px arriba/abajo. */
     .confirm { gap: var(--rama-space-10); padding: var(--rama-space-12) 15px; }
     .confirm-body { display: flex; flex-direction: column; align-items: center; gap: var(--rama-space-8); text-align: center; }
-    .confirm .title { font-size: 24px; line-height: normal; }
+    .confirm .title { font-size: 24px; line-height: 28px; }
     .text { font-size: 14px; line-height: 16px; font-weight: var(--rama-weight-medium); color: var(--rama-text-muted); }
     .text p { margin: 0 0 14px; }
     .text :last-child { margin-bottom: 0; }
@@ -170,6 +170,8 @@ let nextId = 0;
     .featured.success { background: var(--rama-success-on-fill); color: var(--rama-success-surface); }
     .confirm-footer { display: flex; justify-content: center; gap: var(--rama-space-32); padding: var(--rama-space-16) 0; }
     .confirm.size-small .confirm-footer { flex-direction: column; gap: var(--rama-space-12); padding: 0; margin-top: 28px; }
+    /* Botones XS del popup en Medium/Large/xLarge: 36 de alto con 14/16 bold (Figma). */
+    :host ::ng-deep .confirm:not(.size-small) .confirm-footer .btn { font-size: 14px; line-height: 16px; }
     :host ::ng-deep .confirm.size-small .confirm-footer > rama-button > button { width: 100%; }
     /* Botones del footer del formulario: 144×56, 14/16 semibold (Figma Footer). */
     :host ::ng-deep .form .foot-actions .btn { min-width: 144px; height: 56px; font-size: 14px; line-height: 16px; font-weight: var(--rama-weight-semibold); }

@@ -21,7 +21,6 @@ let nextId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="drop" [class.dragging]="dragging()" [class.disabled]="disabled()" [class.has-error]="generalError()" [class.busy]="busy()"
-      [class.loaded]="loadedCount() > 0 && !busy()"
       (dragover)="onDragOver($event)" (dragleave)="dragging.set(false)" (drop)="onDrop($event)">
       <p class="title">{{ label() }}</p>
       <p class="hint" [id]="hintId">{{ hint() }}</p>
@@ -77,15 +76,13 @@ let nextId = 0;
     .drop.has-error { border-color: var(--rama-border-error-emphasis); }
     /* Disabled: fondo blanco, borde #EAECF0; título y ayuda conservan su color. */
     .drop.disabled { background: var(--rama-bg-default-white); border-color: var(--rama-border-inset); }
-    /* Figma: título en neutral-600 (#4D4D56); solo con documentos ya cargados pasa a muted. */
-    .title { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--rama-weight-bold); color: var(--rama-neutral-600); }
-    .drop.loaded .title { color: var(--rama-text-muted); }
-    .hint { margin: 0; font-size: 12px; line-height: 1.5; letter-spacing: -0.132px; color: var(--rama-text-subtle); }
+    .title { margin: 0; font-size: 16px; line-height: 20px; font-weight: var(--rama-weight-bold); color: var(--rama-text-complementary); }
+    .hint { margin: 0; font-size: 12px; line-height: 16px; color: var(--rama-text-subtle); }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* Botón "Agregar documentos": 164 de ancho, 8/16 de relleno, 12/20 bold (Figma 12017:15250). */
-    .drop-btn, .drop-link { width: 164px; box-sizing: border-box; border-radius: var(--rama-radius-small); font: var(--rama-weight-bold) 12px/20px var(--rama-font); cursor: pointer; }
-    .drop-btn { padding: var(--rama-space-8) var(--rama-space-16); background: var(--rama-bg-default-white);
+    /* Botón "Agregar documentos": 32 de alto con el borde por dentro, 8/16 de relleno, 12/16 bold. */
+    .drop-btn, .drop-link { box-sizing: border-box; border-radius: var(--rama-radius-small); font: var(--rama-weight-bold) 12px/16px var(--rama-font); cursor: pointer; }
+    .drop-btn { padding: calc(var(--rama-space-8) - 1px) calc(var(--rama-space-16) - 1px); background: var(--rama-bg-default-white);
       border: var(--rama-border-width-thin) solid var(--rama-border-primary); color: var(--rama-text-primary); }
     .drop-btn:disabled { border-color: var(--rama-text-subtle); color: var(--rama-text-subtle); cursor: not-allowed; }
     /* Segundo botón: enlace de texto 12/20 regular (Figma secondButton 12017:15251). */
@@ -97,10 +94,10 @@ let nextId = 0;
     .drop-btn:focus-visible, .drop-link:focus-visible { outline: none; box-shadow: var(--rama-focus-ring); }
 
     /* Loading del drop (Figma 12017:15306): reemplaza los botones. */
-    .drop.busy { justify-content: flex-start; }
-    .busy-state { display: flex; flex-direction: column; align-items: center; gap: var(--rama-space-4); width: 175px; }
-    .busy-line { display: flex; align-items: center; gap: var(--rama-space-8); font-size: 14px; line-height: 20px; font-weight: var(--rama-weight-bold); color: var(--rama-text-primary); }
-    .busy-count { font-size: 12px; line-height: 20px; color: var(--rama-text-subtle); }
+    .drop.busy { justify-content: flex-start; min-height: 150px; box-sizing: border-box; }
+    .busy-state { display: flex; flex-direction: column; align-items: center; width: 175px; }
+    .busy-line { display: flex; align-items: center; gap: var(--rama-space-8); padding: 1px var(--rama-space-12); min-height: 20px; white-space: nowrap; font-size: 14px; line-height: 16px; font-weight: var(--rama-weight-bold); color: var(--rama-text-primary); }
+    .busy-count { font-size: 12px; line-height: 16px; color: var(--rama-text-subtle); }
     .spin { animation: up-spin 1s linear infinite; }
     .flip { transform: rotate(180deg) scaleY(-1); }
     @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
@@ -109,13 +106,9 @@ let nextId = 0;
     .counter { display: flex; flex-direction: column; font-size: 12px; line-height: 20px; color: var(--rama-text-subtle); }
     .counter strong { font-size: 14px; }
 
-    .files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-    .file { display: flex; flex-direction: column; gap: var(--rama-space-8); padding: var(--rama-space-16) 0;
-      border-bottom: var(--rama-border-width-thin) solid var(--rama-border-default); }
-    .file:first-child { padding-top: 0; }
-    .file:last-child { border-bottom: 0; }
-    /* Error general: queda a 8px del drop (Figma 11983:13994). */
-    .general { margin-top: calc(var(--rama-space-8) - var(--rama-space-16)); }
+    .files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--rama-space-8); }
+    .file { display: flex; flex-direction: column; gap: var(--rama-space-8); padding-bottom: var(--rama-space-16);
+      border-bottom: var(--rama-border-width-thin) solid var(--rama-border-inset); }
   `,
 })
 export class RamaUploader {

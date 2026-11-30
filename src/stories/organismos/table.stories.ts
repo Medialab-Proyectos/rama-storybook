@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaTable, TableColumn, TableRow } from '../../lib/table/table.component';
 import { RamaTableButton } from '../../lib/table/table-button.component';
+import { RamaTableMobileCard } from '../../lib/table/table-mobile-card.component';
+import { RamaTableMobilePagination } from '../../lib/table/table-mobile-pagination.component';
 import { RamaPercentage } from '../../lib/table/percentage.component';
 import type { BadgeType } from '../../lib/badge/badge.component';
 
@@ -76,7 +78,7 @@ type Args = { selectable: boolean; expandable: boolean; pageSize: number };
 const meta: Meta<Args> = {
   title: 'Organismos/Table',
   component: RamaTable,
-  decorators: [moduleMetadata({ imports: [RamaTable, RamaTableButton, RamaPercentage] })],
+  decorators: [moduleMetadata({ imports: [RamaTable, RamaTableButton, RamaPercentage, RamaTableMobileCard, RamaTableMobilePagination] })],
   parameters: { layout: 'padded' },
   argTypes: { pageSize: { control: { type: 'number', min: 0, max: 10 } } },
   args: { selectable: true, expandable: false, pageSize: 5 },
@@ -156,6 +158,25 @@ export const Estados: StoryObj<Args> = {
         <p class="sb-lead">Estados que no existen en Figma, completados con tokens del sistema: sin registros (texto muted) y cargando (ícono "loading" en primario, <code>aria-busy</code>).</p>
         <rama-table [columns]="columns" [rows]="rows" [selectable]="selectable" [actions]="['primary']" caption="Sin registros" emptyText="No hay rondas programadas para este turno." />
         <rama-table [columns]="columns" [rows]="rows" [selectable]="selectable" [actions]="['primary']" caption="Cargando" [loading]="true" />
+      </div>`,
+  }),
+};
+
+export const Movil: StoryObj<Args> = {
+  name: 'Móvil (tarjetas y paginación)',
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { page: 1 },
+    template: `
+      <div class="sb-doc" style="max-width:390px;display:flex;flex-direction:column;gap:16px">
+        <p class="sb-lead">En móvil cada fila pasa a ser una tarjeta de 358 px y la paginación sube junto a Agregar y Buscar.</p>
+        <rama-table-mobile-pagination [total]="2922" [pageSize]="50" [(page)]="page" />
+        <div style="display:flex;flex-direction:column;gap:12px;padding:0 16px">
+          <rama-table-mobile-card title="Ronda operacional 001 · Verificación de niveles y presiones" status="Asignada" statusType="success"
+            fieldLabel="Puesto de trabajo" fieldValue="Operador-Seccion Crudos EC2" typeValue="Ronda" [progress]="44" />
+          <rama-table-mobile-card title="Ronda operacional 002 · Bombas de transferencia" status="Pendiente" statusType="caution"
+            fieldLabel="Puesto de trabajo" fieldValue="Operador-Seccion Crudos EC2" typeValue="Ronda" [progress]="91" />
+        </div>
       </div>`,
   }),
 };

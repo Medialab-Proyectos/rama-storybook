@@ -21,7 +21,7 @@ export type RamaLabelColor = 'primary' | 'secondary' | 'disabled';
     '[class.label-primary]': "color() === 'primary'", '[class.label-secondary]': "color() === 'secondary'", '[class.is-disabled]': "color() === 'disabled'",
   },
   template: `<label class="label" [attr.for]="for() ?? null"><ng-content />@if (required()) {<span class="req" aria-hidden="true">*</span>}@if (tooltip()) {<span class="label-tip" [title]="tooltip()" role="img" [attr.aria-label]="tooltip()"><rama-icon name="info-circle" [size]="14" /></span>}</label>`,
-  styles: [`:host { display: inline-flex; font-family: var(--rama-font); min-width: 0; }`, LABEL_STYLES],
+  styles: [`:host { display: inline-flex; font-family: var(--rama-font); min-width: 0; }`, LABEL_STYLES, `:host(.is-disabled) .label { color: var(--rama-text-subtle); }`],
 })
 export class RamaLabel {
   readonly size = input<FieldSize>('medium');

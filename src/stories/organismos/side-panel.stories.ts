@@ -62,8 +62,8 @@ const COMMENT = `<hr />
   <rama-textarea label="Comentario (Obligatorio)" placeholder="Ingresa un comentario..." [rows]="4" />`;
 
 const FOOTER = `
-  <rama-button panel-footer variant="outlined" size="xl" (click)="open = false">Cancelar</rama-button>
-  <rama-button panel-footer size="xl" (click)="open = false">Devolver</rama-button>`;
+  <rama-button panel-footer variant="outlined" (click)="open = false">Cancelar</rama-button>
+  <rama-button panel-footer (click)="open = false">Devolver</rama-button>`;
 
 export const Default: StoryObj<RamaSidePanel> = {
   name: 'Panel lateral',
@@ -121,14 +121,14 @@ export const Encabezado: StoryObj<RamaSidePanel> = {
         <rama-side-panel mode="inline" size="small" [open]="true" ariaLabel="Filtros de rondas">
           <rama-panel-field label="Estación">Estación Castilla 2</rama-panel-field>
           <rama-panel-field label="Turno" size="medium">Turno A · 06:00 – 18:00</rama-panel-field>
-          <rama-button panel-footer variant="outlined" size="xl">Limpiar</rama-button>
-          <rama-button panel-footer size="xl">Aplicar</rama-button>
+          <rama-button panel-footer variant="outlined">Limpiar</rama-button>
+          <rama-button panel-footer>Aplicar</rama-button>
         </rama-side-panel>
         <rama-side-panel mode="inline" size="small" [open]="true" title="${TITLE}" description="${DESC}">
           <rama-panel-field label="Cargo que entrega">Operador Área 3.2</rama-panel-field>
           <rama-panel-field label="Cargo que recibe">Supervisor de turno</rama-panel-field>
-          <rama-button panel-footer variant="outlined" size="xl">Cancelar</rama-button>
-          <rama-button panel-footer size="xl">Devolver</rama-button>
+          <rama-button panel-footer variant="outlined">Cancelar</rama-button>
+          <rama-button panel-footer>Devolver</rama-button>
         </rama-side-panel>
       </div>`,
   }),
@@ -190,8 +190,8 @@ export const ContenidoPanel: StoryObj<RamaSidePanel> = {
         <rama-uploader [fullWidth]="true" label="Sube uno o varios documentos" />
         <rama-uploader-button label="Evidencia de la ronda (Obligatorio)" />
         <rama-uploader-button state="success" fileName="Evidencia_bomba_P-101_EC2.pdf" />
-        <rama-button panel-footer variant="outlined" size="xl">Cancelar</rama-button>
-        <rama-button panel-footer size="xl">Enviar</rama-button>
+        <rama-button panel-footer variant="outlined">Cancelar</rama-button>
+        <rama-button panel-footer>Enviar</rama-button>
       </rama-side-panel>`,
   }),
 };
@@ -303,8 +303,8 @@ const NIVELES = `
   @if (nivel() === 2) {
     <!-- Dentro de un bloque @if, el footer se proyecta con ngProjectAs (un solo nodo raíz). -->
     <ng-container ngProjectAs="[panel-footer]">
-      <rama-button variant="outlined" size="xl" (click)="volver()">Cancelar</rama-button>
-      <rama-button size="xl" (click)="guardar()">Guardar</rama-button>
+      <rama-button variant="outlined" (click)="volver()">Cancelar</rama-button>
+      <rama-button (click)="guardar()">Guardar</rama-button>
     </ng-container>
   }`;
 

@@ -12,8 +12,6 @@ export const LABEL_STYLES = `
   /* Ícono de info de 14px después del asterisco (Figma Label · tooltip). */
   .label-tip { display: inline-flex; color: var(--rama-text-subtle); cursor: help; }
   .req { color: var(--rama-text-error); }
-  /* Color=Disabled: va después de Primary/Secondary para ganarles. */
-  :host(.is-disabled) .label { color: var(--rama-text-subtle); }
   :host(.size-small) .label { font-size: 12px; line-height: 16px; font-weight: var(--rama-weight-semibold); }
   /* El asterisco de obligatorio se mantiene en 14px bold aunque la etiqueta Small sea 12px. */
   :host(.size-small) .req { font-size: 14px; font-weight: var(--rama-weight-bold); }
@@ -40,7 +38,8 @@ export const FIELD_STYLES = `
     font: var(--rama-weight-regular) 16px/normal var(--rama-font); color: var(--rama-text-default-black);
   }
   .control::placeholder { color: var(--rama-text-subtle); }
-  .control:disabled { color: var(--rama-text-disabled); cursor: not-allowed; }
+  /* Disabled (Figma Input Text): el valor se lee en Default Black; vacío, el placeholder va en Disabled. */
+  .control:disabled { color: var(--rama-text-default-black); -webkit-text-fill-color: currentColor; opacity: 1; cursor: not-allowed; }
   .control:disabled::placeholder { color: var(--rama-text-disabled); }
   .lower { display: flex; justify-content: space-between; gap: var(--rama-space-16); font-size: 14px; line-height: 16px; color: var(--rama-text-subtle); }
   :host(.is-focus) .lower, :host(:focus-within) .lower, :host(.is-filled) .lower { color: var(--rama-text-muted); }

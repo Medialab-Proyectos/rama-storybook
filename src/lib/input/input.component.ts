@@ -85,6 +85,7 @@ export function passwordStrength(value: string): PasswordStrength | null {
     /* Hover (no está en Figma, completado con tokens): borde text/base/subtle mientras no haya foco, error ni disabled. */
     :host(:not(.has-error):not(.is-disabled):not(.is-focus)) .box:hover:not(:focus-within) { border-color: var(--rama-text-subtle); }
     .box:focus-within .lead-icon, .box:focus-within .trail-icon,
+    :host(.is-filled:not(.is-disabled):not(.has-error)) .lead-icon, :host(.is-filled:not(.is-disabled):not(.has-error)) .trail-icon,
     :host(.is-focus) .lead-icon, :host(.is-focus) .trail-icon { color: var(--rama-text-default-black); }
     :host(.has-error) .box { color: var(--rama-text-error); }
     :host(.has-error) .addon { color: var(--rama-text-error); }

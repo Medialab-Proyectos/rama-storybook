@@ -44,10 +44,10 @@ let nextId = 0;
     :host(.st-loading) { padding-bottom: var(--rama-space-16); }
     :host(.st-success) { padding: var(--rama-space-16) 0; }
     .field { display: flex; flex-direction: column; gap: var(--rama-space-4); }
-    .label { margin: 0; font-size: 14px; line-height: 20px; font-weight: var(--rama-weight-bold); color: var(--rama-neutral-700); word-break: break-word; }
+    .label { margin: 0; font-size: 14px; line-height: 16px; font-weight: var(--rama-weight-bold); color: var(--rama-neutral-700); word-break: break-word; }
     .upload {
       display: flex; align-items: center; justify-content: center; gap: var(--rama-space-8); width: 100%; height: 49px; box-sizing: border-box;
-      padding: var(--rama-space-10) var(--rama-space-16); background: var(--rama-bg-default-white); border: var(--rama-border-width-thin) solid var(--rama-text-information);
+      padding: var(--rama-space-10) var(--rama-space-16); background: var(--rama-bg-default-white); border: var(--rama-border-width-thin) solid var(--rama-border-primary-emphasis);
       border-radius: var(--rama-radius-small); box-shadow: var(--rama-shadow-x-small);
       font: var(--rama-weight-bold) 14px/20px var(--rama-font); color: var(--rama-text-information); cursor: pointer;
     }
@@ -56,7 +56,7 @@ let nextId = 0;
     .upload:active:not(:disabled) { background: var(--rama-information-surface); }
     .upload:focus-visible { outline: none; box-shadow: var(--rama-focus-ring); }
     .upload:disabled { border-color: var(--rama-border-disabled); color: var(--rama-text-disabled); cursor: not-allowed; }
-    .hint { margin: 0; font-size: 12px; line-height: normal; font-weight: var(--rama-weight-medium); color: var(--rama-text-subtle); }
+    .hint { margin: 0; font-size: 12px; line-height: 16px; font-weight: var(--rama-weight-medium); color: var(--rama-text-subtle); }
 
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   `,

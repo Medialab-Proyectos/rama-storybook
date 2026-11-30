@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RamaIcon } from '../icon/icon.component';
+import { RamaLoading } from '../loading/loading.component';
 import { uploaderCirclesSvg } from './uploader-circles';
 import { RamaUploadNote } from './upload-note.component';
 
 export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' | 'success' | 'error' | 'error-message';
 
 /**
- * Uploader card Rama (Figma: 22 Uploaders · "Uploader card", 606×195). Una sola plantilla por tarjeta:
+ * Uploader card Rama (Figma: 4.7 Uploaders · "Uploader masivo", 668×182). Una sola plantilla por tarjeta:
  * - `default`: ícono add-circle, título y formato; clic o arrastrar para elegir el archivo.
  * - `disabled`: fondo Background/Disabled y borde Border/Inset, sin interacción.
  * - `loading`: "Subiendo tu documento..." con spinner.
@@ -19,7 +20,7 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
  */
 @Component({
   selector: 'rama-uploader-card',
-  imports: [RamaIcon, RamaUploadNote],
+  imports: [RamaIcon, RamaLoading, RamaUploadNote],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="card" [class]="'card ' + state()" [class.dragging]="dragging()"
@@ -30,7 +31,7 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
       (dragover)="onDragOver($event)" (dragleave)="dragging.set(false)" (drop)="onDrop($event)">
       <span class="bg" [innerHTML]="circles"></span>
       @if (state() === 'loading' || state() === 'analysis') {
-        <p class="status" role="status"><rama-icon name="loading" [size]="18" class="spin" />{{ state() === 'loading' ? loadingText() : analysisText() }}</p>
+        <rama-loading class="loader" [label]="loaderLabel()" />
         @if (state() === 'analysis' && progress()) { <p class="status progress">{{ progress() }}</p> }
       }
       <div class="content">
@@ -74,14 +75,13 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
        Border/Semantic/Warning Emphasis 2 (rojo error) y texto inválido en Background/Semantic/Error/Fill. */
     :host {
       --uc-accent: var(--rama-border-primary-2); --uc-error-border: var(--rama-border-error-emphasis); --uc-error-msg: var(--rama-error-fill);
-      display: flex; flex-direction: column; gap: var(--rama-space-8); width: 100%; max-width: 606px; font-family: var(--rama-font);
+      display: flex; flex-direction: column; gap: var(--rama-space-10); width: 100%; max-width: 668px; font-family: var(--rama-font);
     }
     .card {
-      position: relative; overflow: hidden; box-sizing: border-box; min-height: 195px;
+      position: relative; overflow: hidden; box-sizing: border-box; min-height: 182px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: var(--rama-space-24) var(--rama-space-16); background: var(--rama-bg-default-white);
-      border: var(--rama-border-width-thin) solid var(--uc-accent); border-radius: 15px;
-      box-shadow: var(--rama-shadow-small); outline: none;
+      padding: 39px 31px 47px; background: var(--rama-bg-default-white); /* Figma 40/32/48/32 con el borde por dentro */
+      border: var(--rama-border-width-thin) solid var(--uc-accent); border-radius: 15px; outline: none;
     }
     .card[role='button'] { cursor: pointer; }
     .card[role='button']:focus-visible { box-shadow: var(--rama-focus-ring); }
@@ -92,34 +92,30 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
     .btn.outlined:hover, .btn.error-btn:hover { background: var(--rama-bg-inset); }
     .bg { position: absolute; left: 50%; top: -309px; width: 992px; height: 992px; transform: translateX(-50%); pointer-events: none; }
     .bg ::ng-deep svg { display: block; }
-    .content, .status, .actions { position: relative; }
+    .content, .status, .loader, .actions { position: relative; }
     .content { display: flex; flex-direction: column; align-items: center; gap: var(--rama-space-12); width: 100%; max-width: 455px; text-align: center; }
-    .texts { display: flex; flex-direction: column; gap: var(--rama-space-4); width: 100%; }
-    .title { margin: 0; font-size: 24px; line-height: normal; font-weight: var(--rama-weight-bold); letter-spacing: -0.48px; color: var(--rama-text-default-black); }
-    .hint { margin: 0; font-size: 14px; line-height: 20px; font-weight: var(--rama-weight-medium); color: var(--rama-text-muted); }
+    .texts { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .title { margin: 0; font-size: 24px; line-height: 28px; font-weight: var(--rama-weight-bold); color: var(--rama-text-default-black); }
+    .hint { margin: 0; font-size: 14px; line-height: 16px; font-weight: var(--rama-weight-medium); color: var(--rama-text-muted); }
     .add { color: var(--uc-accent); }
     .status { display: flex; align-items: center; justify-content: center; gap: var(--rama-space-8); height: 22px; margin: 0; padding: 1px 12px;
-      font-size: 14px; line-height: 20px; font-weight: var(--rama-weight-bold); color: var(--rama-text-primary-2); /* Figma 6.2 animación de carga: Text/Semantic/Primary -2 */ }
-    .spin { transform: rotate(180deg); animation: uc-spin 1s linear infinite; }
-    @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
-    @keyframes uc-spin { from { transform: rotate(180deg); } to { transform: rotate(540deg); } }
+      font-size: 14px; line-height: 16px; font-weight: var(--rama-weight-bold); color: var(--rama-text-primary-2); /* Figma 6.2 animación de carga: Text/Semantic/Primary -2 */ }
 
-    .actions { display: flex; align-items: center; justify-content: center; gap: var(--rama-space-16); margin-top: var(--rama-space-24); flex-wrap: wrap; }
-    .card.error .actions { margin-top: 26px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--rama-space-8); min-width: 164px; white-space: nowrap; padding: var(--rama-space-8) var(--rama-space-16);
+    .actions { display: flex; align-items: center; justify-content: center; gap: var(--rama-space-8); margin-top: var(--rama-space-32); flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--rama-space-8); white-space: nowrap; padding: calc(var(--rama-space-8) - 1px) calc(var(--rama-space-16) - 1px);
       border: var(--rama-border-width-thin) solid var(--uc-accent); border-radius: var(--rama-radius-small);
-      font: var(--rama-weight-bold) 12px/20px var(--rama-font); cursor: pointer; box-sizing: border-box; }
+      font: var(--rama-weight-bold) 12px/16px var(--rama-font); cursor: pointer; box-sizing: border-box; }
     .btn:focus-visible { outline: none; box-shadow: var(--rama-focus-ring); }
     .btn.filled { background: var(--uc-accent); color: var(--rama-text-default-white); }
-    .btn.outlined { height: 36px; background: var(--rama-bg-default-white); color: var(--uc-accent); font-weight: var(--rama-weight-regular); }
+    .btn.outlined { height: 36px; background: var(--rama-bg-default-white); color: var(--rama-text-primary-2); }
 
     /* Estados */
-    .card.disabled { padding: var(--rama-space-32) var(--rama-space-16); background: var(--rama-bg-disabled); border-color: var(--rama-border-inset); }
+    .card.disabled { background: var(--rama-bg-disabled); border-color: var(--rama-border-inset); }
     .card.disabled .title, .card.disabled .hint, .card.disabled .add { color: var(--rama-text-subtle); }
-    .card.success { border-color: var(--rama-text-success); }
-    .card.error { border-color: var(--uc-error-border); }
-    .card.error-message { border-color: var(--uc-error-msg); box-shadow: none; }
-    .card.error-message .hint { color: var(--uc-error-msg); font-weight: var(--rama-weight-semibold); }
+    .card.success { padding: 35px 31px 27px; border-color: var(--rama-text-success); }
+    .card.error { padding: 37px 31px 29px; border-color: var(--uc-error-border); }
+    .card.error-message { border-color: var(--uc-error-border); }
+    .card.error-message .hint { color: var(--uc-error-msg); }
 
     /* Notificaciones (Semantic Notifications de la página) */
     .note { display: flex; gap: var(--rama-space-16); align-items: center; padding: var(--rama-space-12); border-radius: 14px; box-shadow: var(--rama-shadow-x-small); }
@@ -127,9 +123,9 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
     .note.error { align-items: flex-start; gap: var(--rama-space-8); background: var(--rama-error-surface); border: var(--rama-border-width-thin) solid var(--rama-red-100); }
     .alert { flex: none; color: var(--rama-text-error); }
     .error-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--rama-space-10); color: var(--rama-text-error); }
-    .error-title, .error-text { margin: 0; font-size: 12px; line-height: 20px; letter-spacing: -0.24px; }
+    .error-title, .error-text { margin: 0; font-size: 12px; line-height: 16px; }
     .error-title { font-weight: var(--rama-weight-bold); }
-    .error-text { margin-top: calc(-1 * var(--rama-space-10)); font-weight: var(--rama-weight-regular); white-space: pre-line; }
+    .error-text { font-weight: var(--rama-weight-regular); white-space: pre-line; }
     .btn.error-btn { width: auto; min-width: 0; background: var(--rama-bg-default-white); border-color: var(--rama-text-error); color: var(--rama-text-error); }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   `,
@@ -141,6 +137,8 @@ export class RamaUploaderCard {
   readonly accept = input('.xls,.xlsx');
   readonly loadingText = input('Subiendo tu documento...');
   readonly analysisText = input('Haciendo los cálculos anuales...');
+  /** rama-loading anima los puntos finales: se quitan del texto. */
+  protected readonly loaderLabel = computed(() => (this.state() === 'loading' ? this.loadingText() : this.analysisText()).replace(/(\.{3}|…)\s*$/, ''));
   /** Avance del análisis, p. ej. "100 de 120". */
   readonly progress = input<string>();
   readonly replaceLabel = input('Reemplazar archivo');
@@ -169,7 +167,7 @@ export class RamaUploaderCard {
 
   readonly clickable = computed(() => this.state() === 'default' || this.state() === 'error-message');
   readonly busy = computed(() => this.state() === 'loading' || this.state() === 'analysis');
-  readonly showIcon = computed(() => ['default', 'disabled', 'error-message'].includes(this.state()));
+  readonly showIcon = computed(() => ['default', 'disabled'].includes(this.state()));
 
   pick(e?: Event) { e?.preventDefault(); this.file()?.nativeElement.click(); }
 

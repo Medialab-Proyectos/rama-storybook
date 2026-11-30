@@ -45,7 +45,7 @@ const DOCK_RESERVE_MIN = 1280;
   host: { '(document:keydown.escape)': 'onEscape($event)', '[class.inline]': "mode() === 'inline'" },
   template: `
     <ng-template #content>
-      <header class="head" [class.simple]="!title()">
+      <header class="head" [class.simple]="!title()" [class.titled]="title() && !hasToolbar()">
         @if (hasToolbar()) {
           <div class="toolbar">
             @if (backLabel()) {
@@ -125,12 +125,12 @@ const DOCK_RESERVE_MIN = 1280;
     .scrim.open { visibility: visible; opacity: 1; }
 
     /* Figma Panel lateral: fondo blanco, borde 1px border-default, radio 20 (sin token: entre large 16 y xl 24),
-       sombra 2X-Large. Big/Small flotan a 16px del borde; full y docked van pegados al borde (sin radio). */
+       sombra X-Small. Big/Small flotan a 16px del borde; full y docked van pegados al borde (sin radio). */
     .panel {
       box-sizing: border-box; max-width: calc(100vw - 2 * var(--rama-space-16)); display: flex; flex-direction: column; overflow: hidden;
       background: var(--rama-bg-default-white); color: var(--rama-text-default-black); font-family: var(--rama-font);
       border: var(--rama-border-width-thin) solid var(--rama-border-default); border-radius: 20px;
-      box-shadow: var(--rama-shadow-2x-large); outline: none;
+      box-shadow: var(--rama-shadow-x-small); outline: none;
     }
     .scrim .panel { position: absolute; top: var(--rama-space-16); right: var(--rama-space-16); max-height: calc(100dvh - 2 * var(--rama-space-16));
       animation: slide-in-right .2s ease-out; }
@@ -161,16 +161,19 @@ const DOCK_RESERVE_MIN = 1280;
     @keyframes sheet-up { from { transform: translateY(100%); } }
     @media (prefers-reduced-motion: reduce) { .scrim .panel, .panel.docked { animation: none; } .scrim { transition: none; } }
 
-    /* Panel/Header: relleno superior 16, cierre 32 alineado a la derecha, separación 8. */
-    .head { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--rama-space-8); padding: var(--rama-space-16) var(--rama-space-16) 0; }
+    /* Figma .Header (59898:15752): relleno 24/24/10/16, separación 12 y título en la misma fila del cierre de 32. */
+    .head { position: relative; flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--rama-space-12);
+      padding: var(--rama-space-24) var(--rama-space-24) var(--rama-space-10) var(--rama-space-16); }
+    .head.titled .close { position: absolute; top: var(--rama-space-24); right: var(--rama-space-24); }
+    .head.titled .title { min-height: 32px; display: flex; align-items: center; }
+    .head.titled:has(> .close) .title { padding-right: calc(var(--rama-space-32) + var(--rama-space-10)); }
     .close { display: flex; padding: 0; border: 0; background: transparent; color: var(--rama-text-default-black); cursor: pointer; border-radius: var(--rama-radius-xs);
       transition: background-color .15s; }
     .close:hover { background: var(--rama-bg-subtle); }
     .close:focus-visible { outline: none; box-shadow: var(--rama-focus-ring); }
-    .head-text { align-self: stretch; display: flex; flex-direction: column; gap: var(--rama-space-8); padding-bottom: var(--rama-space-8);
-      border-bottom: var(--rama-border-width-thin) solid var(--rama-border-default); }
+    .head-text { align-self: stretch; display: flex; flex-direction: column; gap: var(--rama-space-8); }
     .title { margin: 0; font-size: 20px; line-height: normal; font-weight: var(--rama-weight-bold); letter-spacing: -0.4px; color: var(--rama-text-default-black); }
-    .desc { margin: 0; font-size: 14px; line-height: 20px; font-weight: var(--rama-weight-regular); color: var(--rama-text-subtle); }
+    .desc { margin: 0; font-size: 14px; line-height: 16px; font-weight: var(--rama-weight-regular); color: var(--rama-text-subtle); }
 
     /* Barra de navegación (no está en Figma: completada con tokens). Volver a la izquierda; ‹ ›, ⤢ y ✕ a la derecha. */
     .toolbar { align-self: stretch; display: flex; align-items: center; gap: var(--rama-space-8); min-height: 32px; }
@@ -193,7 +196,7 @@ const DOCK_RESERVE_MIN = 1280;
 
     /* Cuerpo: separación 16 entre bloques (Component 185 gap 16) y barra de scroll Figma (16px, pulgar border-default radio 8). */
     .body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: var(--rama-space-16);
-      padding: var(--rama-space-16);
+      padding: 0 var(--rama-space-12) 0 var(--rama-space-16);
       scrollbar-width: thin; scrollbar-color: var(--rama-border-default) transparent; }
     .body::-webkit-scrollbar { width: var(--rama-space-16); }
     .body::-webkit-scrollbar-track { background: transparent; }
@@ -201,12 +204,12 @@ const DOCK_RESERVE_MIN = 1280;
       background-clip: padding-box; border-radius: var(--rama-radius-small); }
     .body::-webkit-scrollbar-thumb:hover { background-color: var(--rama-border-inset); }
     /* Content Divider (Light version): línea 1px border-inset a sangre del panel. */
-    :host ::ng-deep .body > hr { flex: none; align-self: stretch; height: 0; margin: 0 calc(-1 * var(--rama-space-16));
+    :host ::ng-deep .body > hr { flex: none; align-self: stretch; height: 0; margin: 0 calc(-1 * var(--rama-space-12)) 0 calc(-1 * var(--rama-space-16));
       border: 0; border-top: var(--rama-border-width-thin) solid var(--rama-border-inset); }
 
-    /* Footer "Open": borde 2px border-default, relleno 16/32, separación 24, botones flex 1. */
-    .foot { flex: none; display: flex; gap: var(--rama-space-24); padding: var(--rama-space-16) var(--rama-space-32);
-      background: var(--rama-bg-default-white); border-top: var(--rama-border-width-medium) solid var(--rama-border-default); }
+    /* Figma .Footer (59898:14879): relleno 16/32, separación 16, botones flex 1. */
+    .foot { flex: none; display: flex; gap: var(--rama-space-16); padding: var(--rama-space-16) var(--rama-space-32);
+      background: var(--rama-bg-default-white); border-top: var(--rama-border-width-thin) solid var(--rama-border-default); }
     .foot:empty { display: none; }
     :host ::ng-deep .foot > * { flex: 1 1 0; min-width: 0; }
     :host ::ng-deep .foot > rama-button > button { width: 100%; }

@@ -49,9 +49,10 @@ export type TagSize = 'xs' | 'small' | 'medium' | 'large';
     .close { display: inline-flex; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: var(--rama-radius-xs); }
     .close:focus-visible { outline: none; box-shadow: var(--rama-focus-ring); }
 
-    :host(.s-xs) .tag, :host(.s-small) .tag { gap: var(--rama-space-4); padding: var(--rama-space-4) var(--rama-space-8); border-radius: var(--rama-radius-xs); }
-    :host(.s-medium) .tag { gap: var(--rama-space-8); padding: var(--rama-space-8) 10px; border-radius: var(--rama-radius-small); }
-    :host(.s-large) .tag { gap: var(--rama-space-8); padding: var(--rama-space-8) var(--rama-space-12); border-radius: var(--rama-radius-small); }
+    /* El borde de Figma va por dentro (20/24/32/36 de alto): se descuenta 1px del relleno. */
+    :host(.s-xs) .tag, :host(.s-small) .tag { gap: var(--rama-space-4); padding: calc(var(--rama-space-4) - 1px) calc(var(--rama-space-8) - 1px); border-radius: var(--rama-radius-xs); }
+    :host(.s-medium) .tag { gap: var(--rama-space-8); padding: calc(var(--rama-space-8) - 1px) 9px; border-radius: var(--rama-radius-small); }
+    :host(.s-large) .tag { gap: var(--rama-space-8); padding: calc(var(--rama-space-8) - 1px) calc(var(--rama-space-12) - 1px); border-radius: var(--rama-radius-small); }
 
     :host(.s-xs) .tag { font-size: 10px; line-height: 12px; }
     :host(.s-xs) .count, :host(.s-xs) .avatar, :host(.s-xs) .dot-box { width: 12px; height: 12px; font-size: 10px; line-height: 12px; }

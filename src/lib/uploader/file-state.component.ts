@@ -8,8 +8,8 @@ export type FileStateAction = 'none' | 'remove' | 'download';
 /**
  * Fila de archivo de los uploaders (Figma 22 Uploaders · "File State", 378 de ancho). La comparten
  * el Uploader button y el Uploader multiple.
- * - Chip "Carga de archivo": fondo neutral-100, borde 1 info, radio 8, relleno 10/16, sombra x-small;
- *   nombre 14/20 bold info. En `loading` suma "Cargando..." (12/20 bold) con el spinner 16 y separa 4.
+ * - Chip "Carga de archivo": fondo bg-subtle, borde 1 primary-emphasis, radio 8, relleno 10/16, sombra x-small;
+ *   nombre 14/16 bold info. En `loading` suma "Cargando..." (12/20 bold) con el spinner 16 y separa 4.
  * - Acción a la derecha (26×26, separación 8): papelera text-muted (`remove`) o descarga negra (`download`).
  * - Notificación debajo (separación 8): éxito en `success`, mensaje de error en `error` (`notification`).
  */
@@ -44,13 +44,13 @@ export type FileStateAction = 'none' | 'remove' | 'download';
     .row { display: flex; align-items: center; gap: var(--rama-space-8); }
     .chip {
       flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--rama-space-8); box-sizing: border-box;
-      /* Figma dibuja el borde por dentro (40 / 64 de alto): se descuenta del relleno vertical de 10. */
-      padding: calc(var(--rama-space-10) - var(--rama-border-width-thin)) var(--rama-space-16); background: var(--rama-neutral-100);
-      border: var(--rama-border-width-thin) solid var(--rama-text-information); border-radius: var(--rama-radius-small);
+      /* Figma dibuja el borde por dentro (36 / 60 de alto): se descuenta del relleno vertical de 10. */
+      padding: calc(var(--rama-space-10) - var(--rama-border-width-thin)) var(--rama-space-16); background: var(--rama-bg-subtle);
+      border: var(--rama-border-width-thin) solid var(--rama-border-primary-emphasis); border-radius: var(--rama-radius-small);
       box-shadow: var(--rama-shadow-x-small); color: var(--rama-text-information);
     }
     .chip.busy { gap: var(--rama-space-4); }
-    .name { font-size: 14px; line-height: 20px; font-weight: var(--rama-weight-bold); word-break: break-word; }
+    .name { font-size: 14px; line-height: 16px; font-weight: var(--rama-weight-bold); word-break: break-word; }
     .loading { display: flex; align-items: center; gap: var(--rama-space-4); font-size: 12px; line-height: 20px; font-weight: var(--rama-weight-bold); }
     /* El spinner de Figma va rotado 180° y reflejado en Y. */
     .spin { transform: rotate(180deg) scaleY(-1); animation: fs-spin 1s linear infinite; }

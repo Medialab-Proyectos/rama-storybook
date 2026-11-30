@@ -11,7 +11,7 @@ export type { QuickEntryGroup } from '../sidebar/nav-data';
  * Centro: buscador de 350px. Derecha: avatar con iniciales, nombre, rol y flecha.
  * "Entradas rapidas" abre el submenú: columna de enlaces y, en gris, las ayudas con imagen.
  * Responsive por el ancho del propio topbar (Figma 1728 / 1024 / 744 / 440):
- * - ≤1200px: las dos secciones de ayudas se apilan.
+ * - ≤1330px (el panel completo mide 1185 a 123 del borde): las dos secciones de ayudas se apilan.
  * - ≤900px (744): el buscador pasa a ícono y el usuario muestra solo el avatar.
  * - ≤600px (440): el botón queda solo con el ícono y el submenú muestra solo la columna de enlaces.
  */
@@ -38,7 +38,7 @@ export type { QuickEntryGroup } from '../sidebar/nav-data';
       </label>
 
       <div class="right">
-        <button type="button" class="search-btn" aria-label="Buscar" (click)="searchClick.emit()"><rama-icon name="search-normal" [size]="24" /></button>
+        <button type="button" class="search-btn" aria-label="Buscar" (click)="searchClick.emit()"><rama-icon name="search-normal" [size]="20" /></button>
         <button type="button" class="user" aria-haspopup="true" (click)="userClick.emit()">
           <span class="avatar">{{ user().initials }}</span>
           <span class="user-text"><span class="name">{{ user().name }}</span><span class="role">{{ user().role }}</span></span>
@@ -95,7 +95,7 @@ export type { QuickEntryGroup } from '../sidebar/nav-data';
     .row { display: flex; align-items: stretch; gap: var(--rama-space-8); }
     button { font: inherit; cursor: pointer; }
     .menu { display: flex; padding: var(--rama-space-12); border: 0; border-radius: var(--rama-radius-small); background: none; color: var(--rama-text-default-black); }
-    .home { display: flex; padding: var(--rama-space-8); border: var(--rama-border-width-thin) solid var(--rama-border-default); border-radius: var(--rama-radius-small);
+    .home { display: flex; padding: calc(var(--rama-space-8) - 1px); border: var(--rama-border-width-thin) solid var(--rama-border-default); border-radius: var(--rama-radius-small);
       background: var(--rama-bg-default-white); color: var(--rama-text-default-black); }
     /* "Entradas rapidas": fondo primary-surface, borde Border/Semantic/Primary 2, texto 14/16 bold primary-on-fill.
        El borde va por dentro (como en Figma): el relleno descuenta 1px para mantener 36px de alto. */
@@ -114,9 +114,9 @@ export type { QuickEntryGroup } from '../sidebar/nav-data';
     .search:focus-within { border-color: var(--rama-border-primary); box-shadow: var(--rama-focus-ring); }
     .search input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0; background: none; font: var(--rama-weight-regular) 16px/normal var(--rama-font); color: var(--rama-text-default-black); }
     .search input::placeholder { color: var(--rama-text-subtle); }
-    .search-btn { display: none; padding: var(--rama-space-8); border: 0; border-radius: var(--rama-radius-small); background: none; color: var(--rama-text-default-black); }
+    .search-btn { display: none; padding: var(--rama-space-12); border: 0; border-radius: var(--rama-radius-small); background: none; color: var(--rama-text-default-black); }
 
-    .right { display: flex; align-items: center; gap: var(--rama-space-16); }
+    .right { display: flex; align-items: center; gap: var(--rama-space-12); }
     .user { display: flex; align-items: center; gap: var(--rama-space-12); padding: 0; border: 0; background: none; border-radius: var(--rama-radius-small); text-align: left; }
     .avatar { width: 40px; height: 40px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--rama-radius-full);
       background: var(--rama-success-surface); color: var(--rama-text-success); font: var(--rama-weight-bold) 16px/20px var(--rama-font); }
@@ -129,14 +129,15 @@ export type { QuickEntryGroup } from '../sidebar/nav-data';
       background: var(--rama-bg-default-white); border: var(--rama-border-width-thin) solid var(--rama-border-default); border-radius: var(--rama-radius-large);
       box-shadow: var(--rama-shadow-small); overflow: hidden; }
     .entries { display: flex; flex-direction: column; gap: var(--rama-space-20); width: 321px; flex: none; box-sizing: border-box; padding: var(--rama-space-24); }
-    .heading { margin: 0 0 var(--rama-space-4); font: var(--rama-weight-semibold) 16px/20px var(--rama-font); letter-spacing: -0.32px; color: var(--rama-text-information); }
+    .heading { margin: -4px 0 0; font: var(--rama-weight-semibold) 16px/20px var(--rama-font); letter-spacing: -0.32px; color: var(--rama-text-information); }
     .group { display: flex; flex-direction: column; gap: var(--rama-space-8); }
     .group-title { font: var(--rama-weight-semibold) 14px/normal var(--rama-font); color: var(--rama-text-default-black); cursor: pointer; }
     .group-links { display: flex; flex-direction: column; gap: var(--rama-space-4); }
-    .group-link { font: var(--rama-weight-regular) 12px/normal var(--rama-font); color: var(--rama-text-muted); cursor: pointer; }
+    .group-link { font: var(--rama-weight-regular) 12px/normal var(--rama-font); color: var(--rama-neutral-500); cursor: pointer; }
     .group-title:hover, .group-link:hover { color: var(--rama-text-primary); }
     .only-mobile { display: none; }
-    .helps { display: flex; gap: var(--rama-space-16); padding: var(--rama-space-24); background: var(--rama-neutral-100); border-left: var(--rama-border-width-thin) solid var(--rama-border-default); }
+    .helps .heading { margin-bottom: -4px; }
+    .helps { display: flex; gap: var(--rama-space-16); padding: var(--rama-space-24); background: var(--rama-neutral-50); border-left: var(--rama-border-width-thin) solid var(--rama-border-default); }
     .help-section { display: flex; flex-direction: column; gap: var(--rama-space-12); width: 400px; }
     .help-section.second { gap: var(--rama-space-24); }
     .pad { padding: 0 var(--rama-space-12); }
@@ -147,36 +148,32 @@ export type { QuickEntryGroup } from '../sidebar/nav-data';
     .thumb { width: 176px; height: 104px; flex: none; border-radius: 6px; object-fit: cover; }
     .card-body { display: flex; flex-direction: column; gap: var(--rama-space-4); min-width: 0; }
     .card-title { font: var(--rama-weight-semibold) 14px/normal var(--rama-font); color: var(--rama-text-default-black); }
-    .card-desc { font: var(--rama-weight-regular) 12px/18px var(--rama-font); color: var(--rama-text-muted); }
+    .card-desc { font: var(--rama-weight-regular) 12px/18px var(--rama-font); color: var(--rama-neutral-500); }
     .card-action { display: inline-flex; align-items: center; gap: var(--rama-space-8); margin-top: var(--rama-space-8); font: var(--rama-weight-semibold) 14px/20px var(--rama-font);
       color: var(--rama-text-primary); cursor: pointer; }
 
     /* 1024: ayudas apiladas en una columna */
-    @container topbar (max-width: 1200px) {
-      .helps { flex-direction: column; gap: var(--rama-space-24); }
-      .help-section, .help-section.second { gap: var(--rama-space-12); }
+    @container topbar (max-width: 1330px) {
+      .helps { flex-direction: column; }
+      .entries { width: 253px; }
       .panel { left: 132px; }
     }
     /* 744: buscador como ícono, usuario solo con avatar */
     @container topbar (max-width: 900px) {
       .search, .user-text { display: none; }
       .search-btn { display: flex; }
-      /* Figma 744: panel de ~610px, columna de enlaces de 200px e imágenes de 162x96 */
-      .panel { left: 43px; top: 66px; right: 16px; max-width: none; }
-      .entries { width: 200px; padding: var(--rama-space-20); }
-      .helps { flex: 1; min-width: 0; padding: var(--rama-space-24) var(--rama-space-20); }
-      .help-section { width: auto; }
-      .card { padding-left: 0; padding-right: 0; gap: var(--rama-space-16); }
-      .pad { padding: 0; }
-      .thumb { width: 162px; height: 96px; }
+      /* Figma 744: panel de 665 (columna de enlaces de 217 y ayudas de 448) a 33 del borde derecho. */
+      .panel { left: auto; right: 33px; max-width: calc(100% - 33px); }
+      .entries { width: 217px; }
+      .helps { flex: 1; min-width: 0; }
+      .help-section { width: auto; max-width: 400px; }
     }
     /* 440: botón solo ícono; submenú solo con la columna de enlaces y "Ayudas" */
     @container topbar (max-width: 600px) {
-      .left { gap: var(--rama-space-16); }
       .quick-label { display: none; }
       .helps { display: none; }
       .only-mobile { display: block; }
-      .panel { left: 0; right: 0; max-width: none; }
+      .panel { left: 0; right: 0; top: 65px; max-width: none; }
       .entries { width: 100%; }
     }
   `,

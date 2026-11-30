@@ -18,7 +18,7 @@ const SPEC: Record<AvatarSize, AvatarSpec> = {
   '3x': { font: 14, lineHeight: 16, letterSpacing: '0', icon: 18, hoverIcon: 16, border: 1.5, detachedPad: 2, detachedStroke: 1, semiRadius: 4 },
   '4x': { font: 16, lineHeight: 20, letterSpacing: '0', icon: 24, hoverIcon: 18, border: 2, detachedPad: 3, detachedStroke: 1, semiRadius: 8 },
   '5x': { font: 18, lineHeight: 28, letterSpacing: '0', icon: 24, hoverIcon: 24, border: 2.5, detachedPad: 3, detachedStroke: 1.5, semiRadius: 8 },
-  '6x': { font: 24, lineHeight: 'normal', letterSpacing: '-0.01em', icon: 32, hoverIcon: 32, border: 3, detachedPad: 3, detachedStroke: 2, semiRadius: 12 },
+  '6x': { font: 24, lineHeight: 28, letterSpacing: '-0.01em', icon: 32, hoverIcon: 32, border: 3, detachedPad: 3, detachedStroke: 2, semiRadius: 12 },
   '7x': { font: 36, lineHeight: 40, letterSpacing: '-0.01em', icon: 40, hoverIcon: 40, border: 3.5, detachedPad: 5, detachedStroke: 2.5, semiRadius: 12 },
   '8x': { font: 48, lineHeight: 52, letterSpacing: '-0.01em', icon: 48, hoverIcon: 48, border: 3.5, detachedPad: 5, detachedStroke: 3, semiRadius: 16 },
   '9x': { font: 60, lineHeight: 68, letterSpacing: '-0.01em', icon: 56, hoverIcon: 56, border: 6, detachedPad: 10, detachedStroke: 3, semiRadius: 24 },
@@ -74,10 +74,10 @@ const SPEC: Record<AvatarSize, AvatarSpec> = {
     img { width: 100%; height: 100%; object-fit: cover; }
     .initials { font-family: var(--rama-font); font-weight: var(--rama-weight-bold); }
 
-    /* Style=Border: borde gris claro (1 a 6px según tamaño) con sombra medium (Figma Shadows/Light/Medium) */
-    :host(.s-border) .avatar { border: var(--av-border) solid var(--rama-border-inset); box-shadow: var(--rama-shadow-medium); }
+    /* Style=Border: borde gris claro (1 a 6px según tamaño) con sombra medium (Figma Shadows/Light/Medium). El trazo va por fuera y no cambia el tamaño. */
+    :host(.s-border) .avatar { box-shadow: 0 0 0 var(--av-border) var(--rama-border-inset), var(--rama-shadow-medium); }
     /* Style=Detached Border: anillo separado del avatar; separación y grosor según tamaño */
-    :host(.s-detached) .frame { padding: var(--av-pad); border: var(--av-stroke) solid var(--rama-bg-inset); }
+    :host(.s-detached) .frame { padding: var(--av-pad); box-shadow: 0 0 0 var(--av-stroke) var(--rama-bg-inset); }
 
     .overlay {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;

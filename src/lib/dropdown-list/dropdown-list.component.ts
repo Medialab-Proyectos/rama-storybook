@@ -90,12 +90,12 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
   styles: `
     /* Popover (desktop/tablet). */
     :host {
-      display: flex; flex-direction: column; box-sizing: border-box; max-height: 320px; padding: var(--rama-space-12);
+      display: flex; flex-direction: column; box-sizing: border-box; max-height: 320px; padding: calc(var(--rama-space-12) - 1px);
       background: var(--rama-bg-default-white); border: var(--rama-border-width-thin) solid var(--rama-border-inset);
       border-radius: var(--rama-radius-small); box-shadow: var(--rama-shadow-medium); font-family: var(--rama-font);
     }
     :host(:has(.list:focus-visible)) { box-shadow: var(--rama-shadow-medium), var(--rama-focus-ring); }
-    .list { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; outline: none; }
+    .list { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; padding: var(--rama-space-4) 0; overflow-y: auto; outline: none; }
     .group { padding: 17px var(--rama-space-12); font-size: 12px; line-height: normal; font-weight: var(--rama-weight-bold); color: var(--rama-text-subtle); }
     .item {
       display: flex; align-items: center; gap: var(--rama-space-8); padding: var(--rama-space-14); border-radius: var(--rama-radius-small);
