@@ -101,7 +101,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
       display: flex; align-items: center; gap: var(--rama-space-8); padding: var(--rama-space-14); border-radius: var(--rama-radius-small);
       font-weight: var(--rama-weight-medium); color: var(--rama-text-muted); cursor: pointer; user-select: none; flex: none;
     }
-    .size-large { font-size: 16px; line-height: normal; }
+    .size-large { font-size: 16px; line-height: 20px; }
     .size-medium { font-size: 14px; line-height: 16px; }
     .size-small { font-size: 12px; line-height: 16px; }
     .text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

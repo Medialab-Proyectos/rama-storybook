@@ -117,9 +117,9 @@ type View = 'days' | 'months' | 'years';
     .day.today:hover { background: var(--rama-primary-100); }
     .day.today:focus-visible { background: var(--rama-primary-200); }
     .day.today:active { background: var(--rama-primary-50); }
-    /* Seleccionado (Figma): primary-50 + texto information; sin velo en hover/foco (el foco lleva focus-ring), presionado primary-100. */
+    /* Seleccionado (Figma): primary-50 + texto information; hover y foco con velo negro 10 %, presionado primary-100. */
     .day.selected { background: var(--rama-primary-50); color: var(--cal-sel-text); border-color: transparent; }
-    .day.selected:focus-visible { box-shadow: var(--rama-focus-ring); }
+    .day.selected:hover, .day.selected:focus-visible { background-image: linear-gradient(var(--rama-black-10), var(--rama-black-10)); }
     .day.selected:active { background: var(--rama-primary-100); }
     /* Días intermedios del rango (Figma "Selected (Middle)"): hover/foco con círculo negro 5 % / 10 %. */
     td.in-range .day:not(.selected) { color: var(--cal-range-text); }
@@ -138,7 +138,8 @@ type View = 'days' | 'months' | 'years';
     .chip:focus-visible { background: var(--rama-black-10); }
     .chip:active { background: var(--rama-black-20); }
     .chip.selected { background: var(--rama-primary-50); color: var(--rama-text-information); }
-    .chip.selected:active { background: var(--rama-primary-100); }
+    .chip.selected:hover, .chip.selected:focus-visible { background-image: linear-gradient(var(--rama-black-10), var(--rama-black-10)); }
+    .chip.selected:active { background-image: none; background: var(--rama-primary-100); }
     /* Mes/año fuera de [min, max] (completado con tokens). */
     .chip:disabled { color: var(--rama-text-disabled); cursor: not-allowed; background: none; }
 

@@ -24,7 +24,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RamaAutocomplete), multi: true }],
   host: {
-    '[class.has-error]': '!!error()', '[class.is-disabled]': 'isDisabled()', '[class.is-focus]': 'open()', '[class.size-small]': "effFieldSize() === 'small'", '[class.is-multi]': 'multiple()',
+    '[class.has-error]': '!!error()', '[class.is-disabled]': 'isDisabled()', '[class.is-focus]': 'open()', '[class.size-small]': "effFieldSize() === 'small'", '[class.is-multi]': 'multiple()', '[class.is-filled]': 'selectedOptions().length > 0',
     '(focusout)': 'onFocusOut($event)',
   },
   template: `
@@ -49,7 +49,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
         </div>
         <button type="button" class="icon-btn chevron" tabindex="-1" [disabled]="isDisabled()" [attr.aria-label]="open() ? 'Cerrar opciones' : 'Abrir opciones'"
           (click)="$event.stopPropagation(); open() ? closeMenu() : openMenu(); control.focus()">
-          <rama-icon [name]="open() ? 'chevron-up' : 'chevron-down'" [size]="20" />
+          <rama-icon name="arrow-down" [class.up]="open()" [size]="20" />
         </button>
       </div>
       @if (open() && !isSheet()) {
@@ -73,7 +73,11 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
     /* Tags + texto dentro de .values; el chevron queda fijo a la derecha. */
     .values { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rama-space-8); flex: 1; min-width: 0; align-self: stretch; }
     .control { min-width: 80px; align-self: stretch; }
-    .chevron { margin-left: auto; color: var(--rama-text-default-black); }
+    .chevron { margin-left: auto; color: var(--rama-text-muted); }
+    :host(.is-focus) .chevron, :host(.is-filled) .chevron { color: var(--rama-text-default-black); }
+    .chevron .up { transform: rotate(180deg); }
+    /* Menú abierto (Figma): el placeholder se lee en Default Black. */
+    :host(.is-focus) .control::placeholder { color: var(--rama-text-default-black); opacity: 1; }
     :host(.is-disabled) .chevron { color: var(--rama-text-disabled); }
     /* Multiselect (Figma): los tags van en UNA fila y el campo conserva su alto (48 / 44 small).
        Si no caben, la fila se desplaza horizontalmente (rueda, arrastre o teclado) sin barra visible. */

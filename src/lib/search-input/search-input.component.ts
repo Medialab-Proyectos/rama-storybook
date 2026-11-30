@@ -148,9 +148,9 @@ const flatLeaves = (nodes: SearchTreeNode[]): SearchTreeNode[] => nodes.flatMap(
     .menu.small { width: 428px; }
     .menu.static { position: relative; top: 0; margin-top: var(--rama-space-8); z-index: auto; }
     .menu-head { display: flex; align-items: center; height: 22px; }
-    /* Chip Volver: #f2f4f7 (neutral-200) y texto #002133 (information-on-fill). */
+    /* Chip Volver: Background/Disabled y texto #002133 (information-on-fill). */
     .back { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 var(--rama-space-8); box-sizing: border-box; border: 0;
-      border-radius: var(--rama-radius-xs); background: var(--rama-neutral-200); color: var(--rama-information-on-fill);
+      border-radius: var(--rama-radius-xs); background: var(--rama-bg-disabled); color: var(--rama-information-on-fill);
       font: var(--rama-weight-semibold) 10px/normal var(--rama-font); cursor: pointer; }
     .back rama-icon { color: var(--rama-text-default-black); }
     .flip { transform: rotate(180deg); }
