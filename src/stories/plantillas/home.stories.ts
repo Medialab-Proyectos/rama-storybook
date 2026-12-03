@@ -11,7 +11,7 @@ import { RamaTopbar } from '../../lib/topbar/topbar.component';
 const meta: Meta = {
   title: 'Plantillas/Home',
   decorators: [moduleMetadata({ imports: [RamaIcon, RamaTopbar] })],
-  parameters: { layout: 'fullscreen' },
+  parameters: { controls: { disable: true }, layout: 'fullscreen' },
 };
 export default meta;
 

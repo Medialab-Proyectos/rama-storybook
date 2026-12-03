@@ -30,7 +30,7 @@ let nextId = 0;
           <span class="busy-count">{{ loadedCount() }}/{{ items().length }} documentos cargados</span>
         </div>
       } @else {
-        <button type="button" class="drop-btn" [attr.aria-describedby]="hintId" [disabled]="disabled() || full()" (click)="fileInput().nativeElement.click()">{{ buttonLabel() }}</button>
+        <button type="button" class="drop-btn" [attr.aria-describedby]="hintId" [disabled]="disabled() || full()" (click)="fileInput.click()">{{ buttonLabel() }}</button>
         @if (secondLabel()) {
           <button type="button" class="drop-link" [disabled]="disabled()" (click)="secondAction.emit()">{{ secondLabel() }}</button>
         }
@@ -115,7 +115,7 @@ export class RamaUploader {
   readonly label = input('Sube uno o varios documentos');
   readonly hint = input('El documento debe ser tipo PDF o Excel y no superar los 10 MB.');
   readonly buttonLabel = input('Agregar documentos');
-  /** Enlace de texto opcional bajo el botón (Figma secondButton); vacío = oculto. */
+  /** Enlace de texto opcional bajo el botón; vacío = oculto. */
   readonly secondLabel = input('');
   /** Extensiones permitidas separadas por coma, p. ej. ".pdf,.xls,.xlsx". */
   readonly accept = input('.pdf,.xls,.xlsx');
@@ -123,12 +123,12 @@ export class RamaUploader {
   readonly multiple = input(true);
   readonly maxFiles = input(10);
   readonly disabled = input(false);
-  /** true = ocupa el 100% del contenedor (sin el máximo de 378 de Figma). */
+  /** true = ocupa el 100% del contenedor. */
   readonly fullWidth = input(false);
   readonly removable = input(true);
   readonly showSuccess = input(true);
   readonly showErrorNotification = input(true);
-  /** Acción del archivo cargado: quitar (papelera) o descargar (Figma "File loaded + Download icon"). */
+  /** Acción del archivo cargado: quitar (papelera) o descargar. */
   readonly fileAction = input<'remove' | 'download'>('remove');
   readonly items = model<UploadItem[]>([]);
   readonly filesAdded = output<UploadItem[]>();

@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { RamaIcon } from '../icon/icon.component';
 
-export type BadgeType = 'primary' | 'info' | 'success' | 'caution' | 'warning' | 'error' | 'neutral';
+export type BadgeType = 'primary' | 'info' | 'success' | 'caution' | 'warning' | 'error' | 'error-okr' | 'neutral';
 export type BadgeSize = 'small' | 'medium' | 'large';
 
 /**
  * Badge Rama (Figma: 7 Badges). Etiqueta con fondo de color para estados y categorías.
  * Todos los elementos son opcionales y van en este orden: ícono, contador, avatar, punto,
  * texto y botón de quitar. El texto se proyecta como contenido.
- * Nota: en Figma el tipo "Error" usa la paleta rosa (OKR pink), no la roja.
+ * Figma: `error` = "Error normal" (rojo) y `error-okr` = "Error OKR" (rosa, solo para OKR).
  */
 @Component({
   selector: 'rama-badge',
@@ -58,7 +58,8 @@ export type BadgeSize = 'small' | 'medium' | 'large';
     :host(.t-success) { --_bg: var(--rama-success-surface); --_fg: var(--rama-text-success); --_num-bg: var(--rama-success-fill); --_num-fg: var(--rama-text-success); }
     :host(.t-caution) { --_bg: var(--rama-caution-surface); --_fg: var(--rama-text-caution); --_num-bg: var(--rama-caution-fill); --_num-fg: var(--rama-text-caution); }
     :host(.t-warning) { --_bg: var(--rama-warning-surface); --_fg: var(--rama-text-warning); --_num-bg: var(--rama-warning-fill); --_num-fg: var(--rama-text-warning); }
-    :host(.t-error) { --_bg: var(--rama-okr-pink); --_fg: var(--rama-pink-700); --_num-bg: var(--rama-pink-500); --_num-fg: var(--rama-text-default-white); }
+    :host(.t-error-okr) { --_bg: var(--rama-okr-pink); --_fg: var(--rama-pink-700); --_num-bg: var(--rama-pink-500); --_num-fg: var(--rama-text-default-white); }
+    :host(.t-error) { --_bg: var(--rama-error-surface); --_fg: var(--rama-error-on-fill); --_num-bg: var(--rama-error-fill); --_num-fg: var(--rama-text-default-white); }
     :host(.t-neutral) { --_bg: var(--rama-neutro-fill); --_fg: var(--rama-text-muted); --_num-bg: var(--rama-neutro-on-fill); --_num-fg: var(--rama-text-muted); }
   `,
 })

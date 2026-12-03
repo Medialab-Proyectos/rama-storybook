@@ -11,8 +11,9 @@
     "build-storybook": "ng run rama-storybook:build-storybook",
     "tokens": "node scripts/build-tokens.mjs",
     "icons": "node scripts/build-icons.mjs",
-    "prestorybook": "npm run tokens",
-    "prebuild-storybook": "npm run tokens"
+    "prestorybook": "npm run tokens && npm run html",
+    "prebuild-storybook": "npm run tokens && npm run html",
+    "html": "node scripts/build-html.mjs"
   },
   "private": true,
   "packageManager": "npm@11.9.0",

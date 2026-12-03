@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { borderWidth, grids, radius, spacing } from '../../tokens/tokens';
 
-const meta: Meta = { title: 'Fundamentos/Espacios, grillas y bordes', tags: ['!autodocs'], parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Fundamentos/Espacios, grillas y bordes', tags: ['!autodocs'], parameters: { controls: { disable: true }, layout: 'padded' } };
 export default meta;
 
 export const Espacios: StoryObj = {
@@ -52,7 +52,7 @@ export const Bordes: StoryObj = {
     template: `
       <div class="sb-doc">
         <h2>Border radius</h2>
-        <p class="sb-lead">Variables <code>--rama-radius-*</code>. <i>small</i> (8px) es el radio por defecto de botones e inputs; <i>large</i> para tarjetas; <i>full</i> para pills y avatares.</p>
+        <p class="sb-lead">Variables <code>--rama-radius-*</code>. Dónde va cada una está en la guía.</p>
         <div class="sb-grid-tiles">
           @for (r of radius; track r.n) {
             <div class="sb-tile"><div style="width:80px;height:80px;background:var(--rama-primary-100);border:2px solid var(--rama-primary-400)" [style.border-radius.px]="r.v"></div>

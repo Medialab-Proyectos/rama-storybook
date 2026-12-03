@@ -75,6 +75,20 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "elements": {
+              "browser": "src/elements/main.ts",
+              "index": false,
+              "outputPath": {
+                "base": "dist/elements",
+                "browser": ""
+              },
+              "outputHashing": "none",
+              "assets": [],
+              "styles": [],
+              "optimization": true,
+              "sourceMap": false,
+              "extractLicenses": false
             }
           },
           "defaultConfiguration": "production"

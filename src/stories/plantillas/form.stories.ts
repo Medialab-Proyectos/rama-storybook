@@ -4,10 +4,10 @@ import { RamaForm } from '../../lib/form/form.component';
 import { FORM_IMPORTS, FORM_OPTIONS, SENTENCIA_FORM } from '../shared/sentencia-form';
 
 const meta: Meta<RamaForm> = {
-  title: 'Organismos/Formulario',
+  title: 'Plantillas/Formulario',
   component: RamaForm,
   decorators: [moduleMetadata({ imports: FORM_IMPORTS })],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { disable: true }, layout: 'padded' },
 };
 export default meta;
 
@@ -17,9 +17,7 @@ export const CrearSentencia: StoryObj<RamaForm> = {
     props: { opts: FORM_OPTIONS },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Formulario del Figma (contenido de 20 Modals · Type=Modal). <code>rama-form</code> agrupa los bloques con 16px;
-          <code>rama-form-section</code> pone el título (12 bold) y los campos en 1, 2 o 3 columnas; <code>rama-form-divider</code> separa bloques;
-          los campos agrupados van en una <code>rama-card</code> con su acción "Agregar". Las etiquetas usan el color Secondary (gris).</p>
+        <p class="sb-lead"><code>rama-form</code> agrupa los bloques, <code>rama-form-section</code> ordena los campos en 1, 2 o 3 columnas y <code>rama-form-divider</code> los separa.</p>
         <div style="max-width:652px">${SENTENCIA_FORM}</div>
       </div>`,
   }),
@@ -31,7 +29,7 @@ export const UnaColumna: StoryObj<RamaForm> = {
     props: { opts: FORM_OPTIONS },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">En contenedores de 480px o menos (p. ej. el modal Small de 390px) todas las secciones pasan a una sola columna.</p>
+        <p class="sb-lead">En contenedores de 480 px o menos, todo pasa a una sola columna.</p>
         <div style="max-width:358px">${SENTENCIA_FORM}</div>
       </div>`,
   }),

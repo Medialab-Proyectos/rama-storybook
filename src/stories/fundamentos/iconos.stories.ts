@@ -33,13 +33,7 @@ interface Group { id: string; label: string; names: readonly string[]; shown: re
   template: `
     <div class="sb-doc">
       <h2>Íconos</h2>
-      <p class="sb-lead">
-        {{ coreCount }} íconos core ({{ fromFigma }} descargados de Figma + set provisional del wireframe), síncronos, y
-        {{ ramaTotal }} íconos del set completo de la página "1.3 Iconos" de Figma, en {{ catCount }} categorías, que se cargan
-        bajo demanda por categoría. Uso: <code>&lt;rama-icon name="arrows-arrow-left" [size]="16" /&gt;</code>.
-        Los de estilo relleno (Icon Type 2) terminan en <code>-bold</code>. El color hereda de <code>color</code>.
-        Haz clic en un ícono para copiar su nombre.
-      </p>
+      <p class="sb-lead">Haz clic en un ícono para copiar su nombre. Los de relleno terminan en <code>-bold</code>.</p>
       <div class="bar">
         <input class="search" type="search" placeholder="Buscar ícono por nombre (p. ej. arrow, trash, bold)…" aria-label="Buscar ícono"
           [value]="query()" (input)="setQuery($any($event.target).value)" />
@@ -158,10 +152,12 @@ const meta: Meta<RamaIcon> = {
 export default meta;
 
 export const Icono: StoryObj<RamaIcon> = {
+  parameters: { controls: { include: ['name'] } },
   render: (args) => ({ props: args, template: `<rama-icon [name]="name" [size]="size" [strokeWidth]="strokeWidth" style="color:var(--rama-primary-400)" />` }),
 };
 
 export const Galeria: StoryObj<RamaIcon> = {
+  parameters: { controls: { disable: true } },
   name: 'Galería',
   render: (args) => ({
     props: args,

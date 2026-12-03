@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, forwardRef, inject, input, model, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, forwardRef, inject, input, model, output, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { RamaIcon } from '../icon/icon.component';
 import { RamaSearchTable } from '../search-table/search-table.component';
@@ -15,8 +15,8 @@ export interface DropdownOption {
 }
 export type DropdownItemType = 'icon' | 'checkbox' | 'text';
 export type DropdownSize = 'large' | 'medium' | 'small';
-/** `popover`: tarjeta flotante (desktop/tablet). `sheet`: hoja inferior móvil (Figma Dropdown list · Mobile). */
-export type DropdownPresentation = 'popover' | 'sheet';
+/** `auto`: hoja en móvil y tarjeta en lo demás. `popover`: tarjeta flotante (desktop/tablet). `sheet`: hoja inferior móvil (Figma Dropdown list · Mobile). */
+export type DropdownPresentation = 'auto' | 'popover' | 'sheet';
 
 /** Ancho de viewport bajo el cual `presentation="auto"` usa la hoja inferior (Figma Mobile 390px). */
 export const RAMA_SHEET_MEDIA = '(max-width: 600px)';
@@ -29,7 +29,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
  * Funciona sola (foco en la lista, flechas/Home/End/Enter/Espacio/Esc) o controlada por un
  * campo (autocomplete): en ese caso el campo pasa `selected` y reenvía las teclas a `handleKey()`.
  *
- * `presentation="sheet"` dibuja la variante Mobile: barra con asa y botón cerrar, buscador
+ * En móvil (o con `presentation="sheet"`) dibuja la variante Mobile: barra con asa y botón cerrar, buscador
  * (rama-search-table) que filtra la lista y divisor inferior. El buscador maneja ↑/↓/Enter/Esc.
  * El mismo componente lo usa el autocomplete en móvil, así hay una sola implementación de la hoja.
  * La clase de host/ítem `is-hover` del story solo fija el estado para la documentación.
@@ -40,11 +40,11 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RamaDropdownList), multi: true }],
   host: {
-    '[class.sheet]': "presentation() === 'sheet'",
-    '[style.width]': "presentation() === 'sheet' ? null : width()",
+    '[class.sheet]': "isSheet()",
+    '[style.width]': "isSheet() ? null : width()",
   },
   template: `
-    @if (presentation() === 'sheet') {
+    @if (isSheet()) {
       <div class="handle-bar">
         <span class="handle" aria-hidden="true"></span>
         <button type="button" class="close-btn" [attr.aria-label]="closeLabel()" (click)="close.emit()">
@@ -54,7 +54,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
     }
     <!-- En popover .panel es display: contents (no agrega caja). -->
     <div class="panel">
-      @if (presentation() === 'sheet') {
+      @if (isSheet()) {
         <rama-search-table class="search" [shadow]="false" [placeholder]="searchPlaceholder()" [ariaLabel]="searchPlaceholder() + ' en ' + ariaLabel()"
           [(value)]="query" (keydown)="onSearchKey($event)" />
       }
@@ -66,7 +66,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
           @if (row.kind === 'group') {
             <div class="group" role="presentation">{{ row.label }}</div>
           } @else {
-            <div class="item" role="option" [id]="optionId(row.index)" [class]="'size-' + size()"
+            <div class="item" role="option" [id]="optionId(row.index)" [class]="'size-' + (isSheet() ? 'small' : size())"
               [class.selected]="isSelected(row.option.value)" [class.active]="row.index === activeIndex()"
               [class.disabled]="row.option.disabled" [attr.aria-selected]="isSelected(row.option.value)"
               [attr.aria-disabled]="row.option.disabled || null"
@@ -85,7 +85,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
         }
       </div>
     </div>
-    @if (presentation() === 'sheet') { <div class="divider" aria-hidden="true"></div> }
+    @if (isSheet()) { <div class="divider" aria-hidden="true"></div> }
   `,
   styles: `
     /* Popover (desktop/tablet). */
@@ -158,7 +158,10 @@ export class RamaDropdownList implements ControlValueAccessor {
   readonly selected = input<string[] | null>(null);
   /** Desactiva el manejo de teclado propio cuando la lista la controla otro campo. */
   readonly standalone = input(true);
-  readonly presentation = input<DropdownPresentation>('popover');
+  /** `auto`: hoja inferior en móvil (600 px o menos) y tarjeta en lo demás. `popover` y `sheet` lo fijan. */
+  readonly presentation = input<DropdownPresentation>('auto');
+  private readonly mobile = signal(false);
+  readonly isSheet = computed(() => this.presentation() === 'sheet' || (this.presentation() === 'auto' && this.mobile()));
   /** Texto del buscador de la hoja móvil. */
   readonly searchPlaceholder = input('Buscar');
   readonly closeLabel = input('Cerrar');
@@ -174,7 +177,7 @@ export class RamaDropdownList implements ControlValueAccessor {
 
   /** Opciones visibles: en la hoja se filtran con el buscador. */
   readonly visible = computed(() => {
-    const q = this.presentation() === 'sheet' ? norm(this.query().trim()) : '';
+    const q = this.isSheet() ? norm(this.query().trim()) : '';
     return q ? this.options().filter(o => norm(o.label).includes(q)) : this.options();
   });
 
@@ -193,6 +196,13 @@ export class RamaDropdownList implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   constructor() {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      const mq = window.matchMedia(RAMA_SHEET_MEDIA);
+      const update = () => this.mobile.set(mq.matches);
+      update();
+      mq.addEventListener('change', update);
+      inject(DestroyRef).onDestroy(() => mq.removeEventListener('change', update));
+    }
     // Mantiene visible el ítem activo al navegar con teclado.
     effect(() => {
       const i = this.activeIndex();
@@ -200,7 +210,7 @@ export class RamaDropdownList implements ControlValueAccessor {
     });
     // En la hoja el buscador hace de combobox: se le asignan los atributos ARIA sin tocar rama-search-table.
     effect(() => {
-      const sheet = this.presentation() === 'sheet';
+      const sheet = this.isSheet();
       const active = this.activeIndex() >= 0 ? this.optionId(this.activeIndex()) : null;
       queueMicrotask(() => {
         const field = this.searchField();
@@ -215,7 +225,7 @@ export class RamaDropdownList implements ControlValueAccessor {
     // Al filtrar, el ítem activo pasa al primero visible.
     effect(() => {
       this.query();
-      if (this.presentation() === 'sheet' && this.query()) this.activeIndex.set(this.visible().findIndex(o => !o.disabled));
+      if (this.isSheet() && this.query()) this.activeIndex.set(this.visible().findIndex(o => !o.disabled));
     });
   }
 

@@ -1,0 +1,54 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Downloads, LiveExample, UseIt } from '../../.storybook/code/library';
+
+<Meta title="HTML, CSS y JavaScript" />
+
+# Usar Rama con HTML, CSS y JavaScript
+
+Los componentes se pueden usar en Angular o en cualquier página HTML. Los dos salen del mismo código: lo que cambia en uno cambia en el otro.
+
+## Qué opción usar
+
+<table className="sb-table">
+  <thead><tr><th>Opción</th><th>Cuándo</th><th>Qué necesitas</th></tr></thead>
+  <tbody>
+    <tr><td><b>Angular</b></td><td>El proyecto es Angular.</td><td>Importar el componente.</td></tr>
+    <tr><td><b>HTML + CSS</b></td><td>Solo necesitas la parte visual, o ya tienes tu propio JavaScript.</td><td><code>rama.css</code></td></tr>
+    <tr><td><b>JavaScript</b></td><td>Necesitas el componente funcionando: calendario, tabla, modal, autocompletar, cargar archivos.</td><td><code>rama.css</code> y <code>rama.js</code></td></tr>
+  </tbody>
+</table>
+
+## 1. Enlazar los archivos
+
+<UseIt />
+
+O descárgalos y sírvelos desde tu proyecto:
+
+<Downloads />
+
+`rama.js` es un módulo: la página debe abrirse desde un servidor (no con doble clic sobre el archivo).
+
+## 2. Copiar el código
+
+En la página **Docs** de cada componente, debajo de cada ejemplo, están las pestañas **Angular**, **HTML**, **CSS** y **JavaScript**. El botón «Abrir en una página aparte» muestra el ejemplo fuera de Storybook.
+
+## 3. Usar las etiquetas
+
+- **Textos, números y opciones de sí o no:** como atributos, en minúscula y con guion: `lead-icon="add"`, `disabled`.
+- **Listas y objetos:** desde JavaScript: `pestañas.tabs = [{ label: 'Uno' }]`.
+- **Eventos:** `addEventListener`; el dato llega en `event.detail`.
+- **Formularios:** con `name`, el valor se envía con el `<form>`. También está en `elemento.value`.
+
+## 4. Cambiar de empresa
+
+```html
+<html data-theme="ecopetrol">
+```
+
+Sin `data-theme` se usa Rama.
+
+## Ejemplo funcionando
+
+Esta página es HTML, sin Angular:
+
+<LiveExample />

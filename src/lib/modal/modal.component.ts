@@ -55,7 +55,7 @@ let nextId = 0;
           (click)="$event.stopPropagation()" (keydown)="onKeydown($event)">
           @if (variant() === 'confirm') {
             <div class="close-row">
-              <button type="button" class="close" data-dialog-close aria-label="Cerrar" (click)="close()"><rama-icon name="close-bold" [size]="closeSize()" /></button>
+              @if (closable()) { <button type="button" class="close" data-dialog-close aria-label="Cerrar" (click)="close()"><rama-icon name="close-bold" [size]="closeSize()" /></button> }
             </div>
             <div class="confirm-body">
               @if (featuredIcon(); as name) { <span [class]="'featured ' + tone()" aria-hidden="true"><rama-icon [name]="name" [size]="20" /></span> }
@@ -70,7 +70,7 @@ let nextId = 0;
                 @if (description()) { <p class="desc" [id]="descId">{{ description() }}</p> }
               </div>
               <div class="head-action"><ng-container [ngTemplateOutlet]="actionSlot" /></div>
-              <button type="button" class="close" data-dialog-close aria-label="Cerrar" (click)="close()"><rama-icon name="close-bold" [size]="closeSize()" /></button>
+              @if (closable()) { <button type="button" class="close" data-dialog-close aria-label="Cerrar" (click)="close()"><rama-icon name="close-bold" [size]="closeSize()" /></button> }
             </header>
             <div class="content"><ng-container [ngTemplateOutlet]="bodySlot" /></div>
             <footer class="foot">
@@ -185,11 +185,13 @@ export class RamaModal {
   readonly size = input<ModalSize>('large');
   readonly title = input('');
   readonly description = input<string>();
-  /** Nota al inicio del footer (Figma: "Los campos señalados son obligatorios*."). */
+  /** Nota al inicio del footer. */
   readonly requiredNote = input<string>();
   /** Ícono destacado del pop up. Sin valor usa el del tono; `null` lo oculta. */
   readonly icon = input<string | null | undefined>(undefined);
   readonly tone = input<ModalTone>('caution');
+  /** Botón de cerrar. */
+  readonly closable = input(true);
   readonly closeOnBackdrop = input(true);
   readonly closeOnEscape = input(true);
   readonly closed = output<void>();

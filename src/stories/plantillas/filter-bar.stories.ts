@@ -19,7 +19,7 @@ import {
 const meta: Meta = {
   title: 'Plantillas/Barra de filtros',
   decorators: [moduleMetadata({ imports: [...FILTER_IMPORTS, RamaTable, RamaButton] })],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { disable: true }, layout: 'padded' },
 };
 export default meta;
 type Story = StoryObj;

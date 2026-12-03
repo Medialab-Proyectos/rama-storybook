@@ -1,48 +1,78 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenExample } from '../../.storybook/code/library';
 
 <Meta title="Introducción" />
 
 # Rama · Sistema de diseño
 
-Implementación en Angular del sistema de diseño **Rama** de Figma (archivo *Rama (3)*), organizada con Atomic Design.
+## De dónde sale cada cosa
 
-## Origen de los datos
+Todo parte del archivo **Rama** de Figma. Esta tabla dice dónde está cada pieza y cómo se usa.
 
-- **Tokens** (colores, tipografía, espacios, radios, bordes, sombras, desenfoques y grillas): exportados de Figma con el plugin *Design Tokens*. Viven en `src/tokens/tokens.ts`; el comando `npm run tokens` genera `src/styles/tokens.css` con todas las variables `--rama-*`.
-- **Temas**: el archivo de Figma tiene dos modos de color. **Rama** (azul, por defecto) es el que usan los componentes; **Ecopetrol** (verde) es el del export JSON. Difieren en la escala primaria y en los semánticos information, caution, warning y el borde default. Cámbialo con el selector "Tema" de la barra superior; en una app, con `data-theme="ecopetrol"` en `<html>`.
-- **Íconos**: el sistema usa Iconsax y el set completo de la página "1.3 Iconos" de Figma ya está importado: 2261 íconos en `public/icons/rama/<categoria>/` (Essential Icons de trazo, Icon Type 1 lineal, Icon Type 2 relleno con sufijo `-bold`, y Extra Icons), con nombres como `arrows-arrow-left`, `essential-trash-bold` o `essential-icons-zoom-in`. Los core que usan los componentes siguen en `public/icons/*.svg` con sus nombres de siempre y se cargan de forma síncrona; los del set completo los carga `<rama-icon>` bajo demanda, un chunk por categoría. Búscalos y copia su nombre en Fundamentos › Íconos › Galería. Para re-importar desde Figma: exporta como SVG los 4 frames de la página y corre `node scripts/figma-icons/import.mjs <carpeta>` (instrucciones en la cabecera del script); después, o al agregar un SVG a mano, corre `npm run icons`.
-- **Componentes**: construidos a partir de las páginas de Figma (variantes, estados y valores exactos), comparados con capturas de cada una.
-- **Menú y sidebar**: versión "[NEW]" de Figma (página 2 Menu / Sidebar navigator): sidebar con módulos e íconos, búsqueda rápida, submenú con ayudas, y topbar con "Entradas rapidas" en los tamaños 1728 / 1024 / 744 / 440. Las imágenes de ejemplo están en `public/nav/`.
+<table className="sb-table">
+  <thead><tr><th>Qué</th><th>En Figma</th><th>En el código</th><th>Cómo se usa</th></tr></thead>
+  <tbody>
+    <tr><td><b>Tokens</b><br />Color, tipografía, espacios, radios, bordes y sombras</td><td>1. Fundamentos</td><td><code>src/tokens/tokens.ts</code></td><td>Variables CSS <code>--rama-*</code></td></tr>
+    <tr><td><b>Temas por empresa</b></td><td>Colección Brand: modos Rama y Ecopetrol</td><td><code>data-theme</code></td><td>Rama es el tema base. Para Ecopetrol: <code>{'<html data-theme="ecopetrol">'}</code></td></tr>
+    <tr><td><b>Íconos</b><br />Iconsax</td><td>1.3 Iconos</td><td><code>public/icons</code></td><td>Copia el nombre en Fundamentos › Íconos › Galería</td></tr>
+    <tr><td><b>Componentes</b></td><td>2. Navegación a 8. Utilidades</td><td><code>src/lib</code></td><td>Angular, HTML + CSS o JavaScript, en la página Docs de cada uno</td></tr>
+    <tr><td><b>Plantillas</b></td><td>9. Patrones</td><td><code>src/stories/plantillas</code></td><td>Como guía para armar pantallas</td></tr>
+  </tbody>
+</table>
+
+### Cómo se actualiza
+
+<ol>
+  <li>El cambio se hace primero en Figma.</li>
+  <li>Se pasa a <code>tokens.ts</code> o al componente. Los archivos generados (<code>tokens.css</code>, <code>rama.css</code>, <code>rama.js</code>) no se editan a mano.</li>
+  <li>Al publicar Storybook, las tres versiones (Angular, HTML + CSS y JavaScript) se generan de nuevo.</li>
+</ol>
+
+Para revisar un tema, usa el selector **Rama (azul)** de la barra superior. Qué paletas cambian por empresa: Fundamentos › Colores › Paletas por empresa.
 
 ## Organización: Atomic Design
 
-El Storybook se ordena de lo más simple a lo más compuesto:
+De lo más simple a lo más compuesto. Un componente solo contiene piezas de su nivel o de niveles inferiores.
 
-| Nivel | Qué contiene | Componentes |
-|---|---|---|
-| **Fundamentos** | Los tokens: las decisiones de diseño que no son componentes. | Colores, Tipografía, Íconos, Sombras y desenfoques, Espacios, grillas y bordes |
-| **Átomos** | Las piezas mínimas de interfaz; no se pueden dividir sin perder su función. | Button, Badge, Tag, Avatar, Label, Checkbox y Radio, Table button, Porcentaje |
-| **Moléculas** | Grupos pequeños de átomos que cumplen una sola tarea. | Input y Text area (label + caja + ayuda), Button group, Breadcrumb, Tabs, Search table, Dropdown list, Calendar, Alert, Card, File state, Uploader button |
-| **Organismos** | Secciones completas de interfaz que combinan moléculas y átomos. | Menú y Sidebar, Formulario, Autocomplete, Search input, Datepicker, Table, Modal y Pop up, Panel lateral, Uploader card, Uploader de documentos |
-| **Plantillas** | Estructuras de pantalla con los organismos ubicados, sin contenido real. | Por construir (p. ej. Home de Figma) |
-| **Páginas** | Plantillas con contenido real de un producto. | Por construir |
-| **Guías** | Pautas de uso que comparan o explican componentes; no son componentes. | Badge vs Tag |
-
-**Regla del sistema:** un componente solo puede contener piezas de su mismo nivel o de niveles inferiores (p. ej. el Datepicker es organismo porque contiene el Calendar, que es molécula).
-
-Cada historia indica en su componente la página de Figma de la que sale (archivo **Rama (3)**). El código vive en `src/lib/` y las historias en `src/stories/<nivel>/`.
+<table className="sb-table">
+  <thead><tr><th>Nivel</th><th>Qué contiene</th><th>Componentes</th></tr></thead>
+  <tbody>
+    <tr><td><b>Fundamentos</b></td><td>Las decisiones de diseño: tokens e íconos.</td><td>Colores, Tipografía, Íconos, Sombras y desenfoques, Espacios, grillas y bordes</td></tr>
+    <tr><td><b>Átomos</b></td><td>Las piezas mínimas de interfaz.</td><td>Button, Badge, Tag, Avatar, Label, Tooltip, Scroll bar, Checkbox, Radio, Table button, Porcentaje, Animación de carga</td></tr>
+    <tr><td><b>Moléculas</b></td><td>Grupos de átomos que cumplen una sola tarea.</td><td>Input text, Text area, Button group, Breadcrumb, Tabs, Stepper, Search table, Dropdown list, Calendar, Alert, Card, File state, Uploader button</td></tr>
+    <tr><td><b>Organismos</b></td><td>Secciones completas de interfaz.</td><td>Menú y Sidebar, Autocomplete, Search input, Datepicker, Table, Modal y Pop up, Panel lateral, Uploader masivo, Uploader de documentos</td></tr>
+    <tr><td><b>Plantillas</b></td><td>Pantallas armadas con organismos.</td><td>Home, Formulario, Barra de búsqueda, Barra de filtros, Bandeja, Mis responsabilidades</td></tr>
+    <tr><td><b>Guías</b></td><td>Pautas que comparan componentes.</td><td>Badge vs Tag</td></tr>
+  </tbody>
+</table>
 
 ## Cómo usar los tokens
 
-```css
-.mi-tarjeta {
+Usa el token por su función, no el color de la paleta: así el componente cambia solo con el tema. Los ejemplos muestran el resultado y su código.
+
+<TokenExample title="Una tarjeta" html={'<div class="mi-tarjeta">Tarjeta con tokens</div>'} css={`.mi-tarjeta {
   background: var(--rama-bg-default-white);
   border: var(--rama-border-width-thin) solid var(--rama-border-inset);
   border-radius: var(--rama-radius-large);
   padding: var(--rama-space-16);
   box-shadow: var(--rama-shadow-small);
   color: var(--rama-text-default-black);
-}
-```
+}`} />
 
-Para los estados usa los tokens semánticos y no el hex de la paleta: `--rama-error-surface`, `--rama-text-error`, `--rama-border-error-emphasis`, etc.
+<TokenExample title="Un mensaje de error" html={'<p class="mi-error">La fecha no es válida.</p>'} css={`.mi-error {
+  background: var(--rama-error-surface);
+  border: var(--rama-border-width-thin) solid var(--rama-border-error-emphasis);
+  border-radius: var(--rama-radius-small);
+  padding: var(--rama-space-12) var(--rama-space-16);
+  margin: 0;
+  font: var(--rama-weight-medium) 14px/20px var(--rama-font);
+  color: var(--rama-text-error);
+}`} />
+
+<TokenExample title="Un elemento seleccionado, que cambia con la empresa" html={'<div class="mi-opcion">Integridad operativa</div>'} css={`.mi-opcion {
+  background: var(--rama-primary-selected);
+  border-left: var(--rama-border-width-thick) solid var(--rama-border-primary-2);
+  padding: var(--rama-space-12) var(--rama-space-16);
+  font: var(--rama-weight-semibold) 14px/20px var(--rama-font);
+  color: var(--rama-text-default-black);
+}`} />

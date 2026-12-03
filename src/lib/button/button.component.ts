@@ -87,7 +87,7 @@ export type ButtonTone = 'primary' | 'secondary';
 export class RamaButton {
   readonly variant = input<ButtonVariant>('filled');
   readonly size = input<ButtonSize>('medium');
-  /** Tono de color (Figma "Focus"): primary = Principal 2 (550), secondary = relleno Primary/300. */
+  /** Tono de color. */
   readonly tone = input<ButtonTone>('primary');
   /** Large y XL usan íconos de 24px; los demás, 20px. */
   readonly iconSize = computed(() => (this.size() === 'large' || this.size() === 'xl' ? 24 : 20));

@@ -67,14 +67,14 @@ export class RamaTextarea implements ControlValueAccessor {
   readonly helper = input<string>();
   readonly error = input<string>();
   readonly maxLength = input<number>();
-  /** Filas visibles. Sin valor, la caja toma el alto del componente de Figma (140px). */
+  /** Filas visibles. Sin valor, la caja mide 140 px. */
   readonly rows = input<number>();
   readonly disabled = input(false);
-  /** Ícono de info (18px) dentro de la caja, debajo del texto (Figma Text Area · tooltip). */
+  /** Ícono de info (18px) dentro de la caja, debajo del texto. */
   readonly tooltip = input<string>();
   /** Ayuda junto a la etiqueta (ícono de info de 14px). */
   readonly labelTooltip = input<string>();
-  /** Color de la etiqueta (Figma Label · Color). Por defecto Primary, también dentro de rama-form. */
+  /** Color de la etiqueta. Por defecto Primary, también dentro de rama-form. */
   readonly labelColor = input<LabelColor>();
 
   readonly id = uniqueFieldId('rama-textarea');

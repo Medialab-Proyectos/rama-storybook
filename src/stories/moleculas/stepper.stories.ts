@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaStepper, StepperItem } from '../../lib/stepper/stepper.component';
 import { RamaButton } from '../../lib/button/button.component';
+import { figma, pick, stateClass } from '../figma';
 
 const iniciarSesion: StepperItem[] = [
   { label: 'Datos básicos' }, { label: 'Asistentes' }, { label: 'Configuración agenda' },
@@ -17,14 +18,13 @@ const meta: Meta<RamaStepper> = {
 };
 export default meta;
 
-export const Playground: StoryObj<RamaStepper> = {
-  render: (args) => ({
-    props: { ...args },
-    template: `<div style="max-width:1185px"><rama-stepper [steps]="steps" [(current)]="current" [linear]="linear" [clickable]="clickable" [ariaLabel]="ariaLabel" /></div>`,
-  }),
-};
+export const Playground = figma({ 'Pasos': pick('3', '2', '3', '4', '5'), 'Paso activo': pick('2', '1', '2', '3', '4', '5'), 'Interaction': ['Default', 'Hover', 'Focus'], 'Etiqueta': 'Paso' }, p => ({
+  props: { steps: Array.from({ length: Number(p['Pasos']) }, (_, i) => ({ label: p['Etiqueta'] + ' ' + (i + 1) })), current: Math.min(Number(p['Paso activo']), Number(p['Pasos'])) - 1, cls: stateClass(p['Interaction']) },
+  template: `<div style="max-width:1185px"><rama-stepper [class]="cls" [steps]="steps" [(current)]="current" ariaLabel="Pasos" /></div>`,
+}));
 
 export const Estados: StoryObj<RamaStepper> = {
+  parameters: { controls: { disable: true } },
   name: 'Estados de los pasos',
   render: () => ({
     props: { steps: iniciarSesion },
@@ -40,6 +40,7 @@ export const Estados: StoryObj<RamaStepper> = {
 };
 
 export const Asistente: StoryObj<RamaStepper> = {
+  parameters: { controls: { disable: true } },
   name: 'En un asistente (Iniciar sesión)',
   render: () => ({
     props: {

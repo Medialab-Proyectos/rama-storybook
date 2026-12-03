@@ -20,14 +20,14 @@ let nextId = 0;
   template: `
     <div class="field" [class.error]="!!error()" [class.disabled]="disabled()" [class.filled]="!!display()">
       @if (label()) {
-        <label class="upper" [attr.for]="id">{{ label() }} @if (required()) { <span class="req" aria-hidden="true">*</span> }</label>
+        <label class="upper" [attr.for]="id">{{ label() }} @if (required()) { <span class="req" aria-hidden="true">*</span> }@if (labelTooltip()) { <span class="label-tip" [title]="labelTooltip()" role="img" [attr.aria-label]="labelTooltip()"><rama-icon name="info-circle" [size]="16" /></span> }</label>
       }
       <div class="anchor">
         <button type="button" class="control" [id]="id" [class.open]="open()" [class.filled]="!!display()" [disabled]="disabled()"
-          aria-haspopup="dialog" [attr.aria-expanded]="open()" [attr.aria-describedby]="hasHelp() ? id + '-help' : null" [attr.aria-invalid]="!!error() || null"
+          role="combobox" aria-haspopup="dialog" [attr.aria-expanded]="open()" [attr.aria-describedby]="hasHelp() ? id + '-help' : null" [attr.aria-invalid]="!!error() || null"
           [attr.aria-required]="required() || null" (click)="toggle()" (keydown.arrowdown)="openPanel($event)">
           <span class="txt">{{ display() || placeholder() }}</span>
-          <rama-icon name="calendar-1" [size]="20" />
+          @if (showIcon()) { <rama-icon name="calendar-1" [size]="20" /> }
         </button>
         @if (open()) {
           <div class="panel" role="dialog" [attr.aria-label]="label() || 'Calendario'">
@@ -47,6 +47,7 @@ let nextId = 0;
     :host(.is-range) { width: 259px; }
     .field { display: flex; flex-direction: column; gap: var(--rama-space-4); }
     .upper { display: flex; align-items: center; gap: var(--rama-space-4); font: var(--rama-weight-bold) 14px/16px var(--rama-font); color: var(--rama-field-label-color, var(--rama-text-default-black)); }
+    .label-tip { display: inline-flex; color: var(--rama-text-muted); }
     .req { color: var(--rama-text-error); }
     .control { display: flex; align-items: center; gap: var(--rama-space-8); width: 100%; min-height: 48px; padding: 0 var(--rama-space-20);
       background: var(--rama-bg-default-white); border: 1px solid var(--rama-border-inset); border-radius: var(--rama-radius-xs);
@@ -89,6 +90,10 @@ export class RamaDatepicker {
   readonly label = input('');
   readonly size = input<DatepickerSize>('medium');
   readonly required = input(false);
+  /** Ayuda junto a la etiqueta. */
+  readonly labelTooltip = input<string>();
+  /** Ícono de calendario. */
+  readonly showIcon = input(true);
   readonly placeholder = input('DD/MM/AAAA');
   readonly helpText = input('DD/MM/AAAA');
   readonly error = input<string>();
@@ -103,7 +108,7 @@ export class RamaDatepicker {
   readonly draft = signal<Date | null>(null);
   readonly draftRange = signal<DateRange>({ start: null, end: null });
 
-  /** El texto de apoyo es opcional (en el ejemplo de Figma el campo mide 68px, sin texto de apoyo). */
+  /** El texto de apoyo es opcional. */
   readonly hasHelp = computed(() => !!(this.error() || this.helpText()));
 
   readonly display = computed(() => {

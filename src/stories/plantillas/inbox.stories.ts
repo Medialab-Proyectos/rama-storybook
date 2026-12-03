@@ -33,7 +33,7 @@ const meta: Meta = {
     imports: [...FILTER_IMPORTS, RamaBadge, RamaCheckbox, RamaIcon, RamaTextarea, RamaPanelSection, RamaPanelField, RamaTable,
       RamaUploaderButton, RamaAlert],
   })],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { disable: true }, layout: 'padded' },
 };
 export default meta;
 type Story = StoryObj;

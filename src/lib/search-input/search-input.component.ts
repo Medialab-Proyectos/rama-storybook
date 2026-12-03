@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { RamaIcon } from '../icon/icon.component';
-import { FIELD_STYLES, uniqueFieldId } from '../input/field.styles';
+import { FIELD_STYLES, FieldSize, uniqueFieldId } from '../input/field.styles';
 
 /**
  * Nodo del árbol. Un nodo con `children` (aunque sea `[]`) es una carpeta (Type=Tree) que se
@@ -45,7 +45,7 @@ const flatLeaves = (nodes: SearchTreeNode[]): SearchTreeNode[] => nodes.flatMap(
   imports: [RamaIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RamaSearchInput), multi: true }],
-  host: { '[class.has-error]': '!!error()', '[class.is-disabled]': 'isDisabled()', '[class.is-focus]': 'open() || staticOpen()' },
+  host: { '[class.size-small]': "size() !== 'medium'", '[class.size-xsmall]': "size() === 'xsmall'", '[class.has-error]': '!!error()', '[class.is-disabled]': 'isDisabled()', '[class.is-focus]': 'open() || staticOpen()' },
   template: `
     @if (label()) {
       <label class="label" [attr.for]="id">{{ label() }}@if (required()) {<span class="req" aria-hidden="true">*</span>}</label>
@@ -80,7 +80,7 @@ const flatLeaves = (nodes: SearchTreeNode[]): SearchTreeNode[] => nodes.flatMap(
               </label>
               <button type="button" class="find" (click)="query.set(draft())">Buscar</button>
             </div>
-            <div class="tree" role="tree" [attr.aria-multiselectable]="multiple()" [attr.aria-label]="panelTitle()" tabindex="0" (keydown)="onTreeKey($event)"
+            <div class="tree" [attr.role]="rows().length ? 'tree' : 'group'" [attr.aria-multiselectable]="rows().length ? multiple() : null" [attr.aria-label]="panelTitle()" tabindex="0" (keydown)="onTreeKey($event)"
               [attr.aria-activedescendant]="active() >= 0 ? rowId(active()) : null">
               @for (r of rows(); track r.node.value; let i = $index) {
                 @if (r.folder) {
@@ -128,6 +128,7 @@ const flatLeaves = (nodes: SearchTreeNode[]): SearchTreeNode[] => nodes.flatMap(
     .field:focus-visible { outline: none; border-color: var(--rama-border-primary); box-shadow: var(--rama-focus-ring); }
     .field:disabled { cursor: not-allowed; }
     .text { flex: 1; min-width: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    :host(.size-small) .text { font-size: 14px; }
     .placeholder { color: var(--rama-text-subtle); }
     :host(.is-disabled) .text { color: var(--rama-text-disabled); }
     /* Figma "Search input" (59684:75632): plus-circle 20px en default-black; con el menú abierto el borde pasa a
@@ -227,6 +228,8 @@ export class RamaSearchInput implements ControlValueAccessor {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly label = input<string>();
+  /** Tamaño del campo, igual que en Input text. */
+  readonly size = input<FieldSize>('medium');
   readonly placeholder = input('Placeholder');
   readonly required = input(false);
   readonly helper = input<string>();

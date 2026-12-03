@@ -49,9 +49,9 @@ export interface LegacyTopbarUser { name: string; role: string; initials: string
     </header>
   `,
   styles: `
-    :host { display: block; font-family: var(--rama-font); }
+    :host { display: block; overflow-x: auto; font-family: var(--rama-font); }
     /* Valores del wireframe: fondo #E4E6E9 y hamburguesa azul #04B5EB (hover #005794), fijos en los dos temas. */
-    .bar { height: 80px; box-sizing: border-box; display: flex; align-items: center; gap: var(--rama-space-20); padding: 0 var(--rama-space-24);
+    .bar { min-width: 100%; width: max-content; height: 80px; box-sizing: border-box; display: flex; align-items: center; gap: var(--rama-space-20); padding: 0 var(--rama-space-24);
       background: #e4e6e9; border-bottom: var(--rama-border-width-thin) solid var(--rama-border-default); }
     button { font-family: inherit; cursor: pointer; }
     .burger { width: 40px; height: 40px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: 0;
@@ -61,7 +61,7 @@ export interface LegacyTopbarUser { name: string; role: string; initials: string
       background: var(--rama-bg-default-white); border: var(--rama-border-width-thin) solid var(--rama-border-inset); border-radius: var(--rama-radius-small);
       font-size: 13px; font-weight: var(--rama-weight-semibold); color: var(--rama-text-default-black); }
     .searches:hover { border-color: var(--rama-primary-300); }
-    .links { display: flex; align-items: center; gap: var(--rama-space-20); flex: 1; min-width: 0; padding: 0 var(--rama-space-16); overflow: hidden; }
+    .links { display: flex; align-items: center; gap: var(--rama-space-20); flex: 1 0 auto; padding: 0 var(--rama-space-16); }
     .link { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; white-space: nowrap;
       font-size: 13.5px; color: var(--rama-text-default-black); }
     .link:hover { color: var(--rama-primary-400); }

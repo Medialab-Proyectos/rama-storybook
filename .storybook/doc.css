@@ -24,3 +24,106 @@
 .sb-grid-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
 .sb-tile { border: 1px solid var(--rama-border-inset); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px;
   font-size: 12px; text-align: center; background: #fff; }
+/* Guía de color */
+.sb-guide h2 { margin-top: 48px; }
+.sb-guide h3 { font-size: 15px; font-weight: 700; margin: 20px 0 6px; }
+.sb-muted { color: var(--rama-text-muted); font-size: 12px; }
+.sb-hero { border-radius: 16px; padding: 64px 48px; background: linear-gradient(100deg, #d4eaff, #eaf4ff 55%, #ffffff); }
+.sb-hero h1 { font-size: 40px; line-height: 1.15; font-weight: 700; margin: 0; }
+.sb-layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+.sb-layer { border: 1px solid var(--rama-border-inset); border-radius: 8px; padding: 20px; background: var(--rama-bg-subtle); font-size: 13px; }
+.sb-layer.is-main { background: var(--rama-primary-selected); border: 2px solid var(--rama-border-primary-2); }
+.sb-layer h3 { margin: 0 0 4px; } .sb-layer p { margin: 6px 0; } .sb-layer small { color: var(--rama-text-muted); overflow-wrap: anywhere; }
+.sb-layer-sub { font-weight: 600; color: var(--rama-text-muted); }
+.sb-scroll { overflow-x: auto; border: 1px solid var(--rama-border-inset); border-radius: 8px; }
+.sb-scroll:focus-visible { outline: 2px solid var(--rama-border-primary-2); outline-offset: 2px; }
+.sb-guide .sb-table thead th { background: var(--rama-bg-subtle); text-transform: none; font-size: 12px; white-space: nowrap; }
+.sb-guide .sb-table code { white-space: nowrap; }
+.sb-guide .sb-group th { background: var(--rama-bg-subtle); color: var(--rama-text-default-black); text-transform: none; font-size: 13px; }
+.sb-chip { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sb-chip i { width: 32px; height: 32px; flex: none; border-radius: 6px; border: 1px solid var(--rama-border-inset); }
+.sb-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12px; }
+.sb-stack i { width: 40px; height: 40px; border-radius: 6px; border: 1px solid var(--rama-border-inset); }
+.sb-stack code { font-size: 10px; }
+.sb-role { border: 1px solid var(--rama-border-inset); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; overflow-wrap: anywhere; }
+.sb-role code { align-self: flex-start; }
+.sb-role-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sb-role-pair i { height: 56px; border-radius: 6px; border: 1px solid var(--rama-border-inset); }
+.sb-swatches-sm { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.sb-aa { display: inline-flex; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--rama-border-inset); font-weight: 700; margin-right: 12px; vertical-align: middle; }
+.sb-pair { display: inline-flex; flex-direction: column; vertical-align: middle; }
+.sb-level { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sb-level[data-kind="ok"] { background: var(--rama-success-surface); color: var(--rama-text-success); }
+.sb-level[data-kind="mid"] { background: var(--rama-caution-surface); color: var(--rama-text-caution); }
+.sb-level[data-kind="bad"] { background: var(--rama-error-surface); color: var(--rama-text-error); }
+.sb-level[data-kind="info"] { background: var(--rama-information-surface); color: var(--rama-text-information); }
+.sb-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; font-size: 14px; }
+.sb-rules > div { border-radius: 8px; padding: 20px; } .sb-rules ul { margin: 0; padding-left: 20px; } .sb-rules li { margin: 6px 0; }
+.sb-rules h3 { margin: 0 0 8px; }
+.sb-rules .is-yes { background: var(--rama-success-surface); } .sb-rules .is-no { background: var(--rama-error-surface); }
+.sb-layer.is-main small, .sb-layer.is-main .sb-layer-sub { color: var(--rama-text-support); }
+
+/* Páginas de documentación: tablas, código y librería */
+.sbdocs .sb-table { border: 1px solid var(--rama-border-inset); margin: 16px 0; display: table; }
+.sbdocs .sb-table th { background: var(--rama-bg-subtle); text-transform: none; font-size: 13px; }
+.sbdocs .sb-table td { vertical-align: top; line-height: 1.5; }
+.sb-example { margin-bottom: 32px; }
+.sb-example .sbdocs-preview { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.sb-code { border: 1px solid var(--rama-border-inset); border-top: 0; border-radius: 0 0 8px 8px; overflow: hidden; background: var(--rama-bg-default-white); font-family: var(--rama-font); }
+.sb-code-tabs { display: flex; flex-wrap: wrap; background: var(--rama-bg-subtle); }
+.sb-code-tabs button { border: 0; border-bottom: 2px solid transparent; background: none; padding: 12px 16px; font: 600 14px/20px var(--rama-font); color: var(--rama-text-muted); cursor: pointer; }
+.sb-code-tabs button:hover { color: var(--rama-text-default-black); }
+.sb-code-tabs button[aria-selected="true"] { color: var(--rama-primary-800); border-bottom-color: var(--rama-primary-800); background: var(--rama-bg-default-white); }
+.sb-code-tabs button:focus-visible, .sb-code-open:focus-visible, .sb-api summary:focus-visible, .sb-pre:focus-visible { outline: 2px solid var(--rama-primary-800); outline-offset: -2px; }
+.sb-code-panel { padding: 8px 16px 16px; }
+.sb-code-panel .docblock-source { margin: 8px 0 12px; max-height: 420px; overflow: auto; }
+.sb-code-note { font-size: 14px !important; color: var(--rama-text-support); margin: 8px 0 !important; }
+.sb-code-open { border: 1px solid var(--rama-border-inset); border-radius: 8px; background: var(--rama-bg-default-white); padding: 10px 16px; font: 600 14px/20px var(--rama-font); color: var(--rama-primary-800); cursor: pointer; }
+.sb-code-open:hover { background: var(--rama-primary-selected); }
+.sb-files { list-style: none !important; padding: 0 !important; display: grid; gap: 8px; }
+.sb-files li { display: flex; flex-wrap: wrap; gap: 4px 12px; border: 1px solid var(--rama-border-inset); border-radius: 8px; padding: 12px 16px; margin: 0 !important; }
+.sb-files a { font-weight: 600; color: var(--rama-primary-800); text-decoration: underline; } .sb-files span { color: var(--rama-text-muted); }
+.sb-pre { background: var(--rama-bg-subtle) !important; border: 1px solid var(--rama-border-inset) !important; border-radius: 8px !important; padding: 16px !important; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+.sb-pre code { background: none !important; border: 0 !important; padding: 0 !important; font: inherit; white-space: pre; color: var(--rama-text-default-black); }
+.sb-live { width: 100%; height: 640px; border: 1px solid var(--rama-border-inset); border-radius: 8px; background: #fff; }
+.sb-token-ex { border: 1px solid var(--rama-border-inset); border-radius: 8px; padding: 16px; margin: 16px 0 !important; }
+.sb-token-ex h3 { margin: 0 0 12px !important; font-size: 16px !important; } .sb-token-ex .sb-pre { margin: 12px 0 0 !important; }
+.sb-api-search { display: grid; gap: 6px; font-weight: 600; font-size: 14px; max-width: 480px; }
+.sb-api-search input { height: 44px; border: 1px solid #8a939d; border-radius: 8px; padding: 0 12px; font: 400 16px var(--rama-font); }
+.sb-api details { border: 1px solid var(--rama-border-inset); border-radius: 8px; margin: 8px 0; padding: 0 16px; }
+.sb-api summary { cursor: pointer; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; } .sb-api summary span { color: var(--rama-text-muted); font-size: 13px; }
+.sb-api .sb-scroll { margin: 8px 0 16px; } .sb-api .sb-table { margin: 0; border: 0; }
+
+/* Los ejemplos anchos se desplazan dentro de su marco. */
+.sb-example .sbdocs-preview .sb-story, .sb-example .sbdocs-preview > div { overflow-x: auto; }
+.sbdocs .sb-scroll > table.sb-table { margin: 0; }
+.sbdocs .sb-table td .sb-level { font-size: 12px; }
+.sbdocs .sb-rules li { font-size: 14px; line-height: 1.5; }
+
+/* Espacio vertical de las páginas Docs: 48 entre secciones, 32 entre ejemplos, 24 tras el título de sección, 16 tras un subtítulo. */
+.sbdocs.sbdocs-content h1 + .sbdocs-subtitle, .sbdocs.sbdocs-content h1 + h2.sbdocs-subtitle { margin: 8px 0 32px !important; padding: 0 !important; }
+.sbdocs-content :where(h2):not(.sb-doc *):not(.sb-story *) { margin: 48px 0 24px !important; padding-bottom: 8px !important; }
+.sbdocs-content :where(h3):not(.sb-doc *):not(.sb-story *):not(.sb-rules *) { margin: 32px 0 16px !important; }
+:is(.sbdocs.sbdocs-content, #x) :is(h2 + h3, h2 + .sb-example > h3, h2 + div > h3:first-child) { margin-top: 0 !important; }
+:is(.sbdocs.sbdocs-content, #x) h1:has(+ p) { margin-bottom: 16px !important; }
+.sbdocs-content .sb-example { margin: 0 0 32px !important; }
+.sbdocs-content .sb-example .sbdocs-preview { margin: 0 !important; }
+.sbdocs-content .sb-rules, .sbdocs-content .sb-grid-tiles, .sbdocs-content .sb-scroll:not(.sb-api *):not(.sb-doc *), .sbdocs-content .sb-pre, .sbdocs-content .docblock-argstable { margin-top: 24px !important; margin-bottom: 24px !important; }
+.sbdocs-content .sb-rules { gap: 24px; }
+.sbdocs-content .sb-rules > div { padding: 24px; }
+.sbdocs-content .sb-rules h3 { margin: 0 0 12px !important; font-size: 16px !important; }
+.sbdocs-content .sb-rules li { margin: 8px 0 0 !important; }
+.sbdocs-content :where(p, ul, ol):not(.sb-doc *):not(.sb-story *):not(.sb-rules *):not(.sb-code *):not(.sb-api *) { margin: 0 0 24px; }
+.sbdocs-content .sb-code-panel { padding: 16px 24px 24px; }
+/* Dentro de los ejemplos */
+.sb-doc h2 { margin-bottom: 12px; }
+.sb-doc h3 { margin-bottom: 12px; }
+.sb-doc .sb-lead { margin-bottom: 24px; }
+.sb-doc .sb-table { margin-top: 16px; margin-bottom: 16px; }
+.sbdocs-content :is(p, li) > code { white-space: normal !important; overflow-wrap: anywhere; }
+.sbdocs-content .sb-args { overflow-x: auto; padding: 0 2px; }
+.sbdocs-content .sb-args .docblock-argstable { min-width: 560px; }
+
+/* Modal y Pop up: en Docs el fondo y la ventana ocupan su alto real dentro del ejemplo. */
+.sb-example .sb-story rama-modal .scrim { position: relative !important; padding: 48px 16px !important; margin-top: 16px; border-radius: 8px; z-index: 0 !important; }
+.sb-example .sb-story rama-modal .modal { max-height: none !important; }

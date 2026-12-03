@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaButton } from '../../lib/button/button.component';
+import { figma, pick, stateClass, lower } from '../figma';
 
 const variants = ['filled', 'outlined', 'ghost'];
 const tones = ['primary', 'secondary'];
@@ -31,20 +32,27 @@ const meta: Meta<Args> = {
 };
 export default meta;
 
-export const Playground: StoryObj<Args> = {
-  render: (args) => ({
-    props: args,
-    template: `<rama-button [variant]="variant" [tone]="tone" [size]="size" [disabled]="disabled" [leadIcon]="leadIcon" [trailIcon]="trailIcon">{{ label }}</rama-button>`,
-  }),
-};
+export const Playground = figma({
+  'Type': ['Filled', 'Outlined', 'Ghost'], 'State': ['Default', 'Hover', 'Pressed', 'Focus', 'Disabled'], 'Size': pick('Medium', 'XS', 'Small', 'Medium', 'Large', 'XL'), 'Focus': ['Primary', 'Secondary'],
+  'Show Text': true, 'Text': 'Click to action',
+  'Show Lead Icon': true, 'Lead Type': ['Icon', 'Dot'], 'Lead Icon': pick('info-circle', 'info-circle', 'plus', 'download', 'search', 'eye', 'trash'),
+  'Show Trail Icon': true, 'Trail Type': ['Icon', 'Dot'], 'Trail Icon': pick('arrow-down', 'arrow-down', 'chevron-right', 'plus', 'download', 'search', 'eye'),
+}, p => ({
+  props: {
+    variant: lower(p['Type']), cls: stateClass(p['State']), disabled: p['State'] === 'Disabled', size: lower(p['Size']), tone: lower(p['Focus']), text: p['Text'], iconOnly: !p['Show Text'],
+    lead: p['Show Lead Icon'] ? (p['Lead Type'] === 'Dot' ? 'dot' : p['Lead Icon']) : undefined, trail: p['Show Trail Icon'] ? (p['Trail Type'] === 'Dot' ? 'dot' : p['Trail Icon']) : undefined,
+  },
+  template: `<rama-button [class]="cls" [variant]="variant" [tone]="tone" [size]="size" [disabled]="disabled" [leadIcon]="lead" [trailIcon]="trail" [iconOnly]="iconOnly" [ariaLabel]="iconOnly ? text : undefined">@if (!iconOnly) { {{ text }} }</rama-button>`,
+}));
 
 export const Estados: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Tipos × estados',
   render: (args) => ({
     props: { ...args, variants, states, tones },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Filled para la acción principal, Outlined para la secundaria y Ghost para acciones terciarias o dentro de tablas. Hover, Pressed y Focus salen solos con el mouse y el teclado; aquí se muestran fijos. Cada tipo tiene dos tonos (en Figma, propiedad «Focus»): <b>primary</b> usa Principal 2 (Primary/550) y <b>secondary</b> el relleno Primary/300 con texto y borde Primary/400. En hover, Filled y Outlined quedan rellenos con blanco al 20 % encima.</p>
+        <p class="sb-lead">Hover, Pressed y Focus salen solos con el mouse y el teclado; aquí se muestran fijos.</p>
         @for (t of tones; track t) {
         <h3 style="margin:16px 0 8px">tone = {{ t }}</h3>
         <table class="sb-table" style="width:auto">
@@ -65,12 +73,13 @@ export const Estados: StoryObj<Args> = {
 };
 
 export const Tamanos: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Tamaños',
   render: (args) => ({
     props: { ...args, sizes, heights: { xs: 36, small: 40, medium: 44, large: 48, xl: 56 } as Record<string, number> },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">XS y Small usan texto de 14px; Medium y Large, 16px; XL, 18px. Íconos de 20px (24px en Large y XL); separación 8 · 8 · 10 · 12 · 12px.</p>
+        <p class="sb-lead">Medium es el tamaño por defecto; XS y Small van en tablas y filtros.</p>
         <div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap">
           @for (s of sizes; track s) {
             <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
@@ -84,6 +93,7 @@ export const Tamanos: StoryObj<Args> = {
 };
 
 export const Iconos: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Ícono, punto e ícono solo',
   render: (args) => ({
     props: { ...args, variants },

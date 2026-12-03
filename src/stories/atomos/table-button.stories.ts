@@ -1,14 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaTableButton } from '../../lib/table/table-button.component';
+import { figma, pick, stateClass, lower } from '../figma';
 
 const meta: Meta = {
   title: 'Átomos/Table button',
   component: RamaTableButton,
   decorators: [moduleMetadata({ imports: [RamaTableButton] })],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { disable: true }, layout: 'padded' },
 };
 export default meta;
+
+export const Playground = figma({
+  'Type': pick('Primary', 'Search', 'Success', 'Edit', 'Answer', 'Error', 'Primary'), 'Status': ['Default', 'Hover', 'Pressed'], 'Show Text': true, 'Text': 'Click to action', 'Show Arrow': true,
+}, p => ({
+  props: { kind: lower(p['Type']), cls: stateClass(p['Status']), text: p['Show Text'] ? p['Text'] : undefined, arrow: p['Show Arrow'], aria: p['Text'] },
+  template: `<rama-table-button [class]="cls" [kind]="kind" [label]="text" [showArrow]="arrow" [ariaLabel]="aria" />`,
+}));
 
 export const BotonesDeTabla: StoryObj = {
   name: 'Botones de tabla',
@@ -22,7 +30,7 @@ export const BotonesDeTabla: StoryObj = {
     },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Acciones de celda. En la columna "Acciones" se usan sin texto (solo ícono); cada tipo tiene su color. "Disabled" no existe en Figma y se completa con tokens (bg-subtle + text-disabled).</p>
+        <p class="sb-lead">Cada tipo de acción tiene su color. En la columna «Acciones» se usan sin texto.</p>
         <table class="sb-table" style="width:auto">
           <thead><tr><th>Tipo</th>@for (s of states; track s.label) { <th>{{ s.label }}</th> }<th>Disabled</th><th>Solo ícono</th></tr></thead>
           <tbody>

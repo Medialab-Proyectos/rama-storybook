@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Iconos from './iconos.stories';
+import { IconColors, IconRules, IconSets, IconSizes } from '../../../.storybook/code/foundations';
+
+<Meta of={Iconos} name="Guía de íconos" />
+
+# Guía de íconos
+
+Juegos de íconos, tamaños, color y cómo usarlos en código. Para buscar un ícono, abre **Galería**.
+
+## 1. Juegos de íconos
+
+El archivo de Figma tiene cuatro juegos.
+
+<IconSets />
+
+## 2. Tamaños
+
+El ícono siempre se dibuja en una caja cuadrada; el tamaño se elige según el componente.
+
+<IconSizes />
+
+## 3. Color
+
+En código el ícono toma el color del texto que lo rodea (`currentColor`): se colorea con los tokens de texto, nunca con un hexadecimal. En Figma, cambia el color de los vectores del ícono a la variable de texto que corresponda.
+
+<IconColors />
+
+## 4. En código
+
+```html
+<rama-icon name="search" [size]="20" />
+```
+
+El nombre se copia en la Galería. Sin `label` el ícono es decorativo (`aria-hidden`); con `label` se anuncia a lectores de pantalla. Un botón solo con ícono siempre lleva `ariaLabel`.
+
+## 5. Reglas de uso
+
+<IconRules />

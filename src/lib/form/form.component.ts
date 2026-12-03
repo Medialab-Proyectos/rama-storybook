@@ -45,7 +45,7 @@ export class RamaForm {}
 })
 export class RamaFormSection {
   readonly title = input<string>();
-  /** Columnas de la grilla (Figma: 2 en "Información básica", 3 en las filas de la tarjeta). */
+  /** Columnas de la grilla. */
   readonly columns = input<1 | 2 | 3>(2);
 }
 

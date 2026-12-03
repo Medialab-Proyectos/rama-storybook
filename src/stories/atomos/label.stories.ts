@@ -2,21 +2,29 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaLabel } from '../../lib/input/label.component';
 import { RamaInput } from '../../lib/input/input.component';
+import { figma, pick, lower } from '../figma';
 
 const meta: Meta = {
   title: 'Átomos/Label',
   component: RamaLabel,
   decorators: [moduleMetadata({ imports: [RamaLabel, RamaInput] })],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { disable: true }, layout: 'padded' },
 };
 export default meta;
+
+export const Playground = figma({
+  'Size': pick('Medium', 'Small', 'Medium'), 'Color': pick('Primary', 'Secondary', 'Primary', 'Disabled'), 'Label Text': 'Label', 'Obligatory': true, 'Tooltip': true,
+}, p => ({
+  props: { size: lower(p['Size']), color: lower(p['Color']), label: p['Label Text'], required: p['Obligatory'], tooltip: p['Tooltip'] ? 'Información adicional' : undefined },
+  template: `<rama-label [size]="size" [color]="color" [required]="required" [tooltip]="tooltip">{{ label }}</rama-label>`,
+}));
 
 export const Etiqueta: StoryObj = {
   name: 'Label',
   render: () => ({
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Figma 13 Inputs · <code>Label</code>: Size=Medium (14/16 bold) o Small (12/16 semibold) × Color=Primary, Secondary o Disabled. En los campos se controla con <code>labelColor</code> (Disabled sale solo del estado y dentro de <code>rama-form</code> se usa Secondary); <code>rama-label</code> sirve para rotular controles sin etiqueta propia.</p>
+        <p class="sb-lead">Medium y Small, en color Primary, Secondary o Disabled.</p>
         <div style="display:grid;grid-template-columns:repeat(3,max-content);gap:16px 48px;align-items:center">
           <rama-label [required]="true" tooltip="Información adicional">Primary</rama-label>
           <rama-label color="secondary" [required]="true" tooltip="Información adicional">Secondary</rama-label>

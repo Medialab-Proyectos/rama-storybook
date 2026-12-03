@@ -53,14 +53,14 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
           <button type="button" class="btn filled" (click)="retry.emit(); pick()">{{ retryLabel() }}</button>
         </div>
       }
-      <input #file type="file" class="sr-only" [accept]="accept()" tabindex="-1" aria-hidden="true" (change)="onFile($event)" />
     </div>
+    <input #file type="file" class="sr-only" [accept]="accept()" tabindex="-1" aria-hidden="true" (change)="onFile($event)" />
 
     @if (state() === 'success' && notice()) {
       <rama-upload-note kind="success" (closed)="closeNotice()">{{ successMessage() }}</rama-upload-note>
     }
     @if (state() === 'error' && notice()) {
-      <div class="note error" role="alert">
+      <div class="note error" [class.simple]="!errorText() && !errorActionLabel()" role="alert">
         <rama-icon name="alert-circle" [size]="18" class="alert" />
         <div class="error-body">
           <p class="error-title">{{ errorTitle() }}</p>
@@ -72,7 +72,7 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
   `,
   styles: `
     /* Figma "Uploader/Dropezone" (59925:72992): acento Primary 2 (Primary/550), error e inválido con
-       Border/Semantic/Warning Emphasis 2 (rojo error) y texto inválido en Background/Semantic/Error/Fill. */
+       Border/Semantic/Error Emphasis y texto inválido en Background/Semantic/Error/Fill. */
     :host {
       --uc-accent: var(--rama-border-primary-2); --uc-error-border: var(--rama-border-error-emphasis); --uc-error-msg: var(--rama-error-fill);
       display: flex; flex-direction: column; gap: var(--rama-space-10); width: 100%; max-width: 668px; font-family: var(--rama-font);
@@ -121,9 +121,13 @@ export type UploaderCardState = 'default' | 'disabled' | 'loading' | 'analysis' 
     .note { display: flex; gap: var(--rama-space-16); align-items: center; padding: var(--rama-space-12); border-radius: 14px; box-shadow: var(--rama-shadow-x-small); }
     /* Figma #E9C1BF: sin token exacto, se usa red-100. */
     .note.error { align-items: flex-start; gap: var(--rama-space-8); background: var(--rama-error-surface); border: var(--rama-border-width-thin) solid var(--rama-red-100); }
+    /* Figma .File State Masivo: Error (una línea, 48 alto) y Error button (texto con 5px arriba y abajo). */
+    .note.error { box-sizing: border-box; min-height: 48px; padding: 11px; }
+    .note.error.simple { align-items: center; }
+    .note.error:not(.simple) .error-body { padding: 5px 0; }
     .alert { flex: none; color: var(--rama-text-error); }
     .error-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--rama-space-10); color: var(--rama-text-error); }
-    .error-title, .error-text { margin: 0; font-size: 12px; line-height: 16px; }
+    .error-title, .error-text { margin: 0; max-width: 537px; font-size: 12px; line-height: 16px; }
     .error-title { font-weight: var(--rama-weight-bold); }
     .error-text { font-weight: var(--rama-weight-regular); white-space: pre-line; }
     .btn.error-btn { width: auto; min-width: 0; background: var(--rama-bg-default-white); border-color: var(--rama-text-error); color: var(--rama-text-error); }

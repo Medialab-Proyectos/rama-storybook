@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { ButtonGroupOption, RamaButtonGroup } from '../../lib/button-group/button-group.component';
+import { figma, stateClass, lower } from '../figma';
 
 const turnos: ButtonGroupOption[] = [
   { value: 'diurno', label: 'Turno diurno' },
@@ -28,23 +29,24 @@ const meta: Meta<RamaButtonGroup> = {
 };
 export default meta;
 
-export const Playground: StoryObj<RamaButtonGroup> = {
-  render: (args) => ({
-    props: args,
-    template: `
-      <div class="sb-doc">
-        <rama-button-group [options]="options" [type]="type" [multiple]="multiple" [(value)]="value" ariaLabel="Filtrar por turno" />
-      </div>`,
-  }),
-};
+export const Playground = figma({
+  'Type': ['Grouped', 'Ungrouped'], 'State': ['Default', 'Hover', 'Selected'], 'Show Text': true, 'Text': 'Text button', 'Show Lead Icon': true, 'Show Trail Icon': true,
+}, p => ({
+  props: {
+    type: lower(p['Type']), cls: stateClass(p['State']), value: p['State'] === 'Selected' ? 'b' : null,
+    options: ['a', 'b', 'c'].map(value => ({ value, label: p['Show Text'] ? p['Text'] : undefined, ariaLabel: p['Text'], leadIcon: p['Show Lead Icon'] ? 'add' : undefined, trailIcon: p['Show Trail Icon'] ? 'add' : undefined })),
+  },
+  template: `<rama-button-group [class]="cls" [options]="options" [type]="type" [value]="value" ariaLabel="Ejemplo" />`,
+}));
 
 export const Tipos: StoryObj<RamaButtonGroup> = {
+  parameters: { controls: { disable: true } },
   name: 'Grouped y Ungrouped',
   render: () => ({
     props: { conIconos },
     template: `
       <div class="sb-doc" style="display:flex;flex-direction:column;gap:20px">
-        <p class="sb-lead">Grouped une las opciones en una caja con divisores; Ungrouped las separa 8px, cada una con su borde.</p>
+        <p class="sb-lead">Grouped une las opciones en una caja; Ungrouped las separa.</p>
         <div><h2 style="font-size:14px">Grouped</h2><rama-button-group [options]="conIconos" type="grouped" value="op-1" /></div>
         <div><h2 style="font-size:14px">Ungrouped</h2><rama-button-group [options]="conIconos" type="ungrouped" value="op-1" /></div>
       </div>`,
@@ -52,6 +54,7 @@ export const Tipos: StoryObj<RamaButtonGroup> = {
 };
 
 export const EstadosOpcion: StoryObj<RamaButtonGroup> = {
+  parameters: { controls: { disable: true } },
   name: 'Estados de la opción',
   render: () => ({
     props: { one: [{ value: 'a', label: 'Text button', leadIcon: 'info-circle', trailIcon: 'arrow-down' }] },
@@ -75,6 +78,7 @@ export const EstadosOpcion: StoryObj<RamaButtonGroup> = {
 };
 
 export const Variantes: StoryObj<RamaButtonGroup> = {
+  parameters: { controls: { disable: true } },
   name: 'Solo texto, solo ícono y múltiple',
   render: () => ({
     props: { turnos, soloIconos, multi: ['diurno'] },

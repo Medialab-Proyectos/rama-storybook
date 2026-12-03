@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { FormsModule } from '@angular/forms';
 import { RamaSearchInput, SearchTreeNode } from '../../lib/search-input/search-input.component';
+import { figma, lower, syncOpen } from '../figma';
 
 /** Árbol de áreas REVO en tres niveles: Gerencia (0) → Departamento (1) → Estación / Sección (2). */
 const arbol: SearchTreeNode[] = [
@@ -42,132 +43,106 @@ const arbol: SearchTreeNode[] = [
   ] },
 ];
 
-type Args = RamaSearchInput & { valor: string | string[] | null };
-
-const meta: Meta<Args> = {
+const meta: Meta = {
   title: 'Organismos/Search input',
   component: RamaSearchInput,
   decorators: [moduleMetadata({ imports: [RamaSearchInput, FormsModule] })],
-  parameters: { layout: 'padded' },
-  argTypes: {
-    menuType: { control: 'inline-radio', options: ['tree', 'description'] },
-    menuSize: { control: 'inline-radio', options: ['medium', 'small'] },
-  },
-  args: {
-    label: 'Área', placeholder: 'Placeholder', panelTitle: 'Seleccionar área', required: true, multiple: true, disabled: false,
-    error: '', helper: '', menuType: 'tree', menuSize: 'medium', descriptionLabel: 'Descripción', valor: [],
-  },
+  parameters: { controls: { disable: true }, layout: 'padded' },
 };
 export default meta;
 
-export const Playground: StoryObj<Args> = {
-  render: (args) => ({
-    props: { ...args, arbol },
-    template: `
-      <div style="width:240px;min-height:620px">
-        <rama-search-input [label]="label" [placeholder]="placeholder" [panelTitle]="panelTitle" [required]="required"
-          [multiple]="multiple" [disabled]="disabled" [error]="error" [helper]="helper" [tree]="arbol"
-          [menuType]="menuType" [menuSize]="menuSize" [descriptionLabel]="descriptionLabel" [(ngModel)]="valor" />
-        <p class="sb-lead" style="margin-top:16px;width:480px">Abre el panel, despliega una gerencia y un departamento y elige. Prueba buscar "castilla".</p>
-      </div>`,
-  }),
-};
+export const Playground = figma({
+  'Menu open': ['False', 'True'], 'Select item': ['False', 'True'], 'Input Size': ['Medium', 'Small', 'XSmall'], 'Menu Type': ['Search tree', 'Description'], 'Menu Size': ['Medium', 'Small'], 'Item Type': ['Radio Button', 'Checkbox'],
+}, p => {
+  const multiple = p['Item Type'] === 'Checkbox', desc = p['Menu Type'] === 'Description', on = p['Select item'] === 'True';
+  return {
+    props: {
+      arbol, multiple, type: desc ? 'description' : 'tree', size: lower(p['Input Size']), menuSize: lower(p['Menu Size']), abierto: p['Menu open'] === 'True', sync: syncOpen,
+      valor: desc ? (on ? 'Mantenimiento de bombas de la Estación Castilla 2' : '') : on ? (multiple ? ['ec2'] : 'ec2') : (multiple ? [] : null), titulo: desc ? 'Describe la necesidad' : 'Seleccionar área',
+    },
+    template: `<div style="min-height:600px"><div style="width:240px"><rama-search-input #s label="Área" placeholder="Selecciona un área" [required]="true" [size]="size" [multiple]="multiple" [menuType]="type" [menuSize]="menuSize" [panelTitle]="titulo" searchPlaceholder="Buscar área" descriptionLabel="Descripción" descriptionPlaceholder="Escribe la descripción" [tree]="arbol" [initiallyExpanded]="['gca', 'dpto-castilla']" [ngModel]="valor" />{{ sync(s, abierto) }}</div></div>`,
+  };
+});
 
-export const Campo: StoryObj<Args> = {
-  name: 'Campo (Menu open × Select item)',
+export const SeleccionSimple: StoryObj = {
+  name: 'Elegir una opción',
   render: () => ({
-    props: { arbol },
+    props: { arbol, valor: null },
     template: `
-      <div class="sb-doc">
-        <p class="sb-lead">Figma "Search input": campo de 205px. Con el menú abierto el borde pasa a primario con anillo de foco.</p>
-        <div style="display:grid;grid-template-columns:repeat(2,205px);gap:32px 64px">
-          <rama-search-input label="Área" [required]="true" [tree]="arbol" />
-          <rama-search-input label="Área" [required]="true" [tree]="arbol" [multiple]="false" ngModel="ec2" />
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:32px;margin-top:32px;align-items:flex-start">
-          <div style="width:205px"><rama-search-input label="Área" [required]="true" [staticOpen]="true" panelTitle="Seleccionar área" [tree]="arbol" [initiallyExpanded]="['gca','dpto-castilla']" /></div>
-          <div style="width:205px;margin-left:300px"><rama-search-input label="Área" [required]="true" [staticOpen]="true" [multiple]="false" panelTitle="Seleccionar área" [tree]="arbol" [initiallyExpanded]="['gca','dpto-castilla']" ngModel="ec2" /></div>
-        </div>
+      <div class="sb-doc" style="min-height:640px">
+        <p class="sb-lead">Abre el campo, despliega las carpetas o busca, y elige: el panel se cierra y la opción queda en el campo.</p>
+        <div style="width:240px"><rama-search-input label="Estación" placeholder="Selecciona una estación" panelTitle="Seleccionar estación" searchPlaceholder="Buscar estación" [required]="true" [multiple]="false" [tree]="arbol" [initiallyExpanded]="['gca', 'dpto-castilla']" [(ngModel)]="valor" /></div>
       </div>`,
   }),
 };
 
-export const SearchMenu: StoryObj<Args> = {
-  name: 'Search menu (tipos y tamaños)',
+export const SeleccionMultiple: StoryObj = {
+  name: 'Elegir varias opciones',
   render: () => ({
-    props: { arbol, multi: ['ec2'], uno: 'ec2', texto: '' },
+    props: { arbol, valor: ['ec1'] },
     template: `
-      <div class="sb-doc">
-        <h2>Type=Search tree · Checkbox (múltiple)</h2>
-        <p class="sb-lead">Carpetas en tres niveles (sangría 6 / 12 / 16 px). Medium 490px y Small 428px.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
-          <div style="width:490px"><rama-search-input [staticOpen]="true" panelTitle="Seleccionar área" searchPlaceholder="Buscar área" [tree]="arbol"
-            [initiallyExpanded]="['gca','dpto-castilla']" [(ngModel)]="multi" /></div>
-          <div style="width:428px"><rama-search-input [staticOpen]="true" menuSize="small" panelTitle="Seleccionar área" searchPlaceholder="Buscar área" [tree]="arbol"
-            [initiallyExpanded]="['gca','dpto-castilla']" [(ngModel)]="multi" /></div>
-        </div>
-        <h2>Type=Search tree · Radio Button (simple)</h2>
-        <div style="width:490px"><rama-search-input [staticOpen]="true" [multiple]="false" panelTitle="Seleccionar estación" [tree]="arbol"
-          [initiallyExpanded]="['gca','dpto-castilla']" [(ngModel)]="uno" /></div>
-        <h2>Type=Description</h2>
-        <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
-          <div style="width:490px"><rama-search-input [staticOpen]="true" menuType="description" panelTitle="Objeto / Necesidad contractual" label=""
-            [required]="true" descriptionLabel="Descripción del requerimiento" descriptionPlaceholder="Descripción breve del bien o servicio que se requiere" [(ngModel)]="texto" /></div>
-          <div style="width:428px"><rama-search-input [staticOpen]="true" menuType="description" menuSize="small" panelTitle="Objeto / Necesidad contractual"
-            [required]="true" descriptionLabel="Descripción del requerimiento" descriptionPlaceholder="Descripción breve del bien o servicio que se requiere" [(ngModel)]="texto" /></div>
-        </div>
+      <div class="sb-doc" style="min-height:640px">
+        <p class="sb-lead">El panel sigue abierto mientras marcas opciones; ciérralo con la X, «Volver» o Escape.</p>
+        <div style="width:320px"><rama-search-input label="Áreas" placeholder="Selecciona áreas" panelTitle="Seleccionar áreas" searchPlaceholder="Buscar área" [required]="true" [tree]="arbol" [initiallyExpanded]="['gca', 'dpto-castilla']" [(ngModel)]="valor" /></div>
       </div>`,
   }),
 };
 
-export const Estados: StoryObj<Args> = {
-  render: () => ({
-    props: { arbol },
-    template: `
-      <div class="sb-doc" style="display:grid;grid-template-columns:repeat(2,220px);gap:32px 64px">
-        <rama-search-input label="Con placeholder" [required]="true" [tree]="arbol" />
-        <rama-search-input label="Ítem seleccionado" [required]="true" [tree]="arbol" [multiple]="false" ngModel="crudos-ec2" />
-        <rama-search-input label="Error" [required]="true" [tree]="arbol" error="Selecciona un área" />
-        <rama-search-input label="Deshabilitado" [required]="true" [tree]="arbol" [disabled]="true" />
-      </div>`,
-  }),
-};
-
-export const SeleccionSimple: StoryObj<Args> = {
-  name: 'Selección simple (radio)',
-  render: () => ({
-    props: { arbol, valor: 'ec2' },
-    template: `
-      <div style="width:240px;min-height:620px">
-        <rama-search-input label="Estación" panelTitle="Seleccionar estación" [required]="true" [multiple]="false" [tree]="arbol" [(ngModel)]="valor" />
-      </div>`,
-  }),
-};
-
-export const EstadosDelArbol: StoryObj<Args> = {
-  name: 'Estados del árbol',
-  render: () => ({
-    props: { arbol },
-    template: `
-      <div class="sb-doc">
-        <p class="sb-lead">Completados con tokens (no están en Figma): opción deshabilitada (Estación Suria), carpeta vacía (Gerencia Orinoquía), cargando y sin elementos.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
-          <div style="width:428px"><rama-search-input [staticOpen]="true" menuSize="small" panelTitle="Seleccionar área" [tree]="arbol" [initiallyExpanded]="['gca','dpto-apiay','gor']" /></div>
-          <div style="width:428px"><rama-search-input [staticOpen]="true" menuSize="small" panelTitle="Seleccionar área" [tree]="[]" [loading]="true" /></div>
-          <div style="width:428px"><rama-search-input [staticOpen]="true" menuSize="small" panelTitle="Seleccionar área" [tree]="[]" /></div>
-        </div>
-      </div>`,
-  }),
-};
-
-export const Descripcion: StoryObj<Args> = {
-  name: 'Descripción',
+export const Descripcion: StoryObj = {
+  name: 'Escribir una descripción',
   render: () => ({
     props: { texto: '' },
     template: `
-      <div style="width:240px;min-height:420px">
-        <rama-search-input label="Objeto / Necesidad contractual" panelTitle="Objeto / Necesidad contractual" menuType="description" [required]="true"
-          descriptionLabel="Descripción del requerimiento" descriptionPlaceholder="Descripción breve del bien o servicio que se requiere" [(ngModel)]="texto" />
+      <div class="sb-doc" style="min-height:460px">
+        <p class="sb-lead">En lugar del árbol, el panel trae un área de texto (<code>menuType="description"</code>).</p>
+        <div style="width:320px"><rama-search-input label="Objeto o necesidad contractual" placeholder="Escribe el objeto" panelTitle="Objeto o necesidad contractual" menuType="description" [required]="true"
+          descriptionLabel="Descripción del requerimiento" descriptionPlaceholder="Descripción breve del bien o servicio que se requiere" [(ngModel)]="texto" /></div>
+      </div>`,
+  }),
+};
+
+export const Tamanos: StoryObj = {
+  name: 'Tamaños del campo',
+  render: () => ({
+    props: { arbol },
+    template: `
+      <div class="sb-doc">
+        <p class="sb-lead">Los mismos de Input text.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;max-width:800px">
+          <rama-search-input label="Medium" placeholder="Selecciona un área" [required]="true" [tree]="arbol" />
+          <rama-search-input size="small" label="Small" placeholder="Selecciona un área" [required]="true" [tree]="arbol" />
+          <rama-search-input size="xsmall" label="XSmall" placeholder="Selecciona un área" [required]="true" [tree]="arbol" />
+        </div>
+      </div>`,
+  }),
+};
+
+export const Estados: StoryObj = {
+  name: 'Estados del campo',
+  render: () => ({
+    props: { arbol },
+    template: `
+      <div class="sb-doc" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;max-width:800px">
+        <rama-search-input label="Vacío" placeholder="Selecciona un área" [required]="true" [tree]="arbol" />
+        <rama-search-input label="Con selección" [required]="true" [tree]="arbol" [multiple]="false" ngModel="crudos-ec2" />
+        <rama-search-input label="Error" placeholder="Selecciona un área" [required]="true" [tree]="arbol" error="Selecciona un área" />
+        <rama-search-input label="Deshabilitado" placeholder="Selecciona un área" [required]="true" [tree]="arbol" [disabled]="true" />
+      </div>`,
+  }),
+};
+
+export const EstadosDelArbol: StoryObj = {
+  name: 'Estados del panel',
+  render: () => ({
+    props: { arbol },
+    template: `
+      <div class="sb-doc">
+        <p class="sb-lead">Los paneles se muestran fijos para compararlos.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+          <div style="width:428px;max-width:100%"><b>Opción deshabilitada y carpeta vacía</b><rama-search-input placeholder="Selecciona un área" [staticOpen]="true" menuSize="small" panelTitle="Seleccionar área" [tree]="arbol" [initiallyExpanded]="['gca','dpto-apiay','gor']" /></div>
+          <div style="width:428px;max-width:100%"><b>Cargando</b><rama-search-input placeholder="Selecciona un área" [staticOpen]="true" menuSize="small" panelTitle="Seleccionar área" [tree]="[]" [loading]="true" /></div>
+          <div style="width:428px;max-width:100%"><b>Sin elementos</b><rama-search-input placeholder="Selecciona un área" [staticOpen]="true" menuSize="small" panelTitle="Seleccionar área" [tree]="[]" /></div>
+        </div>
       </div>`,
   }),
 };

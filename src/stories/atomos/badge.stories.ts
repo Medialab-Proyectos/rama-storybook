@@ -2,8 +2,10 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaBadge } from '../../lib/badge/badge.component';
 import { avatarPlaceholder } from '../shared/avatar-placeholder';
+import { figma, pick, lower } from '../figma';
 
-const types = ['primary', 'info', 'success', 'caution', 'warning', 'error', 'neutral'];
+const types = ['primary', 'info', 'success', 'caution', 'warning', 'error', 'error-okr', 'neutral'];
+const nombres: Record<string, string> = { primary: 'Primary', info: 'Info', success: 'Success', caution: 'Caution', warning: 'Warning', error: 'Error normal', 'error-okr': 'Error OKR', neutral: 'Neutral' };
 const sizes = ['small', 'medium', 'large'];
 
 type Args = RamaBadge & { label: string };
@@ -22,25 +24,30 @@ const meta: Meta<Args> = {
 };
 export default meta;
 
-export const Playground: StoryObj<Args> = {
-  render: (args) => ({
-    props: { ...args, avatarPlaceholder },
-    template: `<rama-badge [type]="type" [size]="size" [leadIcon]="leadIcon" [count]="count" [avatar]="avatarPlaceholder" [dot]="dot" [closable]="closable">{{ label }}</rama-badge>`,
-  }),
-};
+export const Playground = figma({
+  'Type': pick('Primary', 'Primary', 'Info', 'Success', 'Caution', 'Warning', 'Error normal', 'Error OKR', 'Neutral'), 'Size': pick('Medium', 'Small', 'Medium', 'Large'),
+  'Show Text': true, 'Text': 'Tag Label', 'Show Lead Icon': true, 'Lead Icon': ['add', 'info-circle'], 'Show Number': true, 'Number Text': '2', 'Avatar': true, 'Dot': true, 'Show Close': true,
+}, p => ({
+  props: {
+    type: p['Type'] === 'Error normal' ? 'error' : lower(p['Type']).replace(' ', '-'), size: lower(p['Size']), text: p['Show Text'] ? p['Text'] : '', lead: p['Show Lead Icon'] ? p['Lead Icon'] : undefined, count: p['Show Number'] ? p['Number Text'] : null,
+    avatar: p['Avatar'] ? avatarPlaceholder : undefined, dot: p['Dot'], cerrable: p['Show Close'],
+  },
+  template: `<rama-badge [type]="type" [size]="size" [leadIcon]="lead" [count]="count" [avatar]="avatar" [dot]="dot" [closable]="cerrable">{{ text }}</rama-badge>`,
+}));
 
 export const TiposYTamanos: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Tipos × tamaños',
   render: (args) => ({
-    props: { ...args, types, sizes, avatarPlaceholder },
+    props: { ...args, types, sizes, avatarPlaceholder, nombres },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Fondo suave con texto del mismo color. Primary para lo general; Info, Success, Caution, Warning y Error para estados; Neutral para datos sin carga semántica. Todos los elementos son opcionales.</p>
+        <p class="sb-lead">Todos los elementos son opcionales.</p>
         <div style="overflow-x:auto"><table class="sb-table" style="width:auto">
           <thead><tr><th></th>@for (s of sizes; track s) { <th>{{ s }}</th> }</tr></thead>
           <tbody>
             @for (t of types; track t) {
-              <tr><td><b>{{ t }}</b></td>
+              <tr><td><b>{{ nombres[t] }}</b><br><code>{{ t }}</code></td>
                 @for (s of sizes; track s) {
                   <td><rama-badge [type]="t" [size]="s" leadIcon="add" [count]="2" [avatar]="avatarPlaceholder" [dot]="true" [closable]="true">{{ label }}</rama-badge></td>
                 }
@@ -53,6 +60,7 @@ export const TiposYTamanos: StoryObj<Args> = {
 };
 
 export const UsoComun: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Uso común',
   render: () => ({
     template: `

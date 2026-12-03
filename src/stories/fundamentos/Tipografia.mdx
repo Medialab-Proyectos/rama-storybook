@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Tipografia from './tipografia.stories';
+import { LetterSpacing, Parts, Responsive, Rules, Scale, Weights } from '../../../.storybook/code/typography';
+
+<Meta of={Tipografia} name="Guía de tipografía" />
+
+# Guía de tipografía
+
+Familia, escala, responsive y uso de los estilos de texto Rama.
+
+## 1. Familia y pesos
+
+Rama usa una sola familia, Inter, en cinco pesos. En Figma cada peso es una variante del estilo (…/700, …/600…); en código, la clase de tamaño se combina con una clase de peso.
+
+<Weights />
+
+```html
+<h1 class="rama-s2 rama-w-bold">Entrega de turno</h1>
+<p class="rama-b2 rama-w-regular">Documenta lo que pasó durante el turno.</p>
+```
+
+## 2. Escala tipográfica
+
+13 estilos. El tamaño y el interlineado salen de la colección Responsive: cambian solos en tablet y móvil. Las variantes «Spacing» son el letter-spacing (sección 4); la por defecto es 0 %.
+
+<Scale />
+
+## 3. Responsive: el mismo diseño en tres tamaños
+
+Cada estilo está ligado a la colección Responsive (modos Desktop, Tablet y Mobile). Para ver un marco de Figma en otro tamaño, selecciónalo y en Apariencia › Responsive elige el modo. En código, las clases `.rama-*` cambian solas: tablet ≤ 1280 px y móvil ≤ 440 px.
+
+<Responsive />
+
+## 4. Letter-spacing
+
+Cada estilo tiene cinco variantes de espaciado entre letras, en porcentaje del tamaño. La por defecto es Spacing 0 %: úsala siempre salvo que el diseño pida otra. En código: letter-spacing en em (2 % = 0.02em).
+
+<LetterSpacing />
+
+## 5. Qué estilo usa cada parte de la interfaz
+
+Referencia para armar pantallas con la misma jerarquía que los componentes de Rama.
+
+<Parts />
+
+## 6. Reglas de uso
+
+<Rules />

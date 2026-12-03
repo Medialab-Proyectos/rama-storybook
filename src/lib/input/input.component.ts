@@ -127,7 +127,7 @@ export class RamaInput implements ControlValueAccessor {
   readonly leadAddonType = input<LeadAddonType>('unfold');
   readonly trailAddon = input<string>();
   readonly trailAddonType = input<TrailAddonType>('unfold');
-  /** Color de la etiqueta (Figma Label · Color). Sin valor: Primary, o Secondary dentro de rama-form. */
+  /** Color de la etiqueta. Sin valor: Primary, o Secondary dentro de rama-form. */
   readonly labelColor = input<LabelColor>();
   readonly tags = input<string[]>([]);
   /** Muestra el indicador de fuerza (pensado para type="password"). */

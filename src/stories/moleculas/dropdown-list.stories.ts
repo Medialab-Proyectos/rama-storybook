@@ -3,6 +3,7 @@ import { moduleMetadata } from '@storybook/angular-vite';
 import { FormsModule } from '@angular/forms';
 import { DropdownOption, RamaDropdownList } from '../../lib/dropdown-list/dropdown-list.component';
 import { RamaAvatar } from '../../lib/avatar/avatar.component';
+import { figma, lower, pick } from '../figma';
 
 const opciones: DropdownOption[] = [
   { value: 'castilla', label: 'Estación Castilla' },
@@ -29,37 +30,39 @@ const meta: Meta<Args> = {
   argTypes: {
     type: { control: 'inline-radio', options: ['icon', 'checkbox', 'text'] },
     size: { control: 'inline-radio', options: ['large', 'medium', 'small'] },
-    presentation: { control: 'inline-radio', options: ['popover', 'sheet'] },
+    presentation: { control: 'inline-radio', options: ['auto', 'popover', 'sheet'] },
   },
-  args: { type: 'icon', size: 'large', multiple: false, presentation: 'popover', valor: 'castilla' },
+  args: { type: 'icon', size: 'large', multiple: false, presentation: 'auto', valor: 'castilla' },
 };
 export default meta;
 
-export const Playground: StoryObj<Args> = {
-  render: (args) => ({
-    props: { ...args, opciones },
-    template: `
-      <div style="display:flex;gap:32px;align-items:flex-start">
-        <div [style.width]="presentation === 'sheet' ? '390px' : null"><rama-dropdown-list [options]="opciones" [type]="type" [size]="size" [multiple]="multiple" [presentation]="presentation" ariaLabel="Estaciones" [(ngModel)]="valor" /></div>
-        <p class="sb-lead">Haz clic en la lista y usa ↑/↓, Home/End, Enter o Espacio.</p>
-      </div>`,
-  }),
-};
+export const Playground = figma({ 'Device': pick('Automático', 'Automático', 'Desktop', 'Mobile'), 'Type': ['Default', 'Title items', 'Avatar', 'Description'], 'Size': ['Large', 'Medium'], 'Scroll': false, 'Item Type': ['Icon', 'Checkbox', 'Text Only'], 'Item State': ['Enable', 'Hover', 'Selected', 'Disabled'] }, p => ({
+  props: {
+    device: ({ Desktop: 'popover', Mobile: 'sheet' } as any)[p['Device']] ?? 'auto', size: lower(p['Size']), kind: p['Type'], type: ({ 'Icon': 'icon', 'Checkbox': 'checkbox', 'Text Only': 'text' } as any)[p['Item Type']], multiple: p['Item Type'] === 'Checkbox',
+    value: p['Item State'] === 'Selected' ? (p['Item Type'] === 'Checkbox' ? ['b'] : 'b') : (p['Item Type'] === 'Checkbox' ? [] : null), activo: p['Item State'] === 'Hover' ? 1 : -1,
+    options: Array.from({ length: p['Scroll'] ? 16 : 5 }, (_, i) => ({ value: 'abcdefghijklmnop'[i], label: 'Menu item ' + (i + 1), disabled: i === 1 && p['Item State'] === 'Disabled', group: p['Type'] === 'Title items' ? (i < 3 ? 'Cuenta' : 'Soporte') : undefined })),
+  },
+  template: `<rama-dropdown-list [presentation]="device" [options]="options" [type]="type" [size]="size" [multiple]="multiple" [ngModel]="value" [activeIndex]="activo" ariaLabel="Menú">
+    @if (kind === 'Avatar') { <ng-container ngProjectAs="[header]"><div style="display:flex;gap:12px;align-items:center;padding:8px 14px 12px;border-bottom:1px solid var(--rama-border-inset);margin-bottom:4px"><rama-avatar initials="JB" size="3x" /><div><div style="font-size:14px;font-weight:700">Juan Buitrago</div><div style="font-size:12px;color:var(--rama-text-muted)">Líder operaciones</div></div></div></ng-container> }
+    @if (kind === 'Description') { <ng-container ngProjectAs="[header]"><div style="padding:8px 14px 12px;border-bottom:1px solid var(--rama-border-inset);margin-bottom:4px"><div style="font-size:14px;font-weight:700">Label item</div><div style="font-size:12px;color:var(--rama-text-muted);line-height:16px">Descripción del grupo de opciones.</div></div></ng-container> }
+  </rama-dropdown-list>`,
+}));
 
 export const TiposYTamanos: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Tipos × tamaños',
   render: () => ({
     props: { opciones: opciones.slice(0, 4), sizes: ['large', 'medium', 'small'], types: ['icon', 'checkbox', 'text'] },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Ítems con ícono, con checkbox o solo texto, en tamaño Large (16px), Medium (14px) y Small (12px). Estados: enable, hover (gris), selected (azul claro con ✓) y disabled.</p>
+        <p class="sb-lead">Ítems con ícono, con checkbox o solo texto.</p>
         <table class="sb-table" style="width:auto">
           <thead><tr><th></th>@for (t of types; track t) { <th>{{ t }}</th> }</tr></thead>
           <tbody>
             @for (s of sizes; track s) {
               <tr><td><b>{{ s }}</b></td>
                 @for (t of types; track t) {
-                  <td><rama-dropdown-list [options]="opciones" [type]="t" [size]="s" [multiple]="t === 'checkbox'" [ngModel]="t === 'checkbox' ? ['castilla', 'apiay'] : 'castilla'" [activeIndex]="2" width="260px" /></td>
+                  <td><rama-dropdown-list presentation="popover" [options]="opciones" [type]="t" [size]="s" [multiple]="t === 'checkbox'" [ngModel]="t === 'checkbox' ? ['castilla', 'apiay'] : 'castilla'" [activeIndex]="2" width="260px" /></td>
                 }
               </tr>
             }
@@ -70,11 +73,12 @@ export const TiposYTamanos: StoryObj<Args> = {
 };
 
 export const ConTitulos: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Con títulos y encabezado',
   render: () => ({
     props: { agrupadas, valor: 'roles' },
     template: `
-      <div class="sb-doc" style="display:flex;gap:32px;align-items:flex-start">
+      <div class="sb-doc" style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap">
         <rama-dropdown-list [options]="agrupadas" [(ngModel)]="valor" ariaLabel="Cuenta" />
         <rama-dropdown-list [options]="agrupadas" ariaLabel="Cuenta">
           <div header style="padding:8px 14px 12px;border-bottom:1px solid var(--rama-border-inset);margin-bottom:4px">
@@ -99,12 +103,13 @@ const agrupadasMovil: DropdownOption[] = [
 const frame = (inner: string) => `<div style="width:390px;max-width:100%">${inner}</div>`;
 
 export const Movil: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Mobile · hoja inferior',
   render: () => ({
     props: { muchas, agrupadasMovil, valor: 'estación-apiay', multi: ['estación-castilla-1'] },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">En móvil la lista se presenta como hoja inferior (<code>presentation="sheet"</code>): asa, botón cerrar, buscador que filtra (↑/↓, Enter y Esc desde el buscador), ítems Small de 12px y divisor inferior. El autocomplete usa esta misma hoja.</p>
+        <p class="sb-lead">En pantallas de 600 px o menos la lista cambia sola a esta versión, con buscador. Aquí se fija con <code>presentation="sheet"</code>.</p>
         <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
           <figure style="margin:0"><figcaption class="sb-lead">Text items</figcaption>
             ${frame(`<rama-dropdown-list presentation="sheet" size="small" [options]="muchas" ariaLabel="Estaciones" [(ngModel)]="valor" />`)}</figure>

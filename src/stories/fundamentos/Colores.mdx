@@ -1,0 +1,61 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as Colores from './colores.stories';
+
+<Meta of={Colores} name="Guía de uso del color" />
+
+# Guía de uso del color
+
+## 1. Cómo está organizado
+
+El color se define en tres capas de variables. Cada capa apunta a la anterior: un cambio de marca se hace en un solo lugar y llega a todos los componentes. En componentes y pantallas se usa solo la capa Mapped.
+
+<Story of={Colores.GuiaCapas} />
+
+## 2. Dos marcas, un mismo sistema
+
+Rama y Ecopetrol usan los mismos tokens; solo cambia el modo de la colección Brand. En Figma: selecciona el marco y en Apariencia › Brand elige Ecopetrol. En código, el tema se activa con `data-theme="ecopetrol"` en `<html>`. La tabla muestra los dos modos. En **Paletas por empresa** están las que aplican a todas y las propias de cada una.
+
+<Story of={Colores.GuiaMarcas} />
+
+## 3. Primary: Principal y Principal 2
+
+La marca tiene dos tonos protagonistas. Principal (Primary/400) es el color de texto, borde y elementos activos. Principal 2 (Primary/550) es el relleno de la acción principal: el botón por defecto (tono primary), el pie de los modales y las zonas de carga. El tono secondary del botón usa Fill (Primary/300) con texto y borde Principal.
+
+<Story of={Colores.GuiaPrimary} />
+
+## 4. Familias semánticas
+
+Cada familia comunica un significado y tiene los mismos roles. Surface: fondo suave (alertas, badges). Fill: relleno sólido (contadores, indicadores); el texto encima va en Default White. On fill: tono oscuro (presionado, ícono destacado). Texto: color del texto de la familia sobre su Surface. Borde y Borde énfasis: contorno suave y de alto contraste. Los valores siguen la marca elegida en el selector «Tema».
+
+<Story of={Colores.GuiaFamilias} />
+
+## 5. Texto, fondo y borde base
+
+Tokens neutros para la estructura de cualquier pantalla. Los valores siguen la marca elegida en el selector «Tema».
+
+<Story of={Colores.GuiaBase} />
+
+## 6. OKRS y transparencias
+
+La paleta OKRS es independiente: se usa en los OKRS de la visión empresarial. Sus colores solo identifican categorías de OKRS: no comunican estado. Las transparencias (negro y blanco del 5 % al 90 %) sirven para velos y capas; en componentes se usan a través de Contrast Black / Contrast White o del velo blanco del hover del botón (White/20).
+
+<Story of={Colores.GuiaOkrs} />
+
+## 7. Color por estado: el botón
+
+Ejemplo de cómo un componente combina los tokens por estado. Botón tono primary (propiedad "Focus = Primary" en Figma, el valor por defecto en código). El tono secondary cambia Fill 2 → Fill, Primary 2 → Primary y Text Primary -2 → Text Primary. En hover, Filled y Outlined reciben encima Transparencies/White/20.
+
+<Story of={Colores.GuiaBoton} />
+
+## 8. Contraste (WCAG)
+
+Relación de contraste de las combinaciones más usadas, calculada con los valores de cada marca. Texto normal necesita 4,5:1 (AA); texto grande (≥ 18 px bold o 24 px) y componentes de interfaz necesitan 3:1.
+
+<Story of={Colores.GuiaContraste} />
+
+## 9. Reglas de uso
+
+
+
+<Story of={Colores.GuiaReglas} />
+

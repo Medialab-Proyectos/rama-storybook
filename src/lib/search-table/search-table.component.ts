@@ -32,7 +32,7 @@ import { RamaIcon } from '../icon/icon.component';
     }
     /* shadow=false (p. ej. dentro de la hoja inferior de dropdown-list): sin sombra en ningún estado. */
     .box.flat { --st-shadow: 0 0 0 0 transparent; }
-    .box:hover { background: var(--rama-neutro-fill); }
+    .box:hover, :host(.is-hover) .box { background: var(--rama-neutro-fill); }
     .lead { color: var(--rama-text-subtle); }
     input {
       flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0;
@@ -43,12 +43,12 @@ import { RamaIcon } from '../icon/icon.component';
     .filled .lead { color: var(--rama-text-muted); }
 
     /* Selected: el usuario está escribiendo. */
-    .box:focus-within { background: var(--rama-bg-default-white); border: 1.5px solid var(--rama-border-primary); padding: 0 var(--rama-space-8); }
-    .box:focus-within .lead { color: var(--rama-text-default-black); }
-    .box:focus-within input { font-size: 14px; line-height: 18px; letter-spacing: -0.28px; color: var(--rama-text-default-black); }
+    .box:focus-within, :host(.is-focus) .box { background: var(--rama-bg-default-white); border: 1.5px solid var(--rama-border-primary); padding: 0 var(--rama-space-8); }
+    .box:focus-within .lead, :host(.is-focus) .box .lead { color: var(--rama-text-default-black); }
+    .box:focus-within input, :host(.is-focus) .box input { font-size: 14px; line-height: 18px; letter-spacing: -0.28px; color: var(--rama-text-default-black); }
     .clear { display: none; align-items: center; padding: 6px; border: 0; border-radius: 6px; cursor: pointer;
       background: var(--rama-neutro-fill); color: var(--rama-text-default-black); box-shadow: var(--rama-shadow-x-small); }
-    .box:focus-within .clear { display: inline-flex; }
+    .box:focus-within .clear, :host(.is-focus) .box .clear { display: inline-flex; }
     .clear:hover { background: var(--rama-neutro-on-fill); }
     .clear:focus-visible { outline: none; box-shadow: var(--rama-focus-ring); }
     /* Foco por teclado (sin variante en Figma): anillo de foco además del borde primario de "Selected". */
@@ -64,7 +64,7 @@ export class RamaSearchTable {
   readonly placeholder = input('Buscar');
   readonly ariaLabel = input<string>();
   readonly disabled = input(false);
-  /** Sombra medium de Figma; false la quita en todos los estados (se mantiene el anillo de foco). */
+  /** Sombra medium; false la quita en todos los estados (se mantiene el anillo de foco). */
   readonly shadow = input(true);
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
 

@@ -11,15 +11,16 @@ const meta: Meta<Args> = {
   decorators: [moduleMetadata({ imports: [RamaTooltip, RamaButton] })],
   parameters: { layout: 'padded' },
   argTypes: { placement: { control: 'inline-radio', options: ['top', 'bottom', 'left', 'right'] } },
-  args: { text: 'Consultar detalle', placement: 'top', forceOpen: false },
+  args: { text: 'Consultar detalle', placement: 'top', forceOpen: true },
 };
 export default meta;
 
 export const Playground: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   render: (args) => ({
     props: args,
     template: `
-      <div style="padding:64px 160px">
+      <div style="padding:40px 64px 8px">
         <rama-tooltip [text]="text" [placement]="placement" [forceOpen]="forceOpen">
           <rama-button variant="ghost" leadIcon="eye" [iconOnly]="true" ariaLabel="Ver" />
         </rama-tooltip>
@@ -28,16 +29,38 @@ export const Playground: StoryObj<Args> = {
 };
 
 export const Anatomia: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Anatomía y posiciones',
   render: () => ({
+    props: {
+      partes: [
+        { n: 1, parte: 'Caja', medida: 'Relleno de 4 px arriba y abajo y 6 px a los lados. Borde de 1 px. Sin radio ni sombra.', colores: ['Fondo: --rama-neutral-50', 'Borde: --rama-text-complementary'] },
+        { n: 2, parte: 'Texto', medida: 'Inter Regular 12/16, en una sola línea.', colores: ['Texto: --rama-text-muted'] },
+      ],
+      posiciones: [['top', 'Arriba (por defecto)'], ['bottom', 'Abajo'], ['left', 'A la izquierda'], ['right', 'A la derecha']],
+    },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Figma 7.3 Tooltip · <code>Tooltip plain</code>: fondo <code>--rama-neutral-50</code>, borde de 1px <code>--rama-text-complementary</code>, relleno 4/6 y texto Regular 12/16 en <code>--rama-text-muted</code>; sin radio ni sombra. Aparece con hover y con foco de teclado, se cierra con Escape y queda enlazado al disparador con <code>aria-describedby</code>. Úsalo para nombrar botones solo con ícono o dar una pista corta; no para contenido largo ni acciones.</p>
-        <div style="display:flex;gap:120px;align-items:center;padding:56px 120px">
-          <rama-tooltip text="Consultar detalle" placement="top" [forceOpen]="true"><rama-button variant="outlined" size="xs">Top</rama-button></rama-tooltip>
-          <rama-tooltip text="Consultar detalle" placement="bottom" [forceOpen]="true"><rama-button variant="outlined" size="xs">Bottom</rama-button></rama-tooltip>
-          <rama-tooltip text="Consultar detalle" placement="left" [forceOpen]="true"><rama-button variant="outlined" size="xs">Left</rama-button></rama-tooltip>
-          <rama-tooltip text="Consultar detalle" placement="right" [forceOpen]="true"><rama-button variant="outlined" size="xs">Right</rama-button></rama-tooltip>
+        <h2>Anatomía</h2>
+        <p class="sb-lead">Un texto corto que nombra o aclara un elemento.</p>
+        <div style="display:inline-flex;align-items:center;padding:16px 0;font-size:14px" role="img" aria-label="1: caja. 2: texto.">
+          <b>1</b><span style="width:40px;margin-left:8px;border-top:1px dashed var(--rama-text-muted)"></span>
+          <span style="padding:4px 6px;background:var(--rama-neutral-50);border:1px solid var(--rama-text-complementary);font:400 12px/16px var(--rama-font);color:var(--rama-text-muted)">Consultar detalle</span>
+          <span style="width:47px;margin:0 8px 0 -7px;border-top:1px dashed var(--rama-text-muted)"></span><b>2</b>
+        </div>
+        <table class="sb-table" style="max-width:760px">
+          <thead><tr><th scope="col">N.º</th><th scope="col">Parte</th><th scope="col">Medidas</th><th scope="col">Color</th></tr></thead>
+          <tbody>@for (p of partes; track p.n) { <tr><td>{{ p.n }}</td><td><b>{{ p.parte }}</b></td><td>{{ p.medida }}</td><td>@for (c of p.colores; track c) { <div style="white-space:nowrap;margin:2px 0">{{ c.split(': ')[0] }}: <code>{{ c.split(': ')[1] }}</code></div> }</td></tr> }</tbody>
+        </table>
+        <h2>Posiciones</h2>
+        <p class="sb-lead">Se ubica a 4 px del elemento. Por defecto va arriba; usa otra posición si ahí no cabe.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;max-width:760px">
+          @for (p of posiciones; track p[0]) {
+            <div style="border:1px solid var(--rama-border-inset);border-radius:8px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:40px">
+              <span style="align-self:flex-start;font-size:14px">{{ p[1] }} · <code>placement="{{ p[0] }}"</code></span>
+              <rama-tooltip text="Consultar detalle" [placement]="$any(p[0])" [forceOpen]="true" style="margin-bottom:40px"><rama-button variant="outlined" size="xs">Ver</rama-button></rama-tooltip>
+            </div>
+          }
         </div>
       </div>`,
   }),

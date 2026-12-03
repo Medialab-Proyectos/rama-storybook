@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaAvatar } from '../../lib/avatar/avatar.component';
+import { figma, pick, lower } from '../figma';
 
 // Imagen de ejemplo abstracta (no es la foto de una persona real).
 const ilustracion = 'data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -27,21 +28,24 @@ const meta: Meta<Args> = {
 };
 export default meta;
 
-export const Playground: StoryObj<Args> = {
-  render: (args) => ({
-    props: { ...args, img: ilustracion },
-    template: `<rama-avatar [initials]="tipo === 'texto' ? initials : undefined" [src]="tipo === 'imagen' ? img : undefined"
-      [label]="label" [size]="size" [radius]="radius" [avatarStyle]="avatarStyle" [editable]="editable" />`,
-  }),
-};
+export const Playground = figma({
+  'Type': ['Text', 'Picture', 'Icon'], 'Radius': ['Round', 'Semi Round', 'Square'], 'Size': pick('6x', '1x', '2x', '3x', '4x', '5x', '6x', '7x', '8x', '9x'), 'Style': ['Default', 'Hover', 'Border', 'Detached Border'], 'Initials': 'JB',
+}, p => ({
+  props: {
+    initials: p['Type'] === 'Text' ? p['Initials'] : undefined, src: p['Type'] === 'Picture' ? ilustracion : undefined, size: p['Size'], radius: lower(p['Radius']).replace(' ', '-'),
+    style: p['Style'] === 'Border' ? 'border' : p['Style'] === 'Detached Border' ? 'detached' : 'default', hover: p['Style'] === 'Hover',
+  },
+  template: `<rama-avatar [class]="hover ? 'is-hover' : ''" [initials]="initials" [src]="src" label="Supervisor de Estación" [size]="size" [radius]="radius" [avatarStyle]="style" [editable]="hover" />`,
+}));
 
 export const Tipos: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Tipos y formas',
   render: () => ({
     props: { img: ilustracion, radii: ['round', 'semi-round', 'square'] },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Tres tipos: imagen, iniciales e ícono (cuando no hay datos). Tres formas: redonda, semirredonda y cuadrada. Usa iniciales del cargo, nunca nombres propios de ejemplo.</p>
+        <p class="sb-lead">Imagen, iniciales o ícono cuando no hay datos. Redonda, semirredonda o cuadrada.</p>
         <table class="sb-table" style="width:auto">
           <thead><tr><th></th><th>Imagen</th><th>Texto</th><th>Ícono</th></tr></thead>
           <tbody>
@@ -59,11 +63,12 @@ export const Tipos: StoryObj<Args> = {
 };
 
 export const Estilos: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Estilos y hover',
   render: () => ({
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Default, Border, Detached Border y Hover. Hover solo aparece con <code>editable</code> (capa negra al 70 % con el ícono de ajustes); aquí se muestra fijo.</p>
+        <p class="sb-lead">Hover solo aparece con <code>editable</code>; aquí se muestra fijo.</p>
         <div style="display:flex;gap:32px;align-items:center">
           <div class="sb-tile"><rama-avatar initials="SE" size="6x" /><code>default</code></div>
           <div class="sb-tile"><rama-avatar initials="SE" size="6x" avatarStyle="border" /><code>border</code></div>
@@ -75,6 +80,7 @@ export const Estilos: StoryObj<Args> = {
 };
 
 export const Tamanos: StoryObj<Args> = {
+  parameters: { controls: { disable: true } },
   name: 'Tamaños',
   render: () => ({
     props: { sizes, px },

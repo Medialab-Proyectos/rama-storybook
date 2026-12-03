@@ -12,7 +12,9 @@ const config: StorybookConfig = {
   "framework": "@storybook/angular-vite",
   // Imágenes del sistema (ayudas del menú, foto de usuario de ejemplo) servidas desde /public.
   "staticDirs": ["../public"],
-  "features": { "sidebarOnboardingChecklist": false, "menuOnboardingChecklist": false, "interactions": false },
-  "core": { "disableTelemetry": true, "disableWhatsNewNotifications": true }
+  "features": { "sidebarOnboardingChecklist": false, "menuOnboardingChecklist": false, "interactions": false, "actions": false, "backgrounds": false },
+  "core": { "disableTelemetry": true, "disableWhatsNewNotifications": true },
+  // Compilar la versión estática no recarga el servidor local.
+  viteFinal: c => ({ ...c, server: { ...c.server, watch: { ...c.server?.watch, ignored: ['**/storybook-static/**', '**/dist/**'] } } })
 };
 export default config;

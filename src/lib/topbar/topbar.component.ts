@@ -26,7 +26,7 @@ export type { QuickEntryGroup } from '../sidebar/nav-data';
         <button type="button" class="menu" aria-label="Abrir menú" (click)="menuClick.emit()"><rama-icon name="menu-24" [size]="24" /></button>
         <div class="row">
           <button type="button" class="home" aria-label="Inicio" (click)="homeClick.emit()"><rama-icon name="home-1" [size]="20" /></button>
-          <button type="button" class="quick" [class.open]="quickOpen()" aria-haspopup="true" [attr.aria-expanded]="quickOpen()" (click)="quickOpen.set(!quickOpen())">
+          <button type="button" class="quick" [class.open]="quickOpen()" aria-haspopup="true" [attr.aria-label]="quickLabel()" [attr.aria-expanded]="quickOpen()" (click)="quickOpen.set(!quickOpen())">
             <rama-icon name="flash" [size]="20" /><span class="quick-label">{{ quickLabel() }}</span><rama-icon name="arrow-down" [size]="20" class="caret" />
           </button>
         </div>

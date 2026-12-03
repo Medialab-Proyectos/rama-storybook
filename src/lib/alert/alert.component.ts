@@ -1,17 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { RamaIcon } from '../icon/icon.component';
 
-export type AlertState = 'success' | 'information' | 'caution' | 'warning' | 'error';
+export type AlertState = 'success' | 'information' | 'error';
 export type AlertVariant = 'default' | 'compact';
 
-/** Íconos de la tarjeta (set "Alerts"): check, info-circle de trazo y Essetional/Danger.
- *  Warning y Caution no existen en Figma: se completaron con el mismo ícono de Error. */
+/** Íconos de la tarjeta (set "Alerts"): check, info-circle de trazo y Essetional/Danger. */
 const ICON_DEFAULT: Record<AlertState, string> = {
-  success: 'check', information: 'info-circle-stroke', caution: 'danger', warning: 'danger', error: 'danger',
+  success: 'check', information: 'info-circle-stroke', error: 'danger',
 };
 /** Íconos de la notificación compacta (ejemplos de página): checks y "alert" (círculo con !). */
 const ICON_COMPACT: Record<AlertState, string> = {
-  success: 'checks', information: 'alert-circle', caution: 'alert-circle', warning: 'alert-circle', error: 'alert-circle',
+  success: 'checks', information: 'alert-circle', error: 'alert-circle',
 };
 
 /**
@@ -80,8 +79,6 @@ const ICON_COMPACT: Record<AlertState, string> = {
 
     .success { --surface: var(--rama-success-surface); --on-fill: var(--rama-success-on-fill); --tone: var(--rama-text-success); }
     .information { --surface: var(--rama-information-surface); --on-fill: var(--rama-information-on-fill); --tone: var(--rama-text-information); }
-    .caution { --surface: var(--rama-caution-surface); --on-fill: var(--rama-caution-on-fill); --tone: var(--rama-text-caution); }
-    .warning { --surface: var(--rama-warning-surface); --on-fill: var(--rama-warning-on-fill); --tone: var(--rama-text-warning); }
     .error { --surface: var(--rama-error-surface); --on-fill: var(--rama-error-on-fill); --tone: var(--rama-text-error); }
   `,
 })

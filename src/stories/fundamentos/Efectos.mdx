@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Efectos from './efectos.stories';
+import { Blurs, FocusRing, ShadowPrimitives, ShadowRules, Shadows } from '../../../.storybook/code/foundations';
+
+<Meta of={Efectos} name="Guía de sombras y desenfoques" />
+
+# Guía de sombras y desenfoques
+
+Elevaciones y desenfoques de Rama, su nombre en código y dónde usarlos.
+
+## 1. Escala de elevación
+
+Seis estilos de efecto (Sombras/*). Cuanto más flota un elemento sobre la página, mayor es su sombra. Usa siempre el estilo en Figma y el token en código.
+
+<Shadows />
+
+```css
+.modal { box-shadow: var(--rama-shadow-2x-large); }
+```
+
+## 2. Anillo de foco
+
+El foco de teclado no es una sombra de elevación: es un halo de 3 px en Primary/300 al 15 % más dos sombras sutiles. Lo usan botones, inputs, tabs, checkbox y cualquier elemento enfocable. En código: `box-shadow: var(--rama-focus-ring)`.
+
+<FocusRing />
+
+## 3. Primitivos
+
+La colección Drop shadow sirve para construir sombras nuevas. Úsala solo si ningún estilo de la escala sirve.
+
+<ShadowPrimitives />
+
+## 4. Reglas de uso de las sombras
+
+<ShadowRules />
+
+## 5. Desenfoques
+
+- Son estilos de efecto Blur/* (desenfoque de fondo) y variables Blur/* de la colección Alias.
+- Desenfocan lo que está detrás de una capa translúcida: fondos atenuados de modales y paneles, barras sobre imágenes.
+- En código: `backdrop-filter: blur(var(--rama-blur-medium))`. Figma exporta un radio R como blur(R/2); el token ya trae el valor CSS.
+- Combínalos siempre con un fondo semitransparente (Transparencies/Black o White) para mantener el contraste del texto.
+
+<Blurs />

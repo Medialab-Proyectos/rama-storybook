@@ -1,0 +1,82 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Espacios from './espacios.stories';
+import { BorderRules, Grids, Radii, Reflow, SpaceRelations, SpaceRules, Spaces, Widths } from '../../../.storybook/code/foundations';
+
+<Meta of={Espacios} name="Guía de espacios, grillas y bordes" />
+
+# Guía de espacios, grillas y bordes
+
+Qué valor usar, cómo se llama en Figma y en código, y dónde va.
+
+## 1. Espacios
+
+### Escala
+
+19 valores de la colección Alias. Todos son múltiplos de 2 y la mayoría de 4. En Figma liga el padding y el gap a la variable; en código usa `var(--rama-space-*)`.
+
+<Spaces />
+
+### Cómo se aplica
+
+- **Padding:** espacio dentro de un componente (botón, tarjeta, modal).
+- **Gap:** espacio entre los hijos de un auto layout.
+- **Márgenes de página:** los da la grilla (112 escritorio, 32 tablet, 16 móvil).
+
+<SpaceRelations />
+
+```css
+.tarjeta {
+  padding: var(--rama-space-16);
+  gap: var(--rama-space-8);
+}
+```
+
+### Reglas de uso de los espacios
+
+<SpaceRules />
+
+## 2. Grillas
+
+### Resoluciones
+
+Diseña cada pantalla en el marco de su resolución y aplica su estilo de grilla. El modo Responsive del marco ajusta la tipografía.
+
+<Grids />
+
+En pantallas de más de 1440 px el contenido queda centrado con un ancho máximo de 1440. Entre 1281 y 1440 el margen se mantiene en 112 y las columnas se angostan.
+
+### Cómo se reacomoda el contenido
+
+El contenido no se encoge sin límite: al pasar ciertos anchos cambia de distribución.
+
+<Reflow />
+
+### Cómo usarlas en Figma
+
+1. Crea el marco con el ancho de la resolución (1440, 1024 o 390).
+2. En Layout grid aplica el estilo de su resolución.
+3. En Apariencia › Responsive elige el modo de la resolución: los estilos de texto cambian de tamaño solos.
+4. Alinea los bloques a las columnas: los anchos de tarjetas, filtros y tablas son múltiplos de columnas.
+5. Para variantes internas (2, 3, 4, 5, 6 u 8 columnas) usa los estilos «Desktop - N Columns» dentro de un contenedor.
+
+## 3. Bordes
+
+### Radio
+
+Variables Border Radius/* de la colección Alias. En código usa `var(--rama-radius-*)`.
+
+<Radii />
+
+### Grosor
+
+Variables Border Width/* de la colección Alias. En código usa `var(--rama-border-width-*)`. El color del borde sale de los tokens Border/* (ver Colores).
+
+<Widths />
+
+### Radios fuera de la escala
+
+Algunos componentes de Figma usan radios sin variable: 6 (ítems del menú), 10 (calendario), 14 (notificaciones), 15 (modales y uploader), 17–19 (submenú y ayudas) y 20 (panel lateral). En código están escritos en px y documentados en cada componente. Si se crean nuevos, usa la escala.
+
+### Reglas de uso de los bordes
+
+<BorderRules />

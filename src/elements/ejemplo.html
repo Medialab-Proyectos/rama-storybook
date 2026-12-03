@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Para Ecopetrol: <html lang="es" data-theme="ecopetrol"> -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rama · ejemplo en HTML</title>
+  <link rel="stylesheet" href="rama.css">
+  <script type="module" src="rama.js"></script>
+  <style>
+    body { margin: 0; padding: 32px; font-family: var(--rama-font); color: var(--rama-text-default-black); }
+    form { display: grid; gap: 24px; max-width: 480px; }
+    .fila { display: flex; gap: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Registrar ronda</h1>
+  <form id="ronda">
+    <rama-input name="responsable" label="Responsable" placeholder="Nombre completo" required></rama-input>
+    <rama-datepicker id="fecha" name="fecha" label="Fecha de la ronda" required></rama-datepicker>
+    <rama-autocomplete id="area" name="area" label="Área" placeholder="Selecciona un área"></rama-autocomplete>
+    <rama-checkbox name="novedades">Tiene novedades</rama-checkbox>
+    <div class="fila">
+      <rama-button variant="outlined" type="button" id="cancelar">Cancelar</rama-button>
+      <rama-button type="button" id="guardar">Guardar</rama-button>
+    </div>
+  </form>
+
+  <rama-modal id="confirmar" variant="confirm" size="medium" title="¿Guardar la ronda?">
+    <p>Podrás editarla después.</p>
+    <rama-button modal-footer variant="outlined" size="xs" id="no">Volver</rama-button>
+    <rama-button modal-footer size="xs" id="si">Guardar</rama-button>
+  </rama-modal>
+  <pre id="salida" aria-live="polite"></pre>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    $('area').options = [{ value: 'a1', label: 'Área 1' }, { value: 'a2', label: 'Área 2' }];
+    $('guardar').addEventListener('click', () => { $('confirmar').open = true; });
+    $('no').addEventListener('click', () => { $('confirmar').open = false; });
+    $('si').addEventListener('click', () => {
+      $('confirmar').open = false;
+      const datos = Object.fromEntries(new FormData($('ronda')));
+      $('salida').textContent = JSON.stringify(datos, null, 2);
+    });
+  </script>
+</body>
+</html>

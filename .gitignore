@@ -48,3 +48,7 @@ storybook-static
 
 .vercel
 .env*
+
+# Versión HTML/CSS/JS generada por scripts/build-html.mjs
+/public/rama
+/src/elements/*.generated.ts

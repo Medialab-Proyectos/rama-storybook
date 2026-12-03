@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaSearchTable } from '../../lib/search-table/search-table.component';
 import { RamaTable, TableColumn, TableRow } from '../../lib/table/table.component';
+import { figma, stateClass } from '../figma';
 
 const columns: TableColumn[] = [
   { key: 'puesto', header: 'Puesto de trabajo', sortable: true },
@@ -30,18 +31,17 @@ const meta: Meta<RamaSearchTable> = {
 };
 export default meta;
 
-export const Buscador: StoryObj<RamaSearchTable> = {
-  render: (args) => ({
-    props: { ...args, q: '' },
-    template: `<rama-search-table [placeholder]="placeholder" [disabled]="disabled" [shadow]="shadow" [(value)]="q" />`,
-  }),
-};
+export const Playground = figma({ 'Status': ['Default', 'Hovered', 'Selected', 'Default with content', 'Disable'] }, p => ({
+  props: { cls: p['Status'] === 'Selected' ? 'is-focus' : stateClass(p['Status']), q: p['Status'] === 'Default with content' || p['Status'] === 'Selected' ? 'Revisión' : '', disabled: p['Status'] === 'Disable' },
+  template: `<rama-search-table [class]="cls" [disabled]="disabled" [(value)]="q" />`,
+}));
 
 export const Estados: StoryObj<RamaSearchTable> = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="sb-doc" style="display:flex;flex-direction:column;gap:20px">
-        <p class="sb-lead">Default, Hovered (al pasar el cursor, fondo gris), Selected (al escribir: borde primario y botón X para limpiar), Default with content (al salir del campo con texto) y Disable.</p>
+        <p class="sb-lead">Al escribir aparece la X para limpiar.</p>
         <div><code>Default</code><rama-search-table /></div>
         <div><code>Default with content</code><rama-search-table value="Revisión" /></div>
         <div><code>Disable</code><rama-search-table [disabled]="true" /></div>
@@ -51,12 +51,13 @@ export const Estados: StoryObj<RamaSearchTable> = {
 };
 
 export const ConTabla: StoryObj<RamaSearchTable> = {
+  parameters: { controls: { disable: true } },
   name: 'Filtrando una tabla',
   render: () => ({
     props: { q: '', filter, columns },
     template: `
       <div class="sb-doc" style="display:flex;flex-direction:column;gap:16px">
-        <p class="sb-lead">Comportamiento de Figma: al escribir, la tabla muestra solo las filas que coinciden; la X (o Escape) limpia el buscador y vuelve a mostrar todos los registros. El buscador va encima de la tabla, alineado a la derecha.</p>
+        <p class="sb-lead">Al escribir, la tabla muestra solo las filas que coinciden; la X o Escape vuelven a mostrar todas.</p>
         <div style="display:flex;justify-content:flex-end">
           <rama-search-table [(value)]="q" ariaLabel="Buscar en la entrega de turno" />
         </div>

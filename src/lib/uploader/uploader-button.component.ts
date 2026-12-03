@@ -70,7 +70,7 @@ export class RamaUploaderButton {
   readonly accept = input('.pdf');
   readonly fileName = input('');
   readonly successMessage = input('Documento se ha cargado con éxito.');
-  /** false = en success solo se ve la fila del archivo con la papelera (Figma Panel lateral "Document + trash"). */
+  /** false = en success solo se ve la fila del archivo con la papelera. */
   readonly showSuccessNotice = input(true);
   readonly errorMessage = input('El documento debe ser tipo PDF o Excel y no superar los 10 MB.');
 

@@ -12,13 +12,15 @@ import { RamaTableButton } from './table-button.component';
   imports: [RamaBadge, RamaPercentage, RamaTableButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    @if (showStatus() || showActions()) {
     <div class="top">
-      <span class="pair"><span class="k">{{ statusLabel() }}</span><rama-badge size="medium" [type]="statusType()">{{ status() }}</rama-badge></span>
+      @if (showStatus()) { <span class="pair"><span class="k">{{ statusLabel() }}</span><rama-badge size="medium" [type]="statusType()">{{ status() }}</rama-badge></span> }
       @if (showActions()) {
         <span class="acts"><span class="acts-k">Acciones</span>
           <rama-table-button kind="primary" icon="settings-more" [ariaLabel]="'Acciones de ' + title()" (click)="actions.emit()" /></span>
       }
     </div>
+    }
     <div class="slot">
       <p class="title">{{ title() }}</p>
       @if (fieldLabel()) { <p class="k">{{ fieldLabel() }}</p><p class="v">{{ fieldValue() }}</p> }
@@ -61,6 +63,7 @@ export class RamaTableMobileCard {
   readonly typeValue = input('');
   readonly progressLabel = input('Avance');
   readonly progress = input<number | null>(null);
+  readonly showStatus = input(true);
   readonly showActions = input(true);
   readonly actions = output<void>();
 }

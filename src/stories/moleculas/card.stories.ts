@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaCard } from '../../lib/card/card.component';
 import { RamaButton } from '../../lib/button/button.component';
+import { figma } from '../figma';
 
 const slot = `<div style="height:124px;border:var(--rama-border-width-thin) dashed var(--rama-border-info);background:var(--rama-information-surface);border-radius:var(--rama-radius-small)"></div>`;
 const actions = (disabled = false) => `
@@ -18,15 +19,17 @@ const meta: Meta<RamaCard> = {
 };
 export default meta;
 
-export const Playground: StoryObj<RamaCard> = {
-  render: (args) => ({
-    props: args,
-    template: `<rama-card style="max-width:555px" [cardTitle]="cardTitle" [info]="info" [size]="size" [interactive]="interactive" [disabled]="disabled">${actions()}${slot}</rama-card>`,
-  }),
-};
+export const Playground = figma({ 'Size': ['1', '2', '3', '4', '5'], 'Top': true, 'Show text': true, 'Button': true, 'Icon': true }, p => ({
+  props: { w: [555, 848, 1141, 1435, 1728][Number(p['Size']) - 1], size: Number(p['Size']) > 2 ? 'large' : 'small', title: p['Top'] ? 'Rondas por realizar' : undefined, info: p['Top'] && p['Show text'] ? 'Text Info' : undefined, boton: p['Top'] && p['Button'], icono: p['Top'] && p['Icon'] },
+  template: `<rama-card [style.max-width.px]="w" [size]="size" [cardTitle]="title" [info]="info">
+    @if (boton) { <ng-container ngProjectAs="[card-actions]"><rama-button variant="outlined" size="xs" trailIcon="add">Add</rama-button></ng-container> }
+    @if (icono) { <ng-container ngProjectAs="[card-actions]"><rama-button variant="ghost" size="xs" [iconOnly]="true" leadIcon="add" ariaLabel="Agregar elemento" /></ng-container> }
+    ${slot}</rama-card>`,
+}));
 
 export const Anchos: StoryObj<RamaCard> = {
-  name: 'Anchos (variantes Figma)',
+  parameters: { controls: { disable: true } },
+  name: 'Anchos',
   render: () => ({
     props: {
       items: [
@@ -39,7 +42,7 @@ export const Anchos: StoryObj<RamaCard> = {
     },
     template: `
       <div class="sb-doc" style="display:flex;flex-direction:column;gap:24px">
-        <p class="sb-lead">"Card in Slot": título, texto de información y acciones a la derecha, y un slot libre (zona punteada). Las cinco variantes de Figma solo cambian el ancho (555 → 1728 px); desde 1141 px el título pasa a Semi Bold 16 (<code>size="large"</code>). El ancho lo pone la grilla donde se usa; aquí se limita con <code>max-width</code> y se adapta en pantallas angostas.</p>
+        <p class="sb-lead">El ancho lo pone la grilla donde se usa; desde 1141 px usa <code>size="large"</code>.</p>
         @for (c of items; track c.w) {
           <rama-card [style.max-width.px]="c.w" [size]="c.size" [cardTitle]="c.title" info="Turno A8 06-14">${actions()}${slot}</rama-card>
         }
@@ -48,10 +51,11 @@ export const Anchos: StoryObj<RamaCard> = {
 };
 
 export const Estados: StoryObj<RamaCard> = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Solo las tarjetas <code>interactive</code> tienen hover y focus. Figma rotula Hover, Focus y Disabled pero no los dibuja; se completaron con tokens: hover = <code>--rama-shadow-small</code> + borde primario, focus = <code>--rama-focus-ring</code>, disabled = <code>--rama-bg-subtle</code>, <code>--rama-border-disabled</code> y <code>--rama-text-disabled</code> (el contenido queda inerte).</p>
+        <p class="sb-lead">Solo las tarjetas <code>interactive</code> tienen hover y foco.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
           <rama-card cardTitle="Default" info="Turno A8 06-14">${actions()}${slot}</rama-card>
           <rama-card class="is-hover" [interactive]="true" cardTitle="Hover" info="Turno A8 06-14">${actions()}${slot}</rama-card>

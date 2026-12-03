@@ -21,7 +21,7 @@ import { RamaTopbar } from '../../lib/topbar/topbar.component';
 const meta: Meta = {
   title: 'Plantillas/Barra de búsqueda',
   decorators: [moduleMetadata({ imports: [RamaAvatar, RamaBreadcrumb, RamaButton, RamaButtonGroup, RamaDatepicker, RamaIcon, RamaInput, RamaTextarea, RamaTabs, RamaTopbar] })],
-  parameters: { layout: 'fullscreen' },
+  parameters: { controls: { disable: true }, layout: 'fullscreen' },
 };
 export default meta;
 

@@ -4,6 +4,7 @@ import { RamaUploader, UploadItem } from '../../lib/uploader/uploader.component'
 import { RamaUploaderCard } from '../../lib/uploader/uploader-card.component';
 import { RamaUploaderButton } from '../../lib/uploader/uploader-button.component';
 import { RamaFileState } from '../../lib/uploader/file-state.component';
+import { figma, pick } from '../figma';
 
 const meta: Meta<RamaUploader> = {
   title: 'Organismos/Uploader de documentos',
@@ -14,16 +15,13 @@ const meta: Meta<RamaUploader> = {
 };
 export default meta;
 
-export const Playground: StoryObj<RamaUploader> = {
-  render: (args) => ({
-    props: args,
-    template: `
-      <div class="sb-doc">
-        <p class="sb-lead">Arrastra archivos sobre la tarjeta o usa el botón. Se valida el formato y el tamaño; cada archivo se puede quitar.</p>
-        <rama-uploader [multiple]="multiple" [maxFiles]="maxFiles" [maxSizeMb]="maxSizeMb" [accept]="accept" [disabled]="disabled" />
-      </div>`,
-  }),
-};
+export const Playground = figma({ 'Type': pick('Error', 'Enable', 'Disabled', 'Loading', 'Error', 'Success', 'Complete disabled'), 'Success Notification': true, 'Error notification': true, 'Second button': true }, p => ({
+  props: {
+    disabled: p['Type'] === 'Disabled', ok: p['Success Notification'], err: p['Error notification'], segundo: p['Second button'] ? 'Descargar plantilla' : '', max: p['Type'] === 'Complete disabled' ? 2 : 10,
+    items: ({ Enable: [], Disabled: [] } as any)[p['Type']] ?? [1, 2].map(id => ({ id, name: 'Acta de entrega ' + id + '.pdf', size: 1000, status: p['Type'] === 'Loading' ? 'loading' : p['Type'] === 'Error' && id === 2 ? 'error' : 'success', error: 'El documento debe ser tipo PDF o Excel y no superar los 10 MB.' })),
+  },
+  template: `<rama-uploader [items]="items" [disabled]="disabled" [showSuccess]="ok" [showErrorNotification]="err" [secondLabel]="segundo" [maxFiles]="max" />`,
+}));
 
 const sample: UploadItem[] = [
   { id: 901, name: 'Acta_entrega_turno_Area_3.2.pdf', size: 320_000, status: 'loading' },
@@ -32,6 +30,7 @@ const sample: UploadItem[] = [
 ];
 
 export const EstadosDeArchivo: StoryObj<RamaUploader> = {
+  parameters: { controls: { disable: true } },
   name: 'Estados de archivo',
   render: () => ({
     props: { items: sample },
@@ -40,10 +39,12 @@ export const EstadosDeArchivo: StoryObj<RamaUploader> = {
 };
 
 export const Deshabilitado: StoryObj<RamaUploader> = {
+  parameters: { controls: { disable: true } },
   render: () => ({ template: `<rama-uploader [disabled]="true" />` }),
 };
 
 export const ConDescarga: StoryObj<RamaUploader> = {
+  parameters: { controls: { disable: true } },
   name: 'Con descarga',
   render: () => ({
     props: { items: [
@@ -55,15 +56,15 @@ export const ConDescarga: StoryObj<RamaUploader> = {
 };
 
 export const AnchoCompleto: StoryObj<RamaUploader> = {
+  parameters: { controls: { disable: true } },
   name: 'Ancho completo',
   render: () => ({
     props: { items: [{ id: 921, name: 'Acta de entrega de turno.pdf', size: 320_000, status: 'success' }] as UploadItem[] },
     template: `
       <div class="sb-doc">
-        <p class="sb-lead">Con <code>[fullWidth]="true"</code> ocupa todo el contenedor (aquí 424, como el Panel lateral) en lugar del máximo de 378 de Figma.</p>
+        <p class="sb-lead">Con <code>[fullWidth]="true"</code> ocupa todo el contenedor.</p>
         <div style="width:424px;outline:1px dashed var(--rama-border-default)"><rama-uploader [(items)]="items" [fullWidth]="true" /></div>
       </div>`,
   }),
 };
 
-/* ===== Tipo 2 · Uploader card (Figma "Uploader card", 606×195) ===== */

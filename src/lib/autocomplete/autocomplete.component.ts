@@ -53,7 +53,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
         </button>
       </div>
       @if (open() && !isSheet()) {
-        <rama-dropdown-list class="panel" [options]="filtered()" [type]="itemType()" [size]="listSize()" [multiple]="multiple()"
+        <rama-dropdown-list class="panel" presentation="popover" [options]="filtered()" [type]="itemType()" [size]="listSize()" [multiple]="multiple()"
           [selected]="value()" [standalone]="false" [(activeIndex)]="active" [ariaLabel]="label() ?? 'Opciones'"
           (optionSelect)="toggle($event)" />
       }
@@ -76,15 +76,15 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
     .chevron { margin-left: auto; color: var(--rama-text-muted); }
     :host(.is-focus) .chevron, :host(.is-filled) .chevron { color: var(--rama-text-default-black); }
     .chevron .up { transform: rotate(180deg); }
-    /* Menú abierto (Figma): el placeholder se lee en Default Black. */
+    /* Menú abierto: el placeholder se lee en Default Black. */
     :host(.is-focus) .control::placeholder { color: var(--rama-text-default-black); opacity: 1; }
     :host(.is-disabled) .chevron { color: var(--rama-text-disabled); }
-    /* Multiselect (Figma): los tags van en UNA fila y el campo conserva su alto (48 / 44 small).
+    /* Multiselect: los tags van en UNA fila y el campo conserva su alto (48 / 44 small).
        Si no caben, la fila se desplaza horizontalmente (rueda, arrastre o teclado) sin barra visible. */
     :host(.is-multi) .values { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
     :host(.is-multi) .values::-webkit-scrollbar { display: none; }
     :host(.is-multi) .values rama-tag { flex: none; }
-    /* Con tags el campo de texto se encoge para que tags y chevron quepan en una fila (Figma). */
+    /* Con tags el campo de texto se encoge para que tags y chevron quepan en una fila. */
     :host(.is-multi) .box:has(rama-tag) .control { min-width: var(--rama-space-24); }
     /* Figma (Autocomplete Multiselect · Menu open=True, Select item=True, Desktop): con el menú abierto
        la selección se muestra como texto (16 regular, default-black, una línea) en vez de tags; se puede
@@ -151,7 +151,7 @@ export class RamaAutocomplete implements ControlValueAccessor {
     const q = norm(this.query().trim());
     return q ? this.options().filter(o => norm(o.label).includes(q)) : this.options();
   });
-  /** Multiselect en escritorio con el menú abierto y algo seleccionado: la selección va como texto (Figma). */
+  /** Multiselect en escritorio con el menú abierto y algo seleccionado: la selección va como texto. */
   readonly selectionAsText = computed(() => this.multiple() && this.open() && !this.isSheet() && this.selectedOptions().length > 0);
   readonly selectedText = computed(() => this.selectedOptions().map(o => o.label).join(', '));
   readonly displayText = computed(() => {

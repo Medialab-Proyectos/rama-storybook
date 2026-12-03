@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ApiReference, Downloads } from '../../.storybook/code/library';
+
+<Meta title="Librería JavaScript" />
+
+# Librería JavaScript
+
+Todo lo que trae `rama.js`: cada etiqueta con sus propiedades, atributos, eventos y zonas de contenido. La lista se genera del código, así que siempre coincide con la librería.
+
+## Archivos
+
+<Downloads />
+
+El código fuente está en [GitHub](https://github.com/Medialab-Proyectos/rama-storybook/tree/main/src/elements).
+
+## Referencia
+
+<ApiReference />
+
+## Límites
+
+- Las etiquetas leen su contenido al cargar. Para cambiar un texto después, usa una propiedad o reemplaza la etiqueta.
+- La fila expandible de `rama-table` con contenido propio (`detail`) solo está en Angular.
+- Los íconos que no son básicos se cargan cuando se usan: deja los archivos `chunk-*.js` junto a `rama.js`.

@@ -23,7 +23,7 @@ import { RamaSidePanel } from '../../lib/side-panel/side-panel.component';
 const meta: Meta = {
   title: 'Plantillas/Mis responsabilidades',
   decorators: [moduleMetadata({ imports: [RamaIcon, RamaBadge, RamaButton, RamaPanelSection, RamaPanelField, RamaSidePanel] })],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { disable: true }, layout: 'padded' },
 };
 export default meta;
 type Story = StoryObj;

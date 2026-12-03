@@ -49,8 +49,8 @@ export type StepState = 'done' | 'active' | 'pending';
       background: var(--rama-primary-fill); border-color: var(--rama-primary-fill); color: var(--rama-text-default-white);
     }
     button.circle { cursor: pointer; transition: box-shadow .15s; }
-    button.circle:hover { box-shadow: 0 0 0 4px var(--rama-bg-subtle); }
-    button.circle:focus-visible { outline: none; box-shadow: var(--rama-focus-ring); }
+    button.circle:hover, :host(.is-hover) button.circle { box-shadow: 0 0 0 4px var(--rama-bg-subtle); }
+    button.circle:focus-visible, :host(.is-focus) button.circle { outline: none; box-shadow: var(--rama-focus-ring); }
     .label { font: var(--rama-weight-regular) 12px/16px var(--rama-font); color: var(--rama-text-muted); text-align: center; }
     .active .label { font-weight: var(--rama-weight-semibold); color: var(--rama-text-primary); }
     .conn { flex: 1; min-width: var(--rama-space-16); height: 2px; margin-top: 11px; background: var(--rama-border-default); }

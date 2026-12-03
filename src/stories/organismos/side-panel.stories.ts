@@ -15,6 +15,7 @@ import { RamaSidePanel, type SidePanelWidth } from '../../lib/side-panel/side-pa
 import { RamaTable, type TableColumn, type TableRow } from '../../lib/table/table.component';
 import { RamaUploaderButton } from '../../lib/uploader/uploader-button.component';
 import { RamaUploader } from '../../lib/uploader/uploader.component';
+import { figma, lower } from '../figma';
 
 const meta: Meta<RamaSidePanel> = {
   title: 'Organismos/Panel lateral',
@@ -65,28 +66,18 @@ const FOOTER = `
   <rama-button panel-footer variant="outlined" (click)="open = false">Cancelar</rama-button>
   <rama-button panel-footer (click)="open = false">Devolver</rama-button>`;
 
-export const Default: StoryObj<RamaSidePanel> = {
-  name: 'Panel lateral',
-  args: { size: 'big', side: 'right', closeOnBackdrop: true },
-  argTypes: {
-    size: { control: 'inline-radio', options: ['big', 'small', 'full'] },
-    side: { control: 'inline-radio', options: ['right', 'left'] },
-  },
-  render: args => ({
-    props: { ...args, open: true, campos: CAMPOS.slice(0, 4) },
-    template: `
-      <rama-button (click)="open = true">Abrir panel</rama-button>
-      <rama-side-panel [(open)]="open" [size]="size" [side]="side" [closeOnBackdrop]="closeOnBackdrop" title="${TITLE}" description="${DESC}">
-        ${BODY('campos')}
-        ${COMMENT}
-        ${FOOTER}
-      </rama-side-panel>`,
-  }),
-};
+export const Playground = figma({ 'Size': ['Small', 'Medium', 'Large'], 'With Footer': ['Yes', 'No'] }, p => ({
+  props: { open: true, campos: CAMPOS.slice(0, 4), w: lower(p['Size']), footer: p['With Footer'] === 'Yes' },
+  template: `<rama-button (click)="open = true">Abrir panel</rama-button>
+    <rama-side-panel [(open)]="open" size="full" [panelWidth]="w" title="${TITLE}" description="${DESC}">
+      ${BODY('campos')}
+      @if (footer) { <ng-container ngProjectAs="[panel-footer]"><rama-button variant="outlined" (click)="open = false">Cancelar</rama-button><rama-button (click)="open = false">Devolver</rama-button></ng-container> }
+    </rama-side-panel>`,
+}));
 
 export const TamanosScroll: StoryObj<RamaSidePanel> = {
   name: 'Tamaños y scroll',
-  parameters: { docs: { description: { story: 'Figma "Component 185": Big (458×860) y Small (458×469), sin y con scroll. El cuerpo hace scroll cuando el contenido supera el alto; encabezado y footer quedan fijos.' } } },
+  parameters: { controls: { disable: true } },
   render: () => ({
     props: {
       pocos: CAMPOS.slice(0, 1),
@@ -114,7 +105,7 @@ export const TamanosScroll: StoryObj<RamaSidePanel> = {
 
 export const Encabezado: StoryObj<RamaSidePanel> = {
   name: 'Encabezado y footer',
-  parameters: { docs: { description: { story: 'Panel/Header "Simple" (solo cierre, sin título: usa `ariaLabel`) y "with text" (título, descripción y separador). Footer "Open" con dos botones a lo ancho.' } } },
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
@@ -136,7 +127,7 @@ export const Encabezado: StoryObj<RamaSidePanel> = {
 
 export const TiposContenido: StoryObj<RamaPanelSection> = {
   name: 'Tipos de contenido',
-  parameters: { docs: { description: { story: 'Figma "Component 188": Stroke/Content (caja con borde), Outline/Content (encabezado clave: valor sin borde, valor con scroll interno) y Acordeón (botón con `aria-expanded`; hover, foco y deshabilitado completados con tokens).' } } },
+  parameters: { controls: { disable: true } },
   render: () => ({
     props: { campos: CAMPOS.map(c => ({ ...c })), abierto: true },
     template: `
@@ -171,7 +162,7 @@ export const TiposContenido: StoryObj<RamaPanelSection> = {
 
 export const ContenidoPanel: StoryObj<RamaSidePanel> = {
   name: 'Componentes dentro del panel',
-  parameters: { docs: { description: { story: 'Componentes reutilizados dentro del panel: alertas compactas, checkbox, input, campo deshabilitado, textarea con error y uploader.' } } },
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <rama-side-panel mode="inline" size="full" [open]="true" title="Adjuntar soportes de la ronda" description="Sube las evidencias de la ronda de la Estación Castilla 2 antes de enviar la entrega de turno.">
@@ -323,7 +314,7 @@ const KPI = 'font:700 32px/40px var(--rama-font);color:var(--rama-text-default-b
 
 export const JuntoAlDashboard: StoryObj<RamaSidePanel> = {
   name: 'Junto al dashboard (sin fondo)',
-  parameters: {
+  parameters: { controls: { disable: true },
     layout: 'fullscreen',
     docs: { description: { story: [
       '`mode="docked"`: panel pegado a la derecha, a todo el alto, **sin fondo** (role="dialog" aria-modal="false"; no atrapa el foco).',
@@ -383,7 +374,7 @@ export const JuntoAlDashboard: StoryObj<RamaSidePanel> = {
 
 export const AnchosSML: StoryObj<RamaSidePanel> = {
   name: 'Anchos Small / Medium / Large / REVO',
-  parameters: { docs: { description: { story: '`panelWidth` sigue el Figma "Panel lateral": **small 390px**, **medium 436px** y **large 900px**, más **revo 720px**. **En REVO todas las responsabilidades usan el mismo ancho, `revo` (720px), por consistencia; para contenido más ancho se usa Ampliar.** `s`, `m` y `l` siguen funcionando como alias (s → small, m → revo, l → large). Gana sobre `width`. Con `expandable` + `expanded` el panel ocupa todo el ancho disponible. Sin token de tamaño en Rama: los px están documentados en el componente. Los botones abren cada ancho en modo `docked`.' } } },
+  parameters: { controls: { disable: true } },
   render: () => {
     const open = signal(false);
     const anchos: Record<string, string> = { small: '390 px', medium: '436 px', large: '900 px', revo: '720 px' };
@@ -421,7 +412,7 @@ export const AnchosSML: StoryObj<RamaSidePanel> = {
 
 export const EncabezadoNavegacion: StoryObj<RamaSidePanel> = {
   name: 'Encabezado con Volver y anterior/siguiente',
-  parameters: { docs: { description: { story: '**En REVO no se usan las flechas anterior/siguiente** (`showPager` apagado en todas las responsabilidades); esta historia solo documenta la opción del componente. Navegación interna de máximo 2 niveles, sin miga de pan. **Nivel 1** (listado): título de la responsabilidad + ⤢ Ampliar + ✕. **Nivel 2** (documento): `backLabel` muestra "← {listado}" (emite `back`), `showPager` muestra ‹ › (emiten `prev`/`next`, deshabilitados con `hasPrev`/`hasNext`) y `pagerText` el "n de N". Botones con hover `bg-subtle`, foco `--rama-focus-ring` y deshabilitado `text-disabled` (no están en Figma).' } } },
+  parameters: { controls: { disable: true } },
   render: () => {
     const fugas = RESPONSABILIDADES[0].registros;
     return {

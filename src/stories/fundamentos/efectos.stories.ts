@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { blur, shadows } from '../../tokens/tokens';
 
-const meta: Meta = { title: 'Fundamentos/Sombras y desenfoques', tags: ['!autodocs'], parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Fundamentos/Sombras y desenfoques', tags: ['!autodocs'], parameters: { controls: { disable: true }, layout: 'padded' } };
 export default meta;
 
 export const Sombras: StoryObj = {
@@ -11,7 +11,7 @@ export const Sombras: StoryObj = {
     template: `
       <div class="sb-doc" style="background:var(--rama-bg-subtle);padding:24px">
         <h2>Sombras / Elevaciones</h2>
-        <p class="sb-lead">Variables <code>--rama-shadow-*</code>. Cuanto más alta la elevación, más difusa la sombra: <i>small</i> para tarjetas, <i>large</i> para menús y drawers, <i>2x-large</i> para modales.</p>
+        <p class="sb-lead">Variables <code>--rama-shadow-*</code>. Cuanto más alta la elevación, más difusa la sombra. Dónde va cada una está en la guía.</p>
         <div class="sb-grid-tiles" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:32px">
           @for (s of items; track s.name) {
             <div style="background:#fff;border-radius:12px;height:120px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end" [style.box-shadow]="s.value">

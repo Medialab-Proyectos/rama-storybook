@@ -19,12 +19,13 @@ export default meta;
 type Args = { weight: string; spacing: string; sample: string };
 
 export const Escala: StoryObj<Args> = {
+  parameters: { controls: { include: ['sample'] } },
   render: (args) => ({
     props: { ...args, styles: textStyles, weightValue: fontWeights[args.weight], ls: letterSpacings[args.spacing] },
     template: `
       <div class="sb-doc">
         <h2>Escala tipográfica · Inter</h2>
-        <p class="sb-lead">Cada estilo existe en pesos 300 a 700 y con interletrado de -2 % a 2 %. Cámbialos con los controles. En código se usan las clases <code>.rama-h1</code> … <code>.rama-c2</code> combinadas con <code>.rama-w-*</code>.</p>
+        <p class="sb-lead">Combina la clase de tamaño (<code>.rama-h1</code> … <code>.rama-c2</code>) con la de peso (<code>.rama-w-*</code>).</p>
         <table class="sb-table">
           <thead><tr><th style="width:200px">Estilo</th><th style="width:150px">Tamaño / interlineado</th><th>Muestra</th></tr></thead>
           <tbody>
@@ -43,12 +44,13 @@ export const Escala: StoryObj<Args> = {
 };
 
 export const Pesos: StoryObj<Args> = {
+  parameters: { controls: { include: ['sample'] } },
   render: (args) => ({
     props: { ...args, weights },
     template: `
       <div class="sb-doc">
         <h2>Pesos</h2>
-        <p class="sb-lead">Variables <code>--rama-weight-*</code>. Existe también <i>heavy</i> (900), que no se usa en los estilos de texto.</p>
+        <p class="sb-lead">Variables <code>--rama-weight-*</code>.</p>
         @for (w of weights; track w.name) {
           <div style="display:flex;align-items:baseline;gap:24px;padding:12px 0;border-bottom:1px solid var(--rama-border-inset)">
             <code style="width:170px">--rama-weight-{{ w.name }}</code>
@@ -61,13 +63,14 @@ export const Pesos: StoryObj<Args> = {
 };
 
 export const ResponsiveTablet: StoryObj<Args> = {
+  parameters: { controls: { include: ['sample'] } },
   name: 'Responsive (tablet ≤ 1280px)',
   render: (args) => ({
     props: { ...args, rows: responsiveTextTablet },
     template: `
       <div class="sb-doc">
         <h2>Tamaños en tablet</h2>
-        <p class="sb-lead">Colección <b>Responsive</b>, modo Tablet. Las clases <code>.rama-*</code> cambian a estos tamaños con un media query de 1280px; por debajo de 440px aplican los de móvil.</p>
+        <p class="sb-lead">Las clases <code>.rama-*</code> cambian solas a estos tamaños en pantallas de 1280 px o menos.</p>
         <table class="sb-table">
           <thead><tr><th style="width:200px">Estilo</th><th style="width:150px">Tamaño / interlineado</th><th>Muestra</th></tr></thead>
           <tbody>
@@ -82,13 +85,14 @@ export const ResponsiveTablet: StoryObj<Args> = {
 };
 
 export const Responsive: StoryObj<Args> = {
+  parameters: { controls: { include: ['sample'] } },
   name: 'Responsive (móvil ≤ 440px)',
   render: (args) => ({
     props: { ...args, rows: responsiveText },
     template: `
       <div class="sb-doc">
         <h2>Tamaños en móvil</h2>
-        <p class="sb-lead">Colección <b>Responsive</b>, modo Mobile (device size 440). Las clases <code>.rama-*</code> cambian a estos tamaños con un media query de 440px.</p>
+        <p class="sb-lead">Las clases <code>.rama-*</code> cambian solas a estos tamaños en pantallas de 440 px o menos.</p>
         <table class="sb-table">
           <thead><tr><th style="width:200px">Estilo</th><th style="width:150px">Tamaño / interlineado</th><th>Muestra</th></tr></thead>
           <tbody>
