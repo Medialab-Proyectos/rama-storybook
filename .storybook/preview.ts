@@ -57,7 +57,7 @@ const preview: Preview = {
       storySort: (a, b) => {
         const LEVELS = ['Introducción', 'HTML, CSS y JavaScript', 'Librería JavaScript', 'Changelog', 'Fundamentos', 'Átomos', 'Moléculas', 'Organismos', 'Plantillas', 'Páginas', 'Guías'];
         const ORDER = [
-          'Colores', 'Tipografía', 'Íconos', 'Sombras y desenfoques', 'Espacios, grillas y bordes',
+          'Logos', 'Colores', 'Tipografía', 'Íconos', 'Sombras y desenfoques', 'Espacios, grillas y bordes',
           'Button', 'Badge', 'Tag', 'Avatar', 'Label', 'Tooltip', 'Scroll bar', 'Checkbox', 'Radio', 'Table button', 'Porcentaje', 'Animación de carga',
           'Input text', 'Text area', 'Button group', 'Breadcrumb', 'Tabs', 'Stepper', 'Search table', 'Dropdown list', 'Calendar', 'Alert', 'Card', 'File state', 'Uploader button',
           'Menú y Sidebar', 'Menú y Sidebar · versión actual', 'Autocomplete', 'Search input', 'Datepicker', 'Table', 'Modal y Pop up', 'Panel lateral', 'Uploader masivo', 'Uploader de documentos',
