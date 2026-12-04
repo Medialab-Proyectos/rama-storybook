@@ -15,7 +15,7 @@ const TONE_ICON: Record<ModalTone, string> = {
   success: 'checks',
 };
 
-/** Anchos de Figma (Modals/popups) por tipo y tamaño. */
+/** Anchos de Figma (Modals/PopUps) por tipo y tamaño. */
 const WIDTHS: Record<ModalVariant, Record<ModalSize, number>> = {
   form: { small: 390, medium: 700, large: 1054, xlarge: 1233 },
   confirm: { small: 358, medium: 400, large: 571, xlarge: 700 },
@@ -27,12 +27,12 @@ const COMPACT_QUERY = '(max-width: 480px)';
 let nextId = 0;
 
 /**
- * Modal / PopUp Rama (Figma: Modals/popup · Header · Footer · Featured icon).
+ * Modal / PopUp Rama (Figma: Modals/PopUps · Header · Footer · Featured icon).
  * - `form` (Type=Modal): título a la izquierda, acción opcional en el encabezado (slot `[modal-header-action]`),
  *   contenido con scroll y footer (slot `[modal-footer]`). Anchos: small 390 · medium 700 · large 1054 · xlarge 1233.
  *   En small el footer apila los botones a todo el ancho; en los demás se alinea a la derecha.
  *   En móvil (≤ 480 px) pasa a Small y se muestra como hoja inferior a todo el ancho.
- * - `confirm` (Type=Popup): alerta/confirmación centrada con ícono destacado (`role="alertdialog"`).
+ * - `confirm` (Type=PopUp): alerta/confirmación centrada con ícono destacado (`role="alertdialog"`).
  *   Anchos: small 358 · medium 400 · large 571 · xlarge 700. En small los botones van apilados a todo el ancho;
  *   en medium, large y xlarge van en fila, centrados y con su ancho natural.
  * El ancho nunca supera el de la ventana (16 px de margen), así 700 cabe en tablet 744.
@@ -149,7 +149,7 @@ let nextId = 0;
     .scrim.sheet { align-items: flex-end; padding: var(--rama-space-64) 0 0; }
     .scrim.sheet .form { max-height: 100%; border-bottom: 0; border-radius: 15px 15px 0 0; }
 
-    /* Confirm = Type=Popup. Medium/Large/xLarge: relleno 12/15, separación 10; contenido con 8px entre ícono,
+    /* Confirm = Type=PopUp. Medium/Large/xLarge: relleno 12/15, separación 10; contenido con 8px entre ícono,
        título (24 bold) y texto (14/16 medium, muted); botones en fila, separados 32px con 16px arriba/abajo. */
     .confirm { gap: var(--rama-space-10); padding: var(--rama-space-12) 15px; }
     .confirm-body { display: flex; flex-direction: column; align-items: center; gap: var(--rama-space-8); text-align: center; }

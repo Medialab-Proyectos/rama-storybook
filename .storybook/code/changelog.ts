@@ -16,7 +16,7 @@ const V1: [string, [string, string, string, string | null][]][] = [
   ['5. Visualización de datos', [['Table', 'Organismo', '5.1 Tables v3', 'Organismos/Table'], ['Table button', 'Átomo', '5.1 Tables v3', 'Átomos/Table button'], ['Porcentaje', 'Átomo', '5.1 Tables v3', 'Átomos/Porcentaje'], ['Search table', 'Molécula', '5.2 Search table', 'Moléculas/Search table'],
     ['Card', 'Molécula', '5.3 Cards', 'Moléculas/Card'], ['Avatar', 'Átomo', '5.4 Avatars', 'Átomos/Avatar'], ['Badge', 'Átomo', '5.5 Badges', 'Átomos/Badge'], ['Tag', 'Átomo', '5.6 Tags', 'Átomos/Tag']]],
   ['6. Feedback', [['Alert', 'Molécula', '6.1 Alert', 'Moléculas/Alert'], ['Animaciones de carga', 'Átomo', '6.2 Animaciones de carga', null]]],
-  ['7. Superposiciones', [['Modal y PopUp', 'Organismo', '7.1 Modals / Pop ups', 'Organismos/Modal y PopUp'], ['Panel lateral', 'Organismo', '7.2 Panel lateral', 'Organismos/Panel lateral'], ['Tooltip', 'Átomo', '7.3 Tooltip', 'Átomos/Tooltip']]],
+  ['7. Superposiciones', [['Modal y PopUp', 'Organismo', '7.1 Modals / PopUps', 'Organismos/Modal y PopUp'], ['Panel lateral', 'Organismo', '7.2 Panel lateral', 'Organismos/Panel lateral'], ['Tooltip', 'Átomo', '7.3 Tooltip', 'Átomos/Tooltip']]],
   ['8. Utilidades', [['Scroll bar', 'Átomo', '8.1 Scroll bar', 'Átomos/Scroll bar']]],
 ];
 

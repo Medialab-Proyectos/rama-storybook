@@ -14,10 +14,10 @@ const meta: Meta<RamaModal> = {
 };
 export default meta;
 
-export const Playground = figma({ 'Type': ['Modal', 'Popup'], 'Size': pick('Medium', 'Small', 'Medium', 'Large', 'xLarge'), 'Close': true, 'ICON': true, 'Featured icon': ['Warning', 'Info', 'Error', 'Success'], 'Header · Boton': ['No', 'Yes'] }, p => ({
+export const Playground = figma({ 'Type': ['Modal', 'PopUp'], 'Size': pick('Medium', 'Small', 'Medium', 'Large', 'xLarge'), 'Close': true, 'ICON': true, 'Featured icon': ['Warning', 'Info', 'Error', 'Success'], 'Header · Boton': ['No', 'Yes'] }, p => ({
   props: {
-    open: true, variant: p['Type'] === 'Popup' ? 'confirm' : 'form', size: lower(p['Size']), cerrable: p['Close'], tone: ({ Warning: 'caution', Info: 'information', Error: 'error', Success: 'success' } as any)[p['Featured icon']],
-    icon: p['ICON'] ? undefined : null, boton: p['Header · Boton'] === 'Yes', opts: FORM_OPTIONS, title: p['Type'] === 'Popup' ? '¿Salir sin guardar?' : 'Crear sentencia',
+    open: true, variant: p['Type'] === 'PopUp' ? 'confirm' : 'form', size: lower(p['Size']), cerrable: p['Close'], tone: ({ Warning: 'caution', Info: 'information', Error: 'error', Success: 'success' } as any)[p['Featured icon']],
+    icon: p['ICON'] ? undefined : null, boton: p['Header · Boton'] === 'Yes', opts: FORM_OPTIONS, title: p['Type'] === 'PopUp' ? '¿Salir sin guardar?' : 'Crear sentencia',
   },
   template: `<rama-button (click)="open = true">{{ variant === 'form' ? 'Abrir modal' : 'Abrir PopUp' }}</rama-button>
     <rama-modal [(open)]="open" [variant]="variant" [size]="size" [closable]="cerrable" [icon]="icon" [tone]="tone" [title]="title" [requiredNote]="variant === 'form' ? 'Los campos señalados son obligatorios*.' : undefined">
