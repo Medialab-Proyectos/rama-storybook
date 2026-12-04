@@ -44,6 +44,17 @@ const DOCK_RESERVE_MIN = 1280;
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.escape)': 'onEscape($event)', '[class.inline]': "mode() === 'inline'" },
   template: `
+    <ng-template #actions>
+      @if (expandable()) {
+        <button type="button" class="icon-btn expand" data-dialog-close [class.on]="expanded()" [attr.aria-label]="expanded() ? collapseLabel() : expandLabel()"
+          [attr.title]="expanded() ? collapseLabel() : expandLabel()" (click)="toggleExpanded()">
+          <rama-icon [name]="expanded() ? 'minimize-2' : 'maximize-2'" [size]="24" />
+        </button>
+      }
+      @if (closable()) {
+        <button type="button" class="close" data-dialog-close [attr.aria-label]="closeLabel()" (click)="close()"><rama-icon name="x" [size]="32" /></button>
+      }
+    </ng-template>
     <ng-template #content>
       <header class="head" [class.simple]="!title()" [class.titled]="title() && !hasToolbar()">
         @if (hasToolbar()) {
@@ -66,20 +77,11 @@ const DOCK_RESERVE_MIN = 1280;
                   </button>
                 </span>
               }
-              @if (expandable()) {
-                <button type="button" class="icon-btn expand" [class.on]="expanded()" [attr.aria-pressed]="expanded()"
-                  [attr.aria-label]="expanded() ? collapseLabel() : expandLabel()" [attr.title]="expanded() ? collapseLabel() : expandLabel()"
-                  (click)="toggleExpanded()">
-                  <rama-icon [name]="expanded() ? 'minimize-2' : 'maximize-2'" [size]="24" />
-                </button>
-              }
-              @if (closable()) {
-                <button type="button" class="close" data-dialog-close [attr.aria-label]="closeLabel()" (click)="close()"><rama-icon name="x" [size]="32" /></button>
-              }
+              <ng-container [ngTemplateOutlet]="actions" />
             </span>
           </div>
-        } @else if (closable()) {
-          <button type="button" class="close" data-dialog-close [attr.aria-label]="closeLabel()" (click)="close()"><rama-icon name="x" [size]="32" /></button>
+        } @else if (expandable() || closable()) {
+          <div class="actions"><ng-container [ngTemplateOutlet]="actions" /></div>
         }
         @if (title()) {
           <div class="head-text">
@@ -165,9 +167,11 @@ const DOCK_RESERVE_MIN = 1280;
     /* Figma .Header (59898:15752): relleno 24/24/10/16, separación 12 y título en la misma fila del cierre de 32. */
     .head { position: relative; flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--rama-space-12);
       padding: var(--rama-space-24) var(--rama-space-24) var(--rama-space-10) var(--rama-space-16); }
-    .head.titled .close { position: absolute; top: var(--rama-space-24); right: var(--rama-space-24); }
+    .actions { display: inline-flex; align-items: center; gap: var(--rama-space-8); }
+    .head.titled .actions { position: absolute; top: var(--rama-space-24); right: var(--rama-space-24); }
     .head.titled .title { min-height: 32px; display: flex; align-items: center; }
-    .head.titled:has(> .close) .title { padding-right: calc(var(--rama-space-32) + var(--rama-space-10)); }
+    .head.titled:has(> .actions) .title { padding-right: calc(var(--rama-space-32) + var(--rama-space-10)); }
+    .head.titled:has(> .actions > .expand + .close) .title { padding-right: calc(2 * var(--rama-space-32) + var(--rama-space-8) + var(--rama-space-10)); }
     .close { display: flex; padding: 0; border: 0; background: transparent; color: var(--rama-text-default-black); cursor: pointer; border-radius: var(--rama-radius-xs);
       transition: background-color .15s; }
     .close:hover { background: var(--rama-bg-subtle); }
@@ -284,7 +288,7 @@ export class RamaSidePanel {
   readonly dockedWidth = output<number>();
 
   protected readonly titleId = `rama-panel-title-${nextId++}`;
-  protected readonly hasToolbar = computed(() => !!this.backLabel() || this.showPager() || this.expandable());
+  protected readonly hasToolbar = computed(() => !!this.backLabel() || this.showPager());
   protected readonly baseWidth = computed(() => { const p = this.panelWidth(); return p ? PANEL_WIDTHS[p] : this.width(); });
   protected readonly styleWidth = computed(() => (this.expanded() ? null : this.baseWidth()));
   protected readonly panelClass = computed(() =>

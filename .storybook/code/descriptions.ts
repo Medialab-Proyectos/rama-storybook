@@ -191,10 +191,10 @@ export const DESCRIPTIONS: Record<string, Usage> = {
     a11y: ['Al abrir, el foco pasa a la ventana y no sale de ella; al cerrar, vuelve al botón que la abrió.', 'Escape y la X la cierran. Si quitas la X, deja un botón «Cancelar» o «Entendido».', 'El título es el nombre de la ventana. El PopUp se anuncia como alerta.'],
   },
   'Organismos/Panel lateral': {
-    what: 'Se abre a un lado para revisar o completar un registro sin salir de la página.',
-    use: ['Para ver el detalle de una fila o tarjeta sin perder la lista de la que salió.', 'Para revisar un registro y decidir: aceptar, devolver o enviar, con sus documentos.', 'El título nombra el registro o la tarea; los botones van en el pie.', 'Si hay datos sin guardar, confirma antes de cerrar.'],
-    avoid: ['Para confirmar una decisión corta: usa un PopUp.', 'Para una tarea corta que no depende de la página: usa un Modal.', 'Para procesos largos o de varios pasos: usa una página con Stepper.', 'Para abrir un panel encima de otro: usa dos niveles en el mismo panel.'],
-    a11y: ['Al abrir, el foco pasa al panel; al cerrar, vuelve a lo que lo abrió.', 'Escape y la X lo cierran. Deja siempre la X o un botón para salir.', 'Con fondo, el foco no sale del panel. Sin fondo, la página sigue disponible con el teclado.', 'El título es el nombre del panel; sin título, usa ariaLabel.'],
+    what: 'Se abre desde la derecha para ver o editar un registro sin salir de la página.',
+    use: ['Para ver o editar el detalle de una fila o tarjeta sin perder la lista de la que salió.', 'Para revisar un registro y decidir: aceptar, devolver o enviar, con sus documentos.', 'El título nombra el registro; los botones van en el pie, máximo dos.', 'Usa el mismo tamaño en los paneles del mismo tipo.'],
+    avoid: ['Para confirmar una decisión corta: usa un PopUp.', 'Para un formulario independiente de la página: usa un Modal.', 'Para flujos largos de varias pantallas.', 'Para abrir un panel encima de otro.'],
+    a11y: ['Al abrir, el foco pasa al panel; al cerrar, vuelve a lo que lo abrió.', 'Escape y la X lo cierran.', 'El panel se anuncia con su título.'],
   },
   'Organismos/Uploader masivo': {
     what: 'Carga una plantilla (p. ej. Excel) que el sistema procesa.',
