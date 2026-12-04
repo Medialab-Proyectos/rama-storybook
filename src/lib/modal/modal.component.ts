@@ -27,7 +27,7 @@ const COMPACT_QUERY = '(max-width: 480px)';
 let nextId = 0;
 
 /**
- * Modal / pop up Rama (Figma: Modals/popup · Header · Footer · Featured icon).
+ * Modal / PopUp Rama (Figma: Modals/popup · Header · Footer · Featured icon).
  * - `form` (Type=Modal): título a la izquierda, acción opcional en el encabezado (slot `[modal-header-action]`),
  *   contenido con scroll y footer (slot `[modal-footer]`). Anchos: small 390 · medium 700 · large 1054 · xlarge 1233.
  *   En small el footer apila los botones a todo el ancho; en los demás se alinea a la derecha.
@@ -170,7 +170,7 @@ let nextId = 0;
     .featured.success { background: var(--rama-success-on-fill); color: var(--rama-success-surface); }
     .confirm-footer { display: flex; justify-content: center; gap: var(--rama-space-32); padding: var(--rama-space-16) 0; }
     .confirm.size-small .confirm-footer { flex-direction: column; gap: var(--rama-space-12); padding: 0; margin-top: 28px; }
-    /* Botones XS del popup en Medium/Large/xLarge: 36 de alto con 14/16 bold (Figma). */
+    /* Botones XS del PopUp en Medium/Large/xLarge: 36 de alto con 14/16 bold (Figma). */
     :host ::ng-deep .confirm:not(.size-small) .confirm-footer .btn { font-size: 14px; line-height: 16px; }
     :host ::ng-deep .confirm.size-small .confirm-footer > rama-button > button { width: 100%; }
     /* Botones del footer del formulario: 144×56, 14/16 semibold (Figma Footer). */
@@ -182,7 +182,7 @@ let nextId = 0;
 export class RamaModal {
   /** Abre o cierra la ventana. */
   readonly open = model(false);
-  /** `form`: modal para una tarea. `confirm`: pop up para una decisión. */
+  /** `form`: modal para una tarea. `confirm`: PopUp para una decisión. */
   readonly variant = input<ModalVariant>('form');
   /** Ancho de la ventana. En celular siempre usa Small. */
   readonly size = input<ModalSize>('large');
@@ -192,9 +192,9 @@ export class RamaModal {
   readonly description = input<string>();
   /** Nota de campos obligatorios, al inicio del pie. Solo en Modal. */
   readonly requiredNote = input<string>();
-  /** Ícono destacado del pop up. Sin valor usa el del tono; `null` lo oculta. */
+  /** Ícono destacado del PopUp. Sin valor usa el del tono; `null` lo oculta. */
   readonly icon = input<string | null | undefined>(undefined);
-  /** Tono del pop up: define el color y el ícono. */
+  /** Tono del PopUp: define el color y el ícono. */
   readonly tone = input<ModalTone>('caution');
   /** Muestra la X. */
   readonly closable = input(true);

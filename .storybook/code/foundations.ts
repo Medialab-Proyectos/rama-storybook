@@ -49,7 +49,7 @@ export const BorderRules = () => rules(
   ['No uses radios fuera de la escala en componentes nuevos.', 'No uses el grosor para comunicar estado sin cambiar también el color.', 'No pongas bordes de 0,5 px en elementos interactivos.']);
 
 /* Sombras y desenfoques */
-const SHADOW: Record<string, [string, string]> = { 'x-small': ['X-Small', 'Inputs, badges, componentes pequeños y panel lateral.'], small: ['Small', 'Botones, menús y barras laterales.'], medium: ['Medium', 'Tarjetas y pop ups.'], large: ['Large', 'Submenús, dropdowns, calendario y botones flotantes.'], 'x-large': ['X-Large', 'Tarjetas destacadas y dropdowns.'], '2x-large': ['2X-Large', 'Modales.'] };
+const SHADOW: Record<string, [string, string]> = { 'x-small': ['X-Small', 'Inputs, badges, componentes pequeños y panel lateral.'], small: ['Small', 'Botones, menús y barras laterales.'], medium: ['Medium', 'Tarjetas y PopUps.'], large: ['Large', 'Submenús, dropdowns, calendario y botones flotantes.'], 'x-large': ['X-Large', 'Tarjetas destacadas y dropdowns.'], '2x-large': ['2X-Large', 'Modales.'] };
 const card = (extra: CSSProperties) => h('div', { style: { width: 96, height: 56, margin: 12, borderRadius: 12, background: 'var(--rama-bg-default-white)', ...extra } });
 export const Shadows = () => table('Escala de elevación', ['Estilo en Figma', 'Muestra', 'Código', 'Dónde se usa'], Object.entries(shadows).map(([k, v]) => [nowrap(`Sombras/${SHADOW[k][0]}`), card({ boxShadow: v }), code(`--rama-shadow-${k}`), SHADOW[k][1]]));
 export const FocusRing = () => h('div', { style: { padding: 8 } }, card({ boxShadow: 'var(--rama-focus-ring)', border: '1px solid var(--rama-border-default)' }));

@@ -184,17 +184,17 @@ export const DESCRIPTIONS: Record<string, Usage> = {
     avoid: ['Para pocos datos sin columnas comparables: usa Card o una lista.', 'Para un solo registro: usa un panel de detalle.', 'Más de 7–8 columnas en escritorio, salvo en reportes con la primera columna fija.'],
     a11y: ['Cada celda se relaciona con su encabezado; el orden de una columna se anuncia.', 'La casilla del encabezado selecciona todas las filas de la página e indica si la selección es parcial.', 'La paginación usa botones con nombre e indica la página actual.'],
   },
-  'Organismos/Modal y Pop up': {
+  'Organismos/Modal y PopUp': {
     what: 'Ventana que detiene la página hasta que la persona termina una tarea corta o toma una decisión.',
-    use: ['Pop up: para confirmar antes de una acción difícil de deshacer o para un aviso que hay que leer antes de seguir.', 'Modal: para una tarea corta que se completa sin salir de la página, como crear un registro.', 'El título dice la tarea («Crear sentencia») o la pregunta («¿Eliminar la tarea?»).', 'El botón principal repite la acción: «Eliminar tarea», no «Aceptar».', 'Si hay datos sin guardar, desactiva el cierre con clic fuera y confirma antes de salir.'],
+    use: ['PopUp: para confirmar antes de una acción difícil de deshacer o para un aviso que hay que leer antes de seguir.', 'Modal: para una tarea corta que se completa sin salir de la página, como crear un registro.', 'El título dice la tarea («Crear sentencia») o la pregunta («¿Eliminar la tarea?»).', 'El botón principal repite la acción: «Eliminar tarea», no «Aceptar».', 'Si hay datos sin guardar, desactiva el cierre con clic fuera y confirma antes de salir.'],
     avoid: ['Para un resultado que no pide decisión («Ronda guardada»): usa Alert.', 'Para consultar un detalle sin perder de vista la página: usa Panel lateral.', 'Para procesos largos o de varios pasos: usa una página con Stepper.', 'Para abrir un modal encima de otro.'],
-    a11y: ['Al abrir, el foco pasa a la ventana y no sale de ella; al cerrar, vuelve al botón que la abrió.', 'Escape y la X la cierran. Si quitas la X, deja un botón «Cancelar» o «Entendido».', 'El título es el nombre de la ventana. El pop up se anuncia como alerta.'],
+    a11y: ['Al abrir, el foco pasa a la ventana y no sale de ella; al cerrar, vuelve al botón que la abrió.', 'Escape y la X la cierran. Si quitas la X, deja un botón «Cancelar» o «Entendido».', 'El título es el nombre de la ventana. El PopUp se anuncia como alerta.'],
   },
   'Organismos/Panel lateral': {
-    what: 'Muestra o edita el detalle de un registro sin salir de la página.',
-    use: ['Detalle de una fila o de una tarjeta mientras se mantiene el contexto.', 'Flujos de varios pasos sobre un registro (aprobar, devolver, avanzar) con sus documentos.', 'Título con el nombre del registro; acciones en el pie.'],
-    avoid: ['Para confirmar una decisión corta: usa un Pop up.', 'Para formularios independientes de la página: usa un Modal.', 'Un panel lateral encima de otro.'],
-    a11y: ['Al abrir, el foco pasa al panel; Escape y el botón de cerrar lo cierran y el foco vuelve a lo que lo abrió.', 'En el panel sin fondo, la página sigue disponible con el teclado.'],
+    what: 'Se abre a un lado para revisar o completar un registro sin salir de la página.',
+    use: ['Para ver el detalle de una fila o tarjeta sin perder la lista de la que salió.', 'Para revisar un registro y decidir: aceptar, devolver o enviar, con sus documentos.', 'El título nombra el registro o la tarea; los botones van en el pie.', 'Si hay datos sin guardar, confirma antes de cerrar.'],
+    avoid: ['Para confirmar una decisión corta: usa un PopUp.', 'Para una tarea corta que no depende de la página: usa un Modal.', 'Para procesos largos o de varios pasos: usa una página con Stepper.', 'Para abrir un panel encima de otro: usa dos niveles en el mismo panel.'],
+    a11y: ['Al abrir, el foco pasa al panel; al cerrar, vuelve a lo que lo abrió.', 'Escape y la X lo cierran. Deja siempre la X o un botón para salir.', 'Con fondo, el foco no sale del panel. Sin fondo, la página sigue disponible con el teclado.', 'El título es el nombre del panel; sin título, usa ariaLabel.'],
   },
   'Organismos/Uploader masivo': {
     what: 'Carga una plantilla (p. ej. Excel) que el sistema procesa.',

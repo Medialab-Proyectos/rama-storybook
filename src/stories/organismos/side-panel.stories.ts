@@ -14,7 +14,6 @@ import { RamaPanelSection } from '../../lib/side-panel/panel-section.component';
 import { RamaSidePanel, type SidePanelWidth } from '../../lib/side-panel/side-panel.component';
 import { RamaTable, type TableColumn, type TableRow } from '../../lib/table/table.component';
 import { RamaUploaderButton } from '../../lib/uploader/uploader-button.component';
-import { RamaUploader } from '../../lib/uploader/uploader.component';
 import { figma, lower } from '../figma';
 
 const meta: Meta<RamaSidePanel> = {
@@ -22,14 +21,14 @@ const meta: Meta<RamaSidePanel> = {
   component: RamaSidePanel,
   decorators: [moduleMetadata({
     imports: [RamaSidePanel, RamaPanelSection, RamaPanelField, RamaPanelChip, RamaButton, RamaAlert, RamaCheckbox, RamaInput, RamaTextarea,
-      RamaUploader, RamaUploaderButton, RamaCard, RamaBadge, RamaTable],
+      RamaUploaderButton, RamaCard, RamaBadge, RamaTable],
   })],
   parameters: { layout: 'padded' },
 };
 export default meta;
 
 const TITLE = 'Revisar entrega de turno';
-const DESC = 'Verifica la información registrada por el Operador Área 3.2 antes de aceptar o devolver la entrega.';
+const DESC = 'Verifica la información del Operador Área 3.2 antes de aceptar o devolver la entrega.';
 
 /** Campos de la entrega de turno (filas "Component 39/42/46" del Figma). */
 const CAMPOS = [
@@ -41,16 +40,14 @@ const CAMPOS = [
   { label: '6. Estado de la entrega', valor: 'En revisión', ok: false, medium: true },
 ];
 
-const MUCHOS = Array.from({ length: 6 }, (_, i) => ({ label: `${7 + i}. Tarea de ronda ${i + 1}`, valor: `Lectura registrada en la Bomba P-10${i + 1}`, ok: true }));
-
 /** Contenido del cuerpo del panel (Big/Small × Scroll), reutilizado por varias historias. */
 const BODY = (rows: string) => `
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-    <span style="font:700 14px/20px var(--rama-font);color:var(--rama-text-subtle)">Aprobado por:</span>
+    <span style="font:700 14px/20px var(--rama-font);color:var(--rama-text-subtle)">Revisan:</span>
     <rama-panel-chip tone="purple">Supervisor de turno</rama-panel-chip>
     <rama-panel-chip tone="yellow">Coordinación</rama-panel-chip>
   </div>
-  <rama-panel-section title="Detalle de la entrega: 1">
+  <rama-panel-section title="Detalle de la entrega">
     @for (c of ${rows}; track c.label) {
       <rama-panel-field [label]="c.label" [size]="c.medium ? 'medium' : 'small'">
         <rama-checkbox field-check [(checked)]="c.ok">Validar {{ c.label }}</rama-checkbox>
@@ -60,129 +57,168 @@ const BODY = (rows: string) => `
   </rama-panel-section>`;
 
 const COMMENT = `<hr />
-  <rama-textarea label="Comentario (Obligatorio)" placeholder="Ingresa un comentario..." [rows]="4" />`;
+  <rama-textarea label="Comentario (Opcional)" placeholder="Ingresa un comentario..." [rows]="4" />`;
 
 const FOOTER = `
-  <rama-button panel-footer variant="outlined" (click)="open = false">Cancelar</rama-button>
-  <rama-button panel-footer (click)="open = false">Devolver</rama-button>`;
+  <rama-button panel-footer variant="outlined" (click)="open = false">Devolver</rama-button>
+  <rama-button panel-footer (click)="open = false">Aceptar</rama-button>`;
 
 export const Playground = figma({ 'Size': ['Small', 'Medium', 'Large'], 'With Footer': ['Yes', 'No'] }, p => ({
   props: { open: true, campos: CAMPOS.slice(0, 4), w: lower(p['Size']), footer: p['With Footer'] === 'Yes' },
   template: `<rama-button (click)="open = true">Abrir panel</rama-button>
     <rama-side-panel [(open)]="open" size="full" [panelWidth]="w" title="${TITLE}" description="${DESC}">
       ${BODY('campos')}
-      @if (footer) { <ng-container ngProjectAs="[panel-footer]"><rama-button variant="outlined" (click)="open = false">Cancelar</rama-button><rama-button (click)="open = false">Devolver</rama-button></ng-container> }
+      @if (footer) { <ng-container ngProjectAs="[panel-footer]"><rama-button variant="outlined" (click)="open = false">Devolver</rama-button><rama-button (click)="open = false">Aceptar</rama-button></ng-container> }
     </rama-side-panel>`,
 }));
 
-export const TamanosScroll: StoryObj<RamaSidePanel> = {
-  name: 'Tamaños y scroll',
+export const Elegir: StoryObj<RamaSidePanel> = {
+  name: '¿Con fondo o sin fondo?',
   parameters: { controls: { disable: true } },
   render: () => ({
-    props: {
-      pocos: CAMPOS.slice(0, 1),
-      big: CAMPOS.slice(0, 4).map(c => ({ ...c })),
-      bigScroll: [...CAMPOS, ...MUCHOS].map(c => ({ ...c })),
-      smallScroll: CAMPOS.map(c => ({ ...c })),
-    },
     template: `
-      <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
-        <rama-side-panel mode="inline" size="big" [open]="true" title="${TITLE}" description="${DESC}">
-          ${BODY('big')}${COMMENT}${FOOTER}
-        </rama-side-panel>
-        <rama-side-panel mode="inline" size="big" [open]="true" title="${TITLE}" description="${DESC}">
-          ${BODY('bigScroll')}${COMMENT}${FOOTER}
-        </rama-side-panel>
-        <rama-side-panel mode="inline" size="small" [open]="true" title="${TITLE}" description="${DESC}">
-          ${BODY('pocos')}${FOOTER}
-        </rama-side-panel>
-        <rama-side-panel mode="inline" size="small" [open]="true" title="${TITLE}" description="${DESC}">
-          ${BODY('smallScroll')}${COMMENT}${FOOTER}
-        </rama-side-panel>
+      <div class="sb-doc" style="overflow-x:auto">
+        <table class="sb-table" style="margin:0;min-width:640px">
+          <thead><tr><td></td><th scope="col">Con fondo</th><th scope="col">Sin fondo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sirve para</th><td>Terminar una tarea antes de volver a la página</td><td>Consultar o registrar mientras se sigue usando la página</td></tr>
+            <tr><th scope="row">Ejemplo</th><td>Revisar una entrega de turno</td><td>Abrir una responsabilidad desde el dashboard</td></tr>
+            <tr><th scope="row">La página</th><td>Se oscurece y queda bloqueada</td><td>Sigue activa y con scroll</td></tr>
+            <tr><th scope="row">Se cierra con</th><td>X, Escape o clic en el fondo</td><td>X o Escape</td></tr>
+            <tr><th scope="row">Foco del teclado</th><td>No sale del panel</td><td>Puede pasar a la página</td></tr>
+            <tr><th scope="row">1280 px o más</th><td>Encima de la página</td><td>Al lado: la página se angosta</td></tr>
+            <tr><th scope="row">Menos de 1280 px</th><td>Encima de la página</td><td>Encima de la página</td></tr>
+            <tr><th scope="row">Menos de 768 px</th><td>Encima de la página</td><td>Pantalla completa</td></tr>
+            <tr><th scope="row">En código</th><td><code>mode="overlay"</code></td><td><code>mode="docked"</code></td></tr>
+          </tbody>
+        </table>
       </div>`,
   }),
 };
 
-export const Encabezado: StoryObj<RamaSidePanel> = {
-  name: 'Encabezado y footer',
+export const Anchos: StoryObj<RamaSidePanel> = {
+  name: 'Anchos',
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { anchos: [
+      { n: 'Small', px: 390, uso: 'Leer pocos datos, como el detalle de un indicador.', c: 'small' },
+      { n: 'Medium', px: 436, uso: 'Revisar un registro o cargar documentos.', c: 'medium' },
+      { n: 'REVO', px: 720, uso: 'Todas las responsabilidades de REVO.', c: 'revo' },
+      { n: 'Large', px: 900, uso: 'Lista y detalle a la vez, como una bandeja.', c: 'large' },
+    ] },
+    template: `
+      <div class="sb-doc">
+        <p class="sb-lead">La barra muestra cuánto ocupa el panel en una pantalla de 1440 px.</p>
+        <div style="overflow-x:auto">
+          <table class="sb-table" style="margin:0;min-width:720px">
+            <thead><tr><th scope="col">Ancho</th><th scope="col">Cuándo usarlo</th><th scope="col" style="width:36%">En pantalla</th><th scope="col">En código</th></tr></thead>
+            <tbody>
+              @for (a of anchos; track a.n) {
+                <tr><td style="white-space:nowrap"><b>{{ a.n }}</b> · {{ a.px }} px</td><td>{{ a.uso }}</td>
+                  <td><div aria-hidden="true" style="height:40px;display:flex;justify-content:flex-end;background:var(--rama-bg-inset);border-radius:4px;overflow:hidden"><span [style.width.%]="a.px / 14.4" style="background:var(--rama-primary-300)"></span></div></td>
+                  <td><code style="white-space:nowrap">panelWidth="{{ a.c }}"</code></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>`,
+  }),
+};
+
+export const Partes: StoryObj<RamaSidePanel> = {
+  name: 'Partes',
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
-        <rama-side-panel mode="inline" size="small" [open]="true" ariaLabel="Filtros de rondas">
-          <rama-panel-field label="Estación">Estación Castilla 2</rama-panel-field>
-          <rama-panel-field label="Turno" size="medium">Turno A · 06:00 – 18:00</rama-panel-field>
-          <rama-button panel-footer variant="outlined">Limpiar</rama-button>
-          <rama-button panel-footer>Aplicar</rama-button>
-        </rama-side-panel>
-        <rama-side-panel mode="inline" size="small" [open]="true" title="${TITLE}" description="${DESC}">
-          <rama-panel-field label="Cargo que entrega">Operador Área 3.2</rama-panel-field>
-          <rama-panel-field label="Cargo que recibe">Supervisor de turno</rama-panel-field>
-          <rama-button panel-footer variant="outlined">Cancelar</rama-button>
-          <rama-button panel-footer>Devolver</rama-button>
-        </rama-side-panel>
+      <div class="sb-doc" style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+        <div style="display:flex;gap:12px;min-width:0;max-width:100%">
+          <div aria-hidden="true" style="height:469px;box-sizing:border-box;padding:24px 0;display:flex;flex-direction:column;justify-content:space-between;font:700 16px/32px var(--rama-font)"><span>1</span><span>2</span><span>3</span></div>
+          <rama-side-panel mode="inline" size="small" panelWidth="small" [open]="true" title="${TITLE}" description="${DESC}">
+            <rama-panel-field label="Entrega">Operador Área 3.2</rama-panel-field>
+            <rama-panel-field label="Recibe">Supervisor de turno</rama-panel-field>
+            <rama-panel-field label="Turno">Turno A · 06:00 – 18:00</rama-panel-field>
+            <rama-button panel-footer variant="outlined">Devolver</rama-button>
+            <rama-button panel-footer>Aceptar</rama-button>
+          </rama-side-panel>
+        </div>
+        <div style="flex:1 1 320px;min-width:0">
+          <h3 style="margin-top:0">1. Encabezado</h3>
+          <p class="sb-lead">Título y botón de cerrar, siempre visibles. La descripción es opcional. Si no lleva título, usa <code>ariaLabel</code> para nombrar el panel.</p>
+          <h3>2. Contenido</h3>
+          <p class="sb-lead">Es lo único que se desplaza cuando la información no cabe.</p>
+          <h3>3. Pie</h3>
+          <p class="sb-lead">Opcional y siempre visible. Uno o dos botones del mismo ancho, con el principal a la derecha (<code>panel-footer</code>). Si el panel es solo de lectura, no lo uses.</p>
+        </div>
       </div>`,
   }),
 };
 
 export const TiposContenido: StoryObj<RamaPanelSection> = {
-  name: 'Tipos de contenido',
+  name: 'Secciones del contenido',
   parameters: { controls: { disable: true } },
   render: () => ({
-    props: { campos: CAMPOS.map(c => ({ ...c })), abierto: true },
+    props: { campos: CAMPOS.slice(0, 3).map(c => ({ ...c })), abierto: true },
     template: `
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,417px),1fr));gap:32px;align-items:start;max-width:1340px">
-        <rama-panel-section type="stroke" title="Detalle de la entrega: 1">
-          @for (c of campos; track c.label) {
-            <rama-panel-field [label]="c.label" [size]="c.medium ? 'medium' : 'small'">
-              <rama-checkbox field-check [(checked)]="c.ok">Validar {{ c.label }}</rama-checkbox>
-              {{ c.valor }}
-            </rama-panel-field>
-          }
-        </rama-panel-section>
-        <rama-panel-section type="outline" title="Estado:" value="Devuelto por el Supervisor de turno">
-          <rama-panel-field label="Comentario de la devolución." [maxHeight]="87">
-            Falta registrar la lectura de presión de succión de la Bomba P-101 en la ronda de las 14:00. Completa la tarea pendiente
-            y adjunta la evidencia fotográfica de la corrección de la desviación antes de volver a enviar la entrega de turno.
-            Recuerda validar la ventana operativa con la Coordinación de la Estación Castilla 2.
-          </rama-panel-field>
-        </rama-panel-section>
-        <div style="display:flex;flex-direction:column;gap:16px">
-          <rama-panel-section type="accordion" title="Evidencias de la ronda" counter="(3/3 documentos cargados)" [(expanded)]="abierto">
-            <rama-uploader-button state="success" [showSuccessNotice]="false" fileName="Evidencia_bomba_P-101_EC2.pdf" />
-            <rama-uploader-button state="success" [showSuccessNotice]="false" fileName="Lecturas_tanque_T-203_EC2.pdf" />
-            <rama-uploader-button state="success" [showSuccessNotice]="false" fileName="Acta_entrega_turno_A.pdf" />
+      <div class="sb-doc" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;align-items:start">
+        <div>
+          <h3 style="margin-top:0">Con borde</h3>
+          <p class="sb-lead">Agrupa campos de un mismo tema. El checkbox es opcional. <code>type="stroke"</code></p>
+          <rama-panel-section type="stroke" title="Detalle de la entrega">
+            @for (c of campos; track c.label) {
+              <rama-panel-field [label]="c.label"><rama-checkbox field-check [(checked)]="c.ok">Validar {{ c.label }}</rama-checkbox>{{ c.valor }}</rama-panel-field>
+            }
           </rama-panel-section>
-          <rama-panel-section type="accordion" title="Documentos de planeación" counter="(0/3 documentos cargados)" [expanded]="false" />
-          <rama-panel-section type="accordion" title="Anexos (deshabilitado)" [expanded]="false" [disabled]="true" />
+        </div>
+        <div>
+          <h3 style="margin-top:0">Sin borde</h3>
+          <p class="sb-lead">Muestra un estado y su comentario. <code>type="outline"</code></p>
+          <rama-panel-section type="outline" title="Estado:" value="Devuelta por el Supervisor">
+            <rama-panel-field label="Comentario de la devolución">Falta la lectura de presión de succión de la Bomba P-101 en la ronda de las 14:00.</rama-panel-field>
+          </rama-panel-section>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Acordeón</h3>
+          <p class="sb-lead">Para varios grupos, como documentos por categoría. <code>type="accordion"</code></p>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <rama-panel-section type="accordion" title="Evidencias" counter="(1/1 documentos cargados)" [(expanded)]="abierto">
+              <rama-uploader-button label="Foto de la bomba" state="success" [showSuccessNotice]="false" fileName="Bomba_P-101.pdf" />
+            </rama-panel-section>
+            <rama-panel-section type="accordion" title="Planeación" counter="(0/3 documentos cargados)" [expanded]="false" />
+            <rama-panel-section type="accordion" title="Anexos" counter="(deshabilitado)" [expanded]="false" [disabled]="true" />
+          </div>
         </div>
       </div>`,
   }),
 };
 
 export const ContenidoPanel: StoryObj<RamaSidePanel> = {
-  name: 'Componentes dentro del panel',
+  name: 'Con fondo: revisar un registro',
   parameters: { controls: { disable: true } },
   render: () => ({
+    props: { open: true, campos: CAMPOS.map(c => ({ ...c })) },
     template: `
-      <rama-side-panel mode="inline" size="full" [open]="true" title="Adjuntar soportes de la ronda" description="Sube las evidencias de la ronda de la Estación Castilla 2 antes de enviar la entrega de turno.">
-        <rama-alert variant="compact" state="error" title="Por favor, selecciona los ítems de la entrega por los cuales la devuelves." />
-        <rama-alert variant="compact" state="information" title="Necesitarás el número de la orden de trabajo generada en el sistema para ingresarlo aquí." />
-        <rama-alert variant="compact" state="success" title="Documento se ha cargado con éxito." />
-        <div style="display:flex;gap:24px;flex-wrap:wrap">
-          <rama-checkbox>Por defecto</rama-checkbox>
-          <rama-checkbox [checked]="true">Seleccionado</rama-checkbox>
-          <rama-checkbox class="is-focus">Foco</rama-checkbox>
-          <rama-checkbox [disabled]="true">Deshabilitado</rama-checkbox>
-        </div>
+      <rama-button (click)="open = true">Revisar entrega</rama-button>
+      <rama-side-panel [(open)]="open" size="full" panelWidth="medium" title="${TITLE}" description="${DESC}">
+        ${BODY('campos')}${COMMENT}${FOOTER}
+      </rama-side-panel>`,
+  }),
+};
+
+export const Adjuntar: StoryObj<RamaSidePanel> = {
+  name: 'Con fondo: adjuntar documentos',
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { open: true },
+    template: `
+      <rama-button (click)="open = true">Adjuntar soportes</rama-button>
+      <rama-side-panel [(open)]="open" size="full" panelWidth="medium" title="Adjuntar soportes de la ronda" description="Estación Castilla 2 · Turno A">
+        <rama-alert variant="compact" state="information" [dismissible]="false">Ten a mano el número de la orden de trabajo.</rama-alert>
         <rama-input label="Orden de trabajo" placeholder="Número de la orden" size="small" />
-        <rama-panel-field label="5. Sección" size="medium">Sección Crudos EC2</rama-panel-field>
-        <rama-textarea label="Comentario (Obligatorio)" placeholder="Ingresa un comentario..." [rows]="5" error="Por favor ingresa un comentario" />
-        <rama-uploader [fullWidth]="true" label="Sube uno o varios documentos" />
         <rama-uploader-button label="Evidencia de la ronda (Obligatorio)" />
-        <rama-uploader-button state="success" fileName="Evidencia_bomba_P-101_EC2.pdf" />
-        <rama-button panel-footer variant="outlined">Cancelar</rama-button>
-        <rama-button panel-footer>Enviar</rama-button>
+        <rama-uploader-button label="Acta de entrega" state="success" [showSuccessNotice]="false" fileName="Acta_entrega_turno_A.pdf" />
+        <rama-textarea label="Comentario (Opcional)" placeholder="Ingresa un comentario..." [rows]="4" />
+        <rama-button panel-footer variant="outlined" (click)="open = false">Cancelar</rama-button>
+        <rama-button panel-footer (click)="open = false">Enviar</rama-button>
       </rama-side-panel>`,
   }),
 };
@@ -313,22 +349,20 @@ const AVISO = `
 const KPI = 'font:700 32px/40px var(--rama-font);color:var(--rama-text-default-black)';
 
 export const JuntoAlDashboard: StoryObj<RamaSidePanel> = {
-  name: 'Junto al dashboard (sin fondo)',
+  name: 'Sin fondo: junto al dashboard',
   parameters: { controls: { disable: true },
     layout: 'fullscreen',
-    docs: { description: { story: [
-      '`mode="docked"`: panel pegado a la derecha, a todo el alto, **sin fondo** (role="dialog" aria-modal="false"; no atrapa el foco).',
-      'El dashboard sigue activo y con scroll. El panel **no mueve la página**: emite `dockedWidth` (px a reservar; 0 si está cerrado o si el viewport mide menos de 1280px) y la página lo usa como `margin-right`.',
-      'Desde 1280px el dashboard se angosta; por debajo el panel queda encima; por debajo de 768px es una hoja a pantalla completa.',
-      'Nivel 1 = listado de la responsabilidad (título + ⤢ + ✕); nivel 2 = documento ("← listado" + ‹ › + ⤢ + ✕). Esc cierra y el foco vuelve a la fila (`returnFocus`).',
-      'El aviso al guardar es la alerta compacta existente (`rama-alert variant="compact"`) posicionada como aviso flotante (4 s, se pausa con hover/foco).',
-      '```html\n<main [style.margin-right.px]="reserva()">…</main>\n<rama-side-panel mode="docked" [(open)]="open" panelWidth="revo" [expandable]="true" [(expanded)]="ampliado"\n  [returnFocus]="fila" (dockedWidth)="reserva.set($event)" … />\n```',
-    ].join('\n\n') } },
   },
-  render: () => ({
-    props: { ...crearEstado(), kpi: KPI },
+  render: (_args, context) => {
+    // En Docs el ejemplo es más angosto que una pantalla: se reduce y se reserva el espacio como a 1280 px o más.
+    const docs = context.viewMode === 'docs' && window.innerWidth >= 900;
+    const st = crearEstado();
+    if (docs) st.abrir(RESPONSABILIDADES[0], null);
+    return {
+    props: { ...st, kpi: KPI, docs },
     template: `
-      <div class="dashboard" [style.margin-right.px]="reserva()" style="transition:margin-right .2s ease-out;min-height:100vh;box-sizing:border-box;padding:24px 16px;background:var(--rama-bg-subtle);font-family:var(--rama-font)">
+      <div [style.zoom]="docs ? .7 : null">
+      <div class="dashboard" [style.margin-right.px]="docs ? (open() ? 720 : 0) : reserva()" style="transition:margin-right .2s ease-out;min-height:100vh;box-sizing:border-box;padding:24px 16px;background:var(--rama-bg-subtle);font-family:var(--rama-font)">
         <h1 style="margin:0 0 4px;font:700 24px/32px var(--rama-font);color:var(--rama-text-default-black)">Dashboard · Estación Castilla 2</h1>
         <p style="margin:0 0 24px;font:400 14px/20px var(--rama-font);color:var(--rama-text-subtle)">Supervisor de turno · Turno A · Sección Crudos EC2</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px;margin-bottom:24px">
@@ -349,9 +383,9 @@ export const JuntoAlDashboard: StoryObj<RamaSidePanel> = {
           </div>
         </rama-card>
         <div style="height:24px"></div>
-        <rama-card cardTitle="Rondas de la semana (contenido para probar el scroll)" size="large">
+        <rama-card cardTitle="Rondas de la semana" size="large">
           <div style="display:flex;flex-direction:column">
-            @for (d of [1,2,3,4,5,6,7,8,9,10,11,12]; track d) {
+            @for (d of [1,2,3,4,5,6,7]; track d) {
               <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--rama-border-inset);font:400 14px/20px var(--rama-font)">
                 <span>Ronda Sección Crudos EC2 – día {{ d }}</span><rama-badge [type]="d % 4 ? 'success' : 'warning'">{{ d % 4 ? 'Completada' : 'Cortada' }}</rama-badge>
               </div>
@@ -368,68 +402,38 @@ export const JuntoAlDashboard: StoryObj<RamaSidePanel> = {
         [pagerText]="(idx() + 1) + ' de ' + (sel()?.registros?.length ?? 0)" (prev)="mover(-1)" (next)="mover(1)">
         ${NIVELES}
       </rama-side-panel>
-      ${AVISO}`,
-  }),
-};
-
-export const AnchosSML: StoryObj<RamaSidePanel> = {
-  name: 'Anchos Small / Medium / Large / REVO',
-  parameters: { controls: { disable: true } },
-  render: () => {
-    const open = signal(false);
-    const anchos: Record<string, string> = { small: '390 px', medium: '436 px', large: '900 px', revo: '720 px' };
-    const ancho = signal<SidePanelWidth>('small');
-    return {
-      props: { open, ancho, anchos, ampliado: signal(false), abrir: (w: SidePanelWidth) => { ancho.set(w); open.set(true); } },
-      template: `
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px">
-          <rama-button variant="outlined" (click)="abrir('small')">Abrir Small (390)</rama-button>
-          <rama-button variant="outlined" (click)="abrir('medium')">Abrir Medium (436)</rama-button>
-          <rama-button variant="outlined" (click)="abrir('large')">Abrir Large (900)</rama-button>
-          <rama-button variant="outlined" (click)="abrir('revo')">Abrir REVO (720)</rama-button>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:32px;align-items:flex-start">
-          <rama-side-panel mode="inline" size="small" panelWidth="small" [open]="true" [closable]="false" title="Small · Cumplimiento de rondas del turno" description="Detalle de solo lectura (KPI).">
-            <rama-panel-field label="Cumplimiento">92 % · 11 de 12 rondas</rama-panel-field>
-          </rama-side-panel>
-          <rama-side-panel mode="inline" size="small" panelWidth="medium" [open]="true" [closable]="false" title="Medium · Documentos" description="Carga y revisión de documentos.">
-            <rama-panel-field label="Documento">Acta de aprobación · PDF</rama-panel-field>
-          </rama-side-panel>
-          <rama-side-panel mode="inline" size="small" panelWidth="revo" [open]="true" [closable]="false" title="REVO · Registro de contención primaria" description="Ancho de todas las responsabilidades de REVO.">
-            <rama-panel-field label="Registro">Fuga en válvula V-301 · Área 3.2</rama-panel-field>
-          </rama-side-panel>
-          <rama-side-panel mode="inline" size="small" panelWidth="large" [open]="true" [closable]="false" title="Large · Entrega de turno por documentar" description="Entrega de turno y bandejas (lista + detalle).">
-            <rama-panel-field label="Puesto de trabajo">Operador-Seccion Crudos EC2 · Turno A8 06-14</rama-panel-field>
-          </rama-side-panel>
-        </div>
-        <rama-side-panel mode="docked" [(open)]="open" [panelWidth]="ancho()" [expandable]="true" [(expanded)]="ampliado"
-          [title]="'Panel ' + ancho()" description="Panel sin fondo: la página sigue activa.">
-          <rama-panel-field label="Ancho">{{ ampliado() ? 'Ampliado: todo el ancho' : anchos[ancho()] }}</rama-panel-field>
-        </rama-side-panel>`,
+      ${AVISO}
+      </div>`,
     };
   },
 };
 
 export const EncabezadoNavegacion: StoryObj<RamaSidePanel> = {
-  name: 'Encabezado con Volver y anterior/siguiente',
+  name: 'Dos niveles: lista y detalle',
   parameters: { controls: { disable: true } },
   render: () => {
     const fugas = RESPONSABILIDADES[0].registros;
     return {
-      props: { fugas, idx: signal(0), log: signal('') },
+      props: { fugas, idx: signal(0) },
       template: `
-        <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
-          <rama-side-panel mode="inline" size="small" [open]="true" [expandable]="true" title="Registro de contención primaria" description="Nivel 1 · listado de fugas.">
-            @for (f of fugas; track f.id) { <rama-panel-field [label]="f.estado">{{ f.titulo }}</rama-panel-field> }
-          </rama-side-panel>
-          <rama-side-panel mode="inline" size="small" [open]="true" [expandable]="true"
-            [title]="fugas[idx()].titulo" backLabel="Registro de contención primaria" (back)="log.set('back')"
-            [showPager]="true" [hasPrev]="idx() > 0" [hasNext]="idx() < fugas.length - 1" [pagerText]="(idx() + 1) + ' de ' + fugas.length"
-            (prev)="idx.set(idx() - 1); log.set('prev')" (next)="idx.set(idx() + 1); log.set('next')">
-            <rama-panel-field label="Detalle">{{ fugas[idx()].detalle }}</rama-panel-field>
-            <rama-panel-field label="Estado" size="medium">{{ fugas[idx()].estado }}</rama-panel-field>
-            @if (log()) { <p style="margin:0;font:400 14px/20px var(--rama-font);color:var(--rama-text-subtle)">Último evento: <code>{{ log() }}</code></p> }
-          </rama-side-panel>
+        <div class="sb-doc" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:32px;align-items:start">
+          <div>
+            <h3 style="margin-top:0">1. Lista</h3>
+            <p class="sb-lead">El título nombra la lista. El botón de ampliar es opcional (<code>expandable</code>).</p>
+            <rama-side-panel mode="inline" size="small" [open]="true" [expandable]="true" title="Registro de contención primaria" description="4 fugas en la Estación Castilla 2">
+              @for (f of fugas; track f.id) { <rama-panel-field [label]="f.estado">{{ f.titulo }}</rama-panel-field> }
+            </rama-side-panel>
+          </div>
+          <div>
+            <h3 style="margin-top:0">2. Detalle</h3>
+            <p class="sb-lead">La flecha vuelve a la lista (<code>backLabel</code>); ‹ › pasan al registro anterior o siguiente (<code>showPager</code>).</p>
+            <rama-side-panel mode="inline" size="small" [open]="true" [expandable]="true"
+              [title]="fugas[idx()].titulo" backLabel="Contención" [showPager]="true" [hasPrev]="idx() > 0" [hasNext]="idx() < fugas.length - 1"
+              [pagerText]="(idx() + 1) + ' de ' + fugas.length" (prev)="idx.set(idx() - 1)" (next)="idx.set(idx() + 1)">
+              <rama-panel-field label="Detalle">{{ fugas[idx()].detalle }}</rama-panel-field>
+              <rama-panel-field label="Estado">{{ fugas[idx()].estado }}</rama-panel-field>
+            </rama-side-panel>
+          </div>
         </div>`,
     };
   },

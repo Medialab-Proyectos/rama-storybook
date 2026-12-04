@@ -101,19 +101,19 @@ const DOCK_RESERVE_MIN = 1280;
       }
     } @else if (mode() === 'docked') {
       @if (open()) {
-        <aside #panel class="panel docked" [class]="panelClass() + ' docked'" [style.width.px]="styleWidth()" role="dialog" aria-modal="false"
+        <div #panel class="panel docked" [class]="panelClass() + ' docked'" [style.width.px]="styleWidth()" role="dialog" aria-modal="false"
           [attr.aria-labelledby]="title() ? titleId : null" [attr.aria-label]="title() ? null : ariaLabel()" tabindex="-1">
           <ng-container [ngTemplateOutlet]="content" />
-        </aside>
+        </div>
       }
     } @else {
       <div class="scrim" [class.open]="open()" (click)="closeOnBackdrop() && close()">
         @if (open()) {
-          <aside #panel class="panel" [class]="panelClass()" [style.width.px]="styleWidth()" role="dialog" aria-modal="true"
+          <div #panel class="panel" [class]="panelClass()" [style.width.px]="styleWidth()" role="dialog" aria-modal="true"
             [attr.aria-labelledby]="title() ? titleId : null" [attr.aria-label]="title() ? null : ariaLabel()"
             tabindex="-1" (click)="$event.stopPropagation()" (keydown)="onKeydown($event)">
             <ng-container [ngTemplateOutlet]="content" />
-          </aside>
+          </div>
         }
       </div>
     }
@@ -122,7 +122,8 @@ const DOCK_RESERVE_MIN = 1280;
     :host { display: contents; }
     :host(.inline) { display: block; min-width: 0; max-width: 100%; }
     .scrim { position: fixed; inset: 0; z-index: 400; background: var(--rama-black-20); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
-    .scrim.open { visibility: visible; opacity: 1; }
+    /* Visible desde el primer instante: si no, el foco no puede entrar al panel. */
+    .scrim.open { visibility: visible; opacity: 1; transition: opacity .2s, visibility 0s; }
 
     /* Figma Panel lateral: fondo blanco, borde 1px border-default, radio 20 (sin token: entre large 16 y xl 24),
        sombra X-Small. Big/Small flotan a 16px del borde; full y docked van pegados al borde (sin radio). */
@@ -159,7 +160,7 @@ const DOCK_RESERVE_MIN = 1280;
     @keyframes slide-in-right { from { transform: translateX(calc(100% + var(--rama-space-16))); } }
     @keyframes slide-in-left { from { transform: translateX(calc(-100% - var(--rama-space-16))); } }
     @keyframes sheet-up { from { transform: translateY(100%); } }
-    @media (prefers-reduced-motion: reduce) { .scrim .panel, .panel.docked { animation: none; } .scrim { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .scrim .panel, .panel.docked { animation: none; } .scrim, .scrim.open { transition: none; } }
 
     /* Figma .Header (59898:15752): relleno 24/24/10/16, separación 12 y título en la misma fila del cierre de 32. */
     .head { position: relative; flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--rama-space-12);
@@ -217,52 +218,69 @@ const DOCK_RESERVE_MIN = 1280;
   `,
 })
 export class RamaSidePanel {
+  /** Abre o cierra el panel. */
   readonly open = model(false);
+  /** Título del encabezado: el registro o la tarea. */
   readonly title = input('');
+  /** Texto corto debajo del título. */
   readonly description = input<string>();
   /** Nombre accesible cuando el encabezado es "Simple" (sin título). */
   readonly ariaLabel = input('Panel lateral');
+  /** Nombre accesible del botón de cerrar. */
   readonly closeLabel = input('Cerrar panel');
+  /** Muestra la X. */
   readonly closable = input(true);
+  /** Lado en el que se abre. */
   readonly side = input<'right' | 'left'>('right');
+  /** Alto: `full` ocupa toda la pantalla; `big` (860 px) y `small` (469 px) flotan a 16 px del borde. */
   readonly size = input<SidePanelSize>('big');
+  /** `overlay`: con fondo. `docked`: sin fondo. `inline`: fijo dentro de la página. */
   readonly mode = input<SidePanelMode>('overlay');
   /** Ancho en px. Si se define `panelWidth`, el preset gana. */
   readonly width = input(458);
   /** Preset de ancho: `small` 390, `medium` 436, `large` 900 y `revo` 720 px (alias s/m/l). */
   readonly panelWidth = input<SidePanelWidth>();
+  /** Con fondo: cierra con clic fuera. Desactívalo si hay datos sin guardar. */
   readonly closeOnBackdrop = input(true);
 
-  /** Muestra el botón ⤢ Ampliar/Reducir; `expanded` lleva el panel a todo el ancho disponible. */
+  /** Muestra el botón de ampliar, que lleva el panel a todo el ancho. */
   readonly expandable = input(false);
+  /** Panel ampliado. */
   readonly expanded = model(false);
+  /** Nombre accesible de «Ampliar». */
   readonly expandLabel = input('Ampliar panel');
+  /** Nombre accesible de «Reducir». */
   readonly collapseLabel = input('Reducir panel');
 
-  /** Nivel 2: nombre del listado al que vuelve "← {backLabel}" (emite `back`). Sin valor, no se muestra. */
+  /** Nombre de la lista a la que vuelve la flecha. Sin valor, no se muestra. */
   readonly backLabel = input<string>();
-  /** Muestra ‹ › para recorrer la lista filtrada (emite `prev`/`next`; deshabilitados según `hasPrev`/`hasNext`). */
+  /** Muestra ‹ › para pasar entre registros. */
   readonly showPager = input(false);
+  /** Hay registro anterior. */
   readonly hasPrev = input(true);
+  /** Hay registro siguiente. */
   readonly hasNext = input(true);
+  /** Nombre accesible de ‹. */
   readonly prevLabel = input('Registro anterior');
+  /** Nombre accesible de ›. */
   readonly nextLabel = input('Registro siguiente');
   /** Texto opcional entre ‹ y ›, p. ej. "2 de 5". */
   readonly pagerText = input<string>();
+  /** Nombre accesible del grupo ‹ ›. */
   readonly pagerGroupLabel = input('Navegar entre registros');
 
-  /** Docked: elemento al que vuelve el foco al cerrar (p. ej. la fila). Sin valor, vuelve al que estaba activo al abrir. */
+  /** Sin fondo: elemento que recibe el foco al cerrar. Sin valor, el que lo abrió. */
   readonly returnFocus = input<HTMLElement | null>();
 
+  /** Se emite al cerrar. */
   readonly closed = output<void>();
+  /** Clic en volver. */
   readonly back = output<void>();
+  /** Clic en ‹. */
   readonly prev = output<void>();
+  /** Clic en ›. */
   readonly next = output<void>();
-  /**
-   * Solo `docked`: ancho en px que la página debe reservar (p. ej. `margin-right`) para no quedar debajo del panel.
-   * 0 si está cerrado o si el viewport mide menos de 1280px (ahí el panel se superpone). Al ampliar se mantiene
-   * el ancho normal para que la página no se reacomode debajo.
-   */
+  /** Sin fondo: px que la página debe reservar (`margin-right`). Es 0 si está cerrado o la pantalla mide menos de 1280 px. */
   readonly dockedWidth = output<number>();
 
   protected readonly titleId = `rama-panel-title-${nextId++}`;

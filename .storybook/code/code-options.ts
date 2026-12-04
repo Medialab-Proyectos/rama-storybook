@@ -1,5 +1,5 @@
 // Pestañas de código de cada ejemplo: Angular · HTML · CSS · JavaScript.
-import { createElement as h, useContext, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { createElement as h, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ArgTypes, Canvas, Controls, Description, DocsContext, Source, Subtitle, Title, useOf } from '@storybook/addon-docs/blocks';
 import { manifest } from '../../src/elements/manifest.generated';
 import { DESCRIPTIONS, type Usage } from './descriptions';
@@ -141,8 +141,22 @@ function UsageNotes({ use, avoid, a11y }: Usage): ReactNode {
     a11y?.length ? [h('h2', { key: 'at' }, 'Accesibilidad'), h('div', { key: 'a' }, list(a11y))] : null);
 }
 
+/** Los ejemplos que cargan abiertos no toman el foco ni desplazan la página hasta que la persona interactúa. */
+function useQuietLoad() {
+  useLayoutEffect(() => {
+    const proto = HTMLElement.prototype;
+    const native = proto.focus;
+    proto.focus = function (options?: FocusOptions) { if (!this.closest('.sb-example')) native.call(this, options); };
+    const events = ['pointerdown', 'keydown'];
+    const restore = () => { proto.focus = native; events.forEach(e => window.removeEventListener(e, restore, true)); };
+    events.forEach(e => window.addEventListener(e, restore, true));
+    return restore;
+  }, []);
+}
+
 /** Página Docs de cada componente. */
 export function RamaDocsPage(): ReactNode {
+  useQuietLoad();
   const { csfFile } = useOf('meta', ['meta']) as any;
   // En el orden de la barra lateral.
   const list = (useContext(DocsContext) as any).componentStories().filter((s: any) => csfFile.stories[s.id]) as any[];

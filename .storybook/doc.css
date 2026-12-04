@@ -106,6 +106,7 @@
 /* El panel lateral abierto necesita alto propio y no debe salirse del ejemplo. */
 .sb-example:has(rama-side-panel) .docs-story { overflow: hidden !important; }
 .sb-example .sb-story:has(rama-side-panel .scrim) { min-height: 680px; }
+.sb-example rama-side-panel .panel { max-width: 100% !important; }
 @media (max-width: 600px) { .sbdocs.sbdocs-wrapper { padding: 24px 16px !important; } .sb-example .docs-story { padding: 16px !important; } }
 .sbdocs .sb-scroll > table.sb-table { margin: 0; }
 .sbdocs .sb-table td .sb-level { font-size: 12px; }
@@ -135,7 +136,7 @@
 .sbdocs-content .sb-args { overflow-x: auto; padding: 0 2px; }
 .sbdocs-content .sb-args .docblock-argstable { min-width: 560px; }
 
-/* Modal y Pop up: en Docs el fondo y la ventana ocupan su alto real dentro del ejemplo. */
+/* Modal y PopUp: en Docs el fondo y la ventana ocupan su alto real dentro del ejemplo. */
 .sb-example .sb-story rama-modal .scrim { position: relative !important; padding: 48px 16px !important; margin-top: 16px; border-radius: 8px; z-index: 0 !important; }
 .sb-example .sb-story rama-modal .modal { max-height: none !important; }
 

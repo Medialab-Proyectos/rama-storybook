@@ -7,7 +7,7 @@ import { FORM_IMPORTS, FORM_OPTIONS, SENTENCIA_FORM } from '../shared/sentencia-
 import { figma, pick, lower } from '../figma';
 
 const meta: Meta<RamaModal> = {
-  title: 'Organismos/Modal y Pop up',
+  title: 'Organismos/Modal y PopUp',
   component: RamaModal,
   decorators: [moduleMetadata({ imports: [RamaModal, RamaButton, RamaTable, ...FORM_IMPORTS] })],
   parameters: { controls: { disable: true }, layout: 'padded' },
@@ -19,7 +19,7 @@ export const Playground = figma({ 'Type': ['Modal', 'Popup'], 'Size': pick('Medi
     open: true, variant: p['Type'] === 'Popup' ? 'confirm' : 'form', size: lower(p['Size']), cerrable: p['Close'], tone: ({ Warning: 'caution', Info: 'information', Error: 'error', Success: 'success' } as any)[p['Featured icon']],
     icon: p['ICON'] ? undefined : null, boton: p['Header · Boton'] === 'Yes', opts: FORM_OPTIONS, title: p['Type'] === 'Popup' ? '¿Salir sin guardar?' : 'Crear sentencia',
   },
-  template: `<rama-button (click)="open = true">{{ variant === 'form' ? 'Abrir modal' : 'Abrir pop up' }}</rama-button>
+  template: `<rama-button (click)="open = true">{{ variant === 'form' ? 'Abrir modal' : 'Abrir PopUp' }}</rama-button>
     <rama-modal [(open)]="open" [variant]="variant" [size]="size" [closable]="cerrable" [icon]="icon" [tone]="tone" [title]="title" [requiredNote]="variant === 'form' ? 'Los campos señalados son obligatorios*.' : undefined">
       @if (boton && variant === 'form') { <ng-container ngProjectAs="[modal-header-action]"><rama-button variant="outlined" size="xs">Añadir</rama-button></ng-container> }
       @if (variant === 'form') { ${SENTENCIA_FORM} } @else { <p>Tienes cambios sin guardar. Si sales ahora, se perderán.</p> }
@@ -36,12 +36,12 @@ const TONES = [
 ];
 
 export const Elegir: StoryObj<RamaModal> = {
-  name: '¿Pop up o Modal?',
+  name: '¿PopUp o Modal?',
   render: () => ({
     template: `
       <div class="sb-doc" style="overflow-x:auto">
         <table class="sb-table" style="margin:0;min-width:560px">
-          <thead><tr><th scope="col"></th><th scope="col">Pop up</th><th scope="col">Modal</th></tr></thead>
+          <thead><tr><td></td><th scope="col">PopUp</th><th scope="col">Modal</th></tr></thead>
           <tbody>
             <tr><th scope="row">Sirve para</th><td>Decidir o leer un aviso</td><td>Completar una tarea corta</td></tr>
             <tr><th scope="row">Contenido</th><td>Ícono, título y una o dos frases</td><td>Formulario o tabla</td></tr>
@@ -59,13 +59,13 @@ export const Elegir: StoryObj<RamaModal> = {
 };
 
 export const Popup: StoryObj<RamaModal> = {
-  name: 'Pop up: tipos',
+  name: 'PopUp: tipos',
   render: () => ({
     props: { tones: TONES, t: TONES[0], open: true },
     template: `
       <div class="sb-doc">
         <p class="sb-lead">Elige un tipo para ver cuándo se usa. El color y el ícono salen de <code>tone</code>.</p>
-        <div role="group" aria-label="Tipo de pop up" style="display:flex;gap:12px;flex-wrap:wrap">
+        <div role="group" aria-label="Tipo de PopUp" style="display:flex;gap:12px;flex-wrap:wrap">
           @for (x of tones; track x.tone) {
             <rama-button [variant]="t === x ? 'filled' : 'outlined'" size="small" (click)="t = x; open = true">{{ x.label }}</rama-button>
           }
