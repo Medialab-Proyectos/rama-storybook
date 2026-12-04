@@ -94,8 +94,19 @@
 .sb-api summary { cursor: pointer; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; } .sb-api summary span { color: var(--rama-text-muted); font-size: 13px; }
 .sb-api .sb-scroll { margin: 8px 0 16px; } .sb-api .sb-table { margin: 0; border: 0; }
 
-/* Los ejemplos anchos se desplazan dentro de su marco. */
-.sb-example .sbdocs-preview .sb-story, .sb-example .sbdocs-preview > div { overflow-x: auto; }
+/* Los ejemplos usan todo el ancho y no recortan menús, sombras ni foco; solo los más anchos que su marco (is-wide) se desplazan. */
+.sbdocs.sbdocs-wrapper { padding: 48px 40px !important; }
+.sbdocs.sbdocs-content { max-width: 1360px !important; }
+.sb-example .sbdocs-preview, .sb-example .docs-story, .sb-example .sb-story { overflow: visible !important; }
+.sb-example .docs-story { padding: 24px !important; }
+.sb-example .docs-story .sb-doc { padding: 0; }
+.sb-example .sbdocs-preview { position: relative; z-index: 1; }
+.sb-example .sbdocs-preview:focus-within, .sb-example .sbdocs-preview:hover { z-index: 2; }
+.sb-example.is-wide .sb-story { overflow-x: auto !important; padding-bottom: 8px; }
+/* El panel lateral abierto necesita alto propio y no debe salirse del ejemplo. */
+.sb-example:has(rama-side-panel) .docs-story { overflow: hidden !important; }
+.sb-example .sb-story:has(rama-side-panel .scrim) { min-height: 680px; }
+@media (max-width: 600px) { .sbdocs.sbdocs-wrapper { padding: 24px 16px !important; } .sb-example .docs-story { padding: 16px !important; } }
 .sbdocs .sb-scroll > table.sb-table { margin: 0; }
 .sbdocs .sb-table td .sb-level { font-size: 12px; }
 .sbdocs .sb-rules li { font-size: 14px; line-height: 1.5; }
@@ -127,3 +138,6 @@
 /* Modal y Pop up: en Docs el fondo y la ventana ocupan su alto real dentro del ejemplo. */
 .sb-example .sb-story rama-modal .scrim { position: relative !important; padding: 48px 16px !important; margin-top: 16px; border-radius: 8px; z-index: 0 !important; }
 .sb-example .sb-story rama-modal .modal { max-height: none !important; }
+
+/* Móvil: las tablas de las páginas se desplazan dentro de su marco. */
+@media (max-width: 600px) { .sbdocs-content > .sb-table, .sbdocs-content > div > .sb-table { display: block !important; overflow-x: auto; } }

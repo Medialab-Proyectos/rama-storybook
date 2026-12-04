@@ -46,19 +46,15 @@ export const Variantes: StoryObj<Args> = {
     template: `
       <div class="sb-doc">
         <p class="sb-lead">Los tags solo llevan borde, sin fondo. La línea punteada indica un valor sugerido o pendiente de confirmar. Todos los elementos son opcionales.</p>
-        <div style="overflow-x:auto"><table class="sb-table" style="width:auto">
-          <thead><tr><th></th>@for (c of combos; track $index) { <th>{{ c.theme }} · {{ c.line }}</th> }</tr></thead>
-          <tbody>
+        @for (c of combos; track $index) {
+          <h3 style="margin-top:24px">{{ c.theme }} · {{ c.line }}</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
             @for (s of sizes; track s) {
-              <tr><td><b>{{ s }}</b></td>
-                @for (c of combos; track $index) {
-                  <td><rama-tag [theme]="c.theme" [line]="c.line" [size]="s" leadIcon="add" [count]="2" [avatar]="avatarPlaceholder" [dot]="true"
-                    [trailDot]="true" [trailAvatar]="avatarPlaceholder" [trailCount]="2" [closable]="true">{{ label }}</rama-tag></td>
-                }
-              </tr>
+              <rama-tag [theme]="c.theme" [line]="c.line" [size]="s" leadIcon="add" [count]="2" [avatar]="avatarPlaceholder" [dot]="true"
+                [trailDot]="true" [trailAvatar]="avatarPlaceholder" [trailCount]="2" [closable]="true">{{ label }}</rama-tag>
             }
-          </tbody>
-        </table></div>
+          </div>
+        }
       </div>`,
   }),
 };

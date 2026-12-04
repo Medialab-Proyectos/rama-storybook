@@ -36,7 +36,7 @@ export interface ButtonGroupOption {
   styles: `
     :host { display: inline-flex; max-width: 100%; }
     .group { display: inline-flex; align-items: stretch; max-width: 100%; }
-    .grouped { border: var(--rama-border-width-thin) solid var(--rama-border-inset); border-radius: var(--rama-radius-small); overflow: hidden; }
+    .grouped { border: var(--rama-border-width-thin) solid var(--rama-border-inset); border-radius: var(--rama-radius-small); box-sizing: border-box; max-width: 100%; overflow-x: auto; }
     .ungrouped { gap: var(--rama-space-8); flex-wrap: wrap; }
 
     .opt {

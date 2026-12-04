@@ -43,7 +43,7 @@ export const Tipos: StoryObj<RamaButtonGroup> = {
   parameters: { controls: { disable: true } },
   name: 'Grouped y Ungrouped',
   render: () => ({
-    props: { conIconos },
+    props: { conIconos: conIconos.slice(0, 4) },
     template: `
       <div class="sb-doc" style="display:flex;flex-direction:column;gap:20px">
         <p class="sb-lead">Grouped une las opciones en una caja; Ungrouped las separa.</p>

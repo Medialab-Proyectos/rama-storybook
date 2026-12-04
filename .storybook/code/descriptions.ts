@@ -127,7 +127,7 @@ export const DESCRIPTIONS: Record<string, Usage> = {
   },
   'Moléculas/Alert': {
     what: 'Informa el resultado de una acción o un aviso que la persona debe conocer.',
-    use: ['Success: algo salió bien. Information: un dato útil. Error: algo impide seguir.', 'Large en la página, encima del contenido afectado; Small dentro de formularios, tarjetas o paneles.', 'Título corto que diga qué pasó; descripción con qué hacer.', 'Una alerta por situación, cerca de lo que afecta.'],
+    use: ['Success: algo salió bien. Information: un dato útil. Error: algo impide seguir.', 'Large: el mensaje es lo principal de la pantalla. Small: acompaña una tabla, un formulario, una tarjeta o un panel.', 'Título corto que diga qué pasó; descripción con qué hacer.', 'Una alerta por situación, cerca de lo que afecta.'],
     avoid: ['Para errores de un campo: usa el mensaje de error del Input.', 'Para pedir una decisión: usa un modal de confirmación.', 'Para estados de un registro: usa Badge.'],
     a11y: ['El mensaje se anuncia al aparecer; los errores, de inmediato.', 'El botón de cerrar tiene nombre («Cerrar alerta») y se activa con teclado.', 'El ícono acompaña al texto: el mensaje se entiende sin el color.'],
   },
@@ -185,10 +185,10 @@ export const DESCRIPTIONS: Record<string, Usage> = {
     a11y: ['Cada celda se relaciona con su encabezado; el orden de una columna se anuncia.', 'La casilla del encabezado selecciona todas las filas de la página e indica si la selección es parcial.', 'La paginación usa botones con nombre e indica la página actual.'],
   },
   'Organismos/Modal y Pop up': {
-    what: 'Ventana sobre la página para una tarea corta o una decisión.',
-    use: ['Pop up: confirmar o avisar algo importante (Salir sin guardar, Eliminar) con una o dos acciones.', 'Modal: formularios o tareas cortas relacionadas con la página.', 'Título que diga la tarea o la pregunta.', 'Una acción principal, a la derecha, y una secundaria.'],
-    avoid: ['Para contenido largo o que se consulta mientras se trabaja: usa Panel lateral.', 'Para mensajes que no requieren decisión: usa Alert.', 'Cerrar con clic fuera si hay datos sin guardar.'],
-    a11y: ['Al abrir, el foco pasa a la ventana y queda dentro; al cerrar vuelve al botón que la abrió.', 'Escape y el botón de cerrar la cierran.'],
+    what: 'Ventana que detiene la página hasta que la persona termina una tarea corta o toma una decisión.',
+    use: ['Pop up: para confirmar antes de una acción difícil de deshacer o para un aviso que hay que leer antes de seguir.', 'Modal: para una tarea corta que se completa sin salir de la página, como crear un registro.', 'El título dice la tarea («Crear sentencia») o la pregunta («¿Eliminar la tarea?»).', 'El botón principal repite la acción: «Eliminar tarea», no «Aceptar».', 'Si hay datos sin guardar, desactiva el cierre con clic fuera y confirma antes de salir.'],
+    avoid: ['Para un resultado que no pide decisión («Ronda guardada»): usa Alert.', 'Para consultar un detalle sin perder de vista la página: usa Panel lateral.', 'Para procesos largos o de varios pasos: usa una página con Stepper.', 'Para abrir un modal encima de otro.'],
+    a11y: ['Al abrir, el foco pasa a la ventana y no sale de ella; al cerrar, vuelve al botón que la abrió.', 'Escape y la X la cierran. Si quitas la X, deja un botón «Cancelar» o «Entendido».', 'El título es el nombre de la ventana. El pop up se anuncia como alerta.'],
   },
   'Organismos/Panel lateral': {
     what: 'Muestra o edita el detalle de un registro sin salir de la página.',

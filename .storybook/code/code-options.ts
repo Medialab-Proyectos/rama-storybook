@@ -1,5 +1,5 @@
 // Pestañas de código de cada ejemplo: Angular · HTML · CSS · JavaScript.
-import { createElement as h, useContext, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { createElement as h, useContext, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ArgTypes, Canvas, Controls, Description, DocsContext, Source, Subtitle, Title, useOf } from '@storybook/addon-docs/blocks';
 import { manifest } from '../../src/elements/manifest.generated';
 import { DESCRIPTIONS, type Usage } from './descriptions';
@@ -102,6 +102,20 @@ export function CodeOptions({ of, host }: { of: any; host: () => Element | null 
 
 function Example({ story, heading }: { story: any; heading: boolean }): ReactNode {
   const ref = useRef<HTMLDivElement | null>(null);
+  // Desplazamiento horizontal solo si el ejemplo no cabe en su marco.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => {
+      const s = el.querySelector('.sb-story');
+      if (s) el.classList.toggle('is-wide', s.scrollWidth > s.clientWidth + 1);
+    };
+    const ro = new ResizeObserver(check);
+    const watch = () => { const s = el.querySelector('.sb-story'); if (!s) return; ro.observe(s); Array.from(s.children).forEach(c => ro.observe(c)); check(); };
+    const timers = [300, 1500, 4000].map(t => setTimeout(watch, t));
+    ro.observe(el);
+    return () => { ro.disconnect(); timers.forEach(clearTimeout); };
+  }, []);
   return h('div', { ref, className: 'sb-example' },
     heading ? h('h3', { id: `ejemplo-${story.id}` }, story.name) : null,
     h(Canvas, { of: story.moduleExport, sourceState: 'none' }),

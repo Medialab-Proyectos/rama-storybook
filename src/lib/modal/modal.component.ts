@@ -180,20 +180,29 @@ let nextId = 0;
   `,
 })
 export class RamaModal {
+  /** Abre o cierra la ventana. */
   readonly open = model(false);
+  /** `form`: modal para una tarea. `confirm`: pop up para una decisión. */
   readonly variant = input<ModalVariant>('form');
+  /** Ancho de la ventana. En celular siempre usa Small. */
   readonly size = input<ModalSize>('large');
+  /** Título: la tarea o la pregunta. */
   readonly title = input('');
+  /** Texto corto debajo del título. */
   readonly description = input<string>();
-  /** Nota al inicio del footer. */
+  /** Nota de campos obligatorios, al inicio del pie. Solo en Modal. */
   readonly requiredNote = input<string>();
   /** Ícono destacado del pop up. Sin valor usa el del tono; `null` lo oculta. */
   readonly icon = input<string | null | undefined>(undefined);
+  /** Tono del pop up: define el color y el ícono. */
   readonly tone = input<ModalTone>('caution');
-  /** Botón de cerrar. */
+  /** Muestra la X. */
   readonly closable = input(true);
+  /** Cierra con clic fuera. Desactívalo si hay datos sin guardar. */
   readonly closeOnBackdrop = input(true);
+  /** Cierra con la tecla Escape. */
   readonly closeOnEscape = input(true);
+  /** Se emite al cerrar con la X, Escape o clic fuera. */
   readonly closed = output<void>();
 
   protected readonly titleId = `rama-modal-title-${nextId}`;

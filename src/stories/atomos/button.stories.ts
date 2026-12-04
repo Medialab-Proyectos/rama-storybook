@@ -56,11 +56,11 @@ export const Estados: StoryObj<Args> = {
         @for (t of tones; track t) {
         <h3 style="margin:16px 0 8px">tone = {{ t }}</h3>
         <table class="sb-table" style="width:auto">
-          <thead><tr><th></th>@for (s of states; track s.label) { <th>{{ s.label }}</th> }</tr></thead>
+          <thead><tr><th></th>@for (v of variants; track v) { <th>{{ v }}</th> }</tr></thead>
           <tbody>
-            @for (v of variants; track v) {
-              <tr><td><b>{{ v }}</b></td>
-                @for (s of states; track s.label) {
+            @for (s of states; track s.label) {
+              <tr><td><b>{{ s.label }}</b></td>
+                @for (v of variants; track v) {
                   <td><rama-button [class]="s.cls" [variant]="v" [tone]="t" [size]="size" [disabled]="s.disabled" leadIcon="info-circle" trailIcon="arrow-down">{{ label }}</rama-button></td>
                 }
               </tr>

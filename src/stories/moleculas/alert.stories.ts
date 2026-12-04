@@ -47,35 +47,43 @@ export const Estados: StoryObj<Args> = {
   }),
 };
 
-export const SinTituloNiCierre: StoryObj<Args> = {
+export const Tamanos: StoryObj<Args> = {
   parameters: { controls: { disable: true } },
-  name: 'Sin título / sin cerrar',
+  name: 'Tamaños: Large y Small',
   render: () => ({
     template: `
-      <div class="sb-doc" style="display:flex;flex-direction:column;gap:24px;max-width:816px">
-        <p class="sb-lead">Título y botón de cerrar son opcionales. Sin botón, la alerta queda fija hasta que cambie el estado de la pantalla.</p>
-        <rama-alert state="information">Las rondas del turno A8 se habilitan a las 06:00.</rama-alert>
-        <rama-alert state="success" title="¡Directriz publicada!" [dismissible]="false">Los operadores del área ya pueden leerla desde Mi puesto.</rama-alert>
+      <div class="sb-doc" style="max-width:816px">
+        <h3>Large</h3>
+        <p class="sb-lead">Cuando el mensaje es lo principal de la pantalla, como el resultado de una acción.</p>
+        <rama-alert state="success" title="¡Ronda enviada con éxito!">La ronda se envió al Supervisor de Estación para su revisión.</rama-alert>
+        <h3 style="margin-top:32px">Small</h3>
+        <p class="sb-lead">Cuando acompaña otro contenido: una tabla, un formulario, una tarjeta o un panel. Se usa con <code>variant="compact"</code>.</p>
+        <rama-alert state="success" variant="compact" title="¡Ronda enviada con éxito!">La ronda se envió al Supervisor de Estación para su revisión.</rama-alert>
       </div>`,
   }),
 };
 
-export const Compacta: StoryObj<Args> = {
+export const Partes: StoryObj<Args> = {
   parameters: { controls: { disable: true } },
-  name: 'Compacta (notificación)',
+  name: 'Partes opcionales: título y cerrar',
   render: () => ({
     template: `
-      <div class="sb-doc" style="display:flex;flex-direction:column;gap:12px;max-width:816px">
-        <p class="sb-lead">Para formularios, tarjetas y paneles.</p>
-        <rama-alert state="success" variant="compact" title="¡Ronda enviada con éxito!">La ronda se procesó correctamente y se envió al Supervisor de Estación para su revisión.</rama-alert>
-        <rama-alert state="information" variant="compact">Para agilizar tu gestión, precargamos la plantilla de la ronda anterior. Revisa los datos, haz los cambios que necesites o agrega nuevas tareas.</rama-alert>
-        <rama-alert state="error" variant="compact" title="No se pudo guardar y enviar la ronda">Ocurrió un error inesperado al guardar y enviar la ronda.</rama-alert>
+      <div class="sb-doc" style="max-width:816px">
+        <h3>Completa</h3>
+        <p class="sb-lead">La opción por defecto: título, descripción y botón de cerrar.</p>
+        <rama-alert state="error" title="No se pudo guardar la ronda">Revisa tu conexión e intenta de nuevo.</rama-alert>
+        <h3 style="margin-top:32px">Sin título</h3>
+        <p class="sb-lead">Cuando el mensaje cabe en una sola frase. No envíes <code>title</code>.</p>
+        <rama-alert state="information">Las rondas del turno A8 se habilitan a las 06:00.</rama-alert>
+        <h3 style="margin-top:32px">Sin botón de cerrar</h3>
+        <p class="sb-lead">Cuando el aviso debe verse hasta que la situación se resuelva. Usa <code>[dismissible]="false"</code>.</p>
+        <rama-alert state="information" title="Entrega de turno pendiente" [dismissible]="false">El Supervisor de Estación aún no ha aceptado el reporte del turno anterior.</rama-alert>
       </div>`,
   }),
 };
 
 export const EnPagina: StoryObj<Args> = {
-  name: 'En página',
+  name: 'Ejemplo en una página',
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
   render: () => ({
     template: `
