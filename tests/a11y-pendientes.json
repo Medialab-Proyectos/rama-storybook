@@ -1,0 +1,307 @@
+{
+  "fundamentos-colores--guia-boton": [
+    "color-contrast"
+  ],
+  "fundamentos-colores--guia-contraste": [
+    "color-contrast"
+  ],
+  "fundamentos-colores--paletas": [
+    "color-contrast"
+  ],
+  "átomos-button--playground": [
+    "color-contrast"
+  ],
+  "átomos-button--estados": [
+    "color-contrast"
+  ],
+  "átomos-button--tamanos": [
+    "color-contrast"
+  ],
+  "átomos-button--iconos": [
+    "color-contrast"
+  ],
+  "átomos-tag--variantes": [
+    "color-contrast"
+  ],
+  "átomos-tag--filtros": [
+    "color-contrast"
+  ],
+  "átomos-avatar--playground": [
+    "color-contrast"
+  ],
+  "átomos-avatar--tipos": [
+    "color-contrast"
+  ],
+  "átomos-avatar--estilos": [
+    "color-contrast"
+  ],
+  "átomos-avatar--tamanos": [
+    "color-contrast"
+  ],
+  "átomos-label--etiqueta": [
+    "color-contrast"
+  ],
+  "átomos-tooltip--anatomia": [
+    "color-contrast"
+  ],
+  "átomos-table-button--playground": [
+    "color-contrast"
+  ],
+  "átomos-table-button--botones-de-tabla": [
+    "color-contrast"
+  ],
+  "átomos-animación-de-carga--playground": [
+    "color-contrast"
+  ],
+  "átomos-animación-de-carga--variantes": [
+    "color-contrast"
+  ],
+  "moléculas-input-text--playground": [
+    "color-contrast"
+  ],
+  "moléculas-input-text--estados": [
+    "color-contrast"
+  ],
+  "moléculas-input-text--completo": [
+    "color-contrast"
+  ],
+  "moléculas-input-text--variantes": [
+    "color-contrast"
+  ],
+  "moléculas-input-text--tamanos": [
+    "color-contrast"
+  ],
+  "moléculas-text-area--playground": [
+    "color-contrast"
+  ],
+  "moléculas-text-area--estados": [
+    "color-contrast"
+  ],
+  "moléculas-text-area--tamanos": [
+    "color-contrast"
+  ],
+  "moléculas-breadcrumb--niveles": [
+    "color-contrast"
+  ],
+  "moléculas-tabs--playground-principal": [
+    "color-contrast"
+  ],
+  "moléculas-tabs--principal": [
+    "color-contrast"
+  ],
+  "moléculas-stepper--playground": [
+    "color-contrast"
+  ],
+  "moléculas-stepper--estados": [
+    "color-contrast"
+  ],
+  "moléculas-stepper--asistente": [
+    "color-contrast"
+  ],
+  "moléculas-dropdown-list--tipos-y-tamanos": [
+    "color-contrast"
+  ],
+  "moléculas-dropdown-list--con-titulos": [
+    "color-contrast"
+  ],
+  "moléculas-dropdown-list--movil": [
+    "color-contrast"
+  ],
+  "moléculas-card--playground": [
+    "color-contrast"
+  ],
+  "moléculas-card--anchos": [
+    "color-contrast"
+  ],
+  "moléculas-card--estados": [
+    "color-contrast"
+  ],
+  "moléculas-uploader-button--playground": [
+    "color-contrast"
+  ],
+  "moléculas-uploader-button--estados": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-actual--topbar": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-actual--menu-lateral": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-actual--menu-completo": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-nuevo--playground-sidebar": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-nuevo--playground-topbar": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-nuevo--sidebar": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-nuevo--sidebar-abierto": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-nuevo--sidebar-busqueda": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-nuevo--topbar": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-nuevo--topbar-submenu": [
+    "color-contrast"
+  ],
+  "organismos-menú-y-sidebar-nuevo--menu-completo": [
+    "color-contrast"
+  ],
+  "organismos-search-input--playground": [
+    "color-contrast"
+  ],
+  "organismos-search-input--seleccion-simple": [
+    "color-contrast"
+  ],
+  "organismos-search-input--descripcion": [
+    "color-contrast"
+  ],
+  "organismos-search-input--tamanos": [
+    "color-contrast"
+  ],
+  "organismos-search-input--estados": [
+    "color-contrast"
+  ],
+  "organismos-search-input--estados-del-arbol": [
+    "color-contrast"
+  ],
+  "organismos-datepicker--playground": [
+    "color-contrast"
+  ],
+  "organismos-datepicker--uso": [
+    "color-contrast"
+  ],
+  "organismos-datepicker--estados": [
+    "color-contrast"
+  ],
+  "organismos-datepicker--tamanos": [
+    "color-contrast"
+  ],
+  "organismos-datepicker--ejemplo": [
+    "color-contrast"
+  ],
+  "organismos-table--consulta": [
+    "color-contrast",
+    "label-content-name-mismatch"
+  ],
+  "organismos-table--celdas": [
+    "color-contrast"
+  ],
+  "organismos-table--responsive": [
+    "color-contrast"
+  ],
+  "organismos-modal-y-popup--playground": [
+    "color-contrast"
+  ],
+  "organismos-modal-y-popup--popup": [
+    "color-contrast"
+  ],
+  "organismos-modal-y-popup--formulario": [
+    "color-contrast"
+  ],
+  "organismos-modal-y-popup--con-tabla": [
+    "color-contrast"
+  ],
+  "organismos-panel-lateral--playground": [
+    "color-contrast"
+  ],
+  "organismos-panel-lateral--partes": [
+    "color-contrast"
+  ],
+  "organismos-panel-lateral--pie": [
+    "color-contrast"
+  ],
+  "organismos-panel-lateral--tipos-contenido": [
+    "color-contrast"
+  ],
+  "organismos-panel-lateral--contenido-panel": [
+    "color-contrast"
+  ],
+  "organismos-panel-lateral--adjuntar": [
+    "color-contrast"
+  ],
+  "organismos-uploader-masivo--playground": [
+    "label-content-name-mismatch"
+  ],
+  "organismos-uploader-masivo--estados": [
+    "color-contrast",
+    "label-content-name-mismatch"
+  ],
+  "organismos-uploader-masivo--flujo": [
+    "label-content-name-mismatch"
+  ],
+  "organismos-uploader-de-documentos--playground": [
+    "color-contrast"
+  ],
+  "organismos-uploader-de-documentos--estados-de-archivo": [
+    "color-contrast"
+  ],
+  "organismos-uploader-de-documentos--deshabilitado": [
+    "color-contrast"
+  ],
+  "organismos-uploader-de-documentos--con-descarga": [
+    "color-contrast"
+  ],
+  "organismos-uploader-de-documentos--ancho-completo": [
+    "color-contrast"
+  ],
+  "plantillas-home--home-nuevo": [
+    "color-contrast"
+  ],
+  "plantillas-formulario--crear-sentencia": [
+    "color-contrast"
+  ],
+  "plantillas-formulario--una-columna": [
+    "color-contrast"
+  ],
+  "plantillas-barra-de-búsqueda--perfil": [
+    "color-contrast"
+  ],
+  "plantillas-barra-de-búsqueda--busqueda-abierta": [
+    "color-contrast"
+  ],
+  "plantillas-mis-responsabilidades--operador": [
+    "color-contrast"
+  ],
+  "plantillas-mis-responsabilidades--estados": [
+    "color-contrast"
+  ],
+  "plantillas-mis-responsabilidades--angosta": [
+    "color-contrast"
+  ],
+  "plantillas-barra-de-filtros--entrega-de-turno": [
+    "color-contrast"
+  ],
+  "plantillas-barra-de-filtros--registro-de-contencion": [
+    "color-contrast"
+  ],
+  "plantillas-barra-de-filtros--angosta": [
+    "color-contrast"
+  ],
+  "plantillas-bandeja--entrega-por-revisar": [
+    "color-contrast"
+  ],
+  "plantillas-bandeja--entrega-vacia": [
+    "color-contrast"
+  ],
+  "plantillas-bandeja--entrega-movil": [
+    "color-contrast"
+  ],
+  "plantillas-bandeja--ncr-incidentes": [
+    "color-contrast"
+  ],
+  "plantillas-bandeja--ncr-movil": [
+    "color-contrast"
+  ],
+  "guías-badge-vs-tag--guia": [
+    "color-contrast"
+  ]
+}

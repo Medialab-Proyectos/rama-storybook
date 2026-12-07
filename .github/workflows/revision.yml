@@ -1,0 +1,45 @@
+# Revisión automática de cada pull request hacia main.
+# Si algo falla, el pull request no se puede unir. Las capturas y el detalle quedan en «Artifacts» de la ejecución.
+name: Revisión
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: revision-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  revision:
+    name: Revisión
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: La librería compila
+        run: npm run build:lib
+      - name: Pruebas de componentes
+        run: npm test
+      - name: La documentación compila
+        run: npm run build-storybook
+      - name: Todas las páginas abren y accesibilidad
+        run: npm run test:stories
+      - name: Comparación visual
+        run: npm run test:visual
+      - name: Guardar las diferencias
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diferencias-visuales
+          path: test-results/visual
+          if-no-files-found: ignore
