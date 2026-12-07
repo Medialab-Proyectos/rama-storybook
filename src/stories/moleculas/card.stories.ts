@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaCard } from '../../lib/card/card.component';
-import { RamaButton } from '../../lib/button/button.component';
+import { RamaCard } from '@pensemos/rama/card';
+import { RamaButton } from '@pensemos/rama/button';
 import { figma } from '../figma';
 
 const slot = `<div style="height:124px;border:var(--rama-border-width-thin) dashed var(--rama-border-info);background:var(--rama-information-surface);border-radius:var(--rama-radius-small)"></div>`;

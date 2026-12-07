@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/rama",
+  "lib": {
+    "entryFile": "public-api.ts"
+  },
+  "assets": [
+    {
+      "input": "styles",
+      "glob": "*.css",
+      "output": "styles"
+    },
+    "README.md"
+  ]
+}

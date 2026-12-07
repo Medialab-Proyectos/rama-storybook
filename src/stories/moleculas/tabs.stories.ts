@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaTabs, TabItem } from '../../lib/tabs/tabs.component';
+import { RamaTabs, TabItem } from '@pensemos/rama/tabs';
 import { figma, pick, stateClass } from '../figma';
 
 const principal: TabItem[] = [

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaFileState } from '../../lib/uploader/file-state.component';
+import { RamaFileState } from '@pensemos/rama/uploader';
 import { figma, lower } from '../figma';
 
 const meta: Meta = {

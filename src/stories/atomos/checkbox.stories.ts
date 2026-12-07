@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { FormsModule } from '@angular/forms';
-import { RamaCheckbox } from '../../lib/checkbox/checkbox.component';
+import { RamaCheckbox } from '@pensemos/rama/checkbox';
 import { figma, stateClass, lower } from '../figma';
 
 const states = [

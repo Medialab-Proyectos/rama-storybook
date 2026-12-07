@@ -1,0 +1,107 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Angular" />
+
+# Usar Rama en Angular
+
+Rama es una librería de Angular: `@pensemos/rama`. Cada componente se importa por separado, así el proyecto solo carga lo que usa. Si el proyecto no es Angular, usa la página **HTML, CSS y JavaScript**.
+
+<table className="sb-table">
+  <thead><tr><th>Necesitas</th><th>Versión</th></tr></thead>
+  <tbody>
+    <tr><td>Angular</td><td>21 o superior</td></tr>
+    <tr><td>Componentes</td><td>Standalone (sin módulos)</td></tr>
+  </tbody>
+</table>
+
+## 1. Instalar
+
+```bash
+npm install @pensemos/rama
+```
+
+Mientras el paquete no esté publicado en el registro de la empresa, se genera desde este repositorio con `npm run build:lib` y se instala desde la carpeta `dist/rama`:
+
+```bash
+npm install ../rama-storybook/dist/rama
+```
+
+## 2. Agregar los estilos
+
+Los tokens (colores, tipografía, espacios), la tipografía y las utilidades van una sola vez, en `angular.json`:
+
+```json
+"styles": [
+  "node_modules/@pensemos/rama/styles/tokens.css",
+  "node_modules/@pensemos/rama/styles/typography.css",
+  "node_modules/@pensemos/rama/styles/utilities.css",
+  "src/styles.scss"
+]
+```
+
+Y la fuente Inter en `src/index.html`:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap">
+```
+
+## 3. Importar un componente
+
+Cada componente tiene su propia ruta: `@pensemos/rama/<componente>`.
+
+```ts
+import { Component } from '@angular/core';
+import { RamaButton } from '@pensemos/rama/button';
+import { RamaInput } from '@pensemos/rama/input';
+
+@Component({
+  selector: 'app-registrar-ronda',
+  imports: [RamaButton, RamaInput],
+  template: `
+    <rama-input label="Responsable" placeholder="Nombre completo" [required]="true" />
+    <rama-button (click)="guardar()">Guardar</rama-button>
+  `,
+})
+export class RegistrarRonda {
+  guardar() {}
+}
+```
+
+El código de cada ejemplo está en la página **Docs** del componente, en la pestaña **Angular**.
+
+## 4. Formularios
+
+Los campos funcionan con `formControlName` y `ngModel`: input, text area, autocomplete, dropdown list, search input, checkbox y radio. El datepicker usa `[(value)]`.
+
+```ts
+import { ReactiveFormsModule, FormControl, FormGroup } from '@angular/forms';
+import { RamaInput } from '@pensemos/rama/input';
+import { RamaDatepicker } from '@pensemos/rama/calendar';
+
+// imports: [ReactiveFormsModule, RamaInput, RamaDatepicker]
+form = new FormGroup({ responsable: new FormControl('') });
+fecha: Date | null = null;
+```
+
+```html
+<form [formGroup]="form">
+  <rama-input formControlName="responsable" label="Responsable" />
+  <rama-datepicker [(value)]="fecha" label="Fecha de la ronda" />
+</form>
+```
+
+## 5. Cambiar de empresa
+
+Rama es el tema base. Para Ecopetrol, en `src/index.html`:
+
+```html
+<html lang="es" data-theme="ecopetrol">
+```
+
+## 6. Tokens en tus propios estilos
+
+Usa las variables `--rama-*` por su función, no el color de la paleta. Ejemplos en **Introducción › Cómo usar los tokens**. Los valores también se pueden leer desde TypeScript:
+
+```ts
+import { themes } from '@pensemos/rama/tokens';
+```

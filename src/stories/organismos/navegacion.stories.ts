@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaSidebar } from '../../lib/sidebar/sidebar.component';
-import { RamaTopbar } from '../../lib/topbar/topbar.component';
+import { RamaSidebar } from '@pensemos/rama/sidebar';
+import { RamaTopbar } from '@pensemos/rama/topbar';
 import { figma } from '../figma';
 
 const meta: Meta = {
-  title: 'Organismos/Menú y Sidebar',
+  title: 'Organismos/Menú y Sidebar (Nuevo)',
   component: RamaSidebar,
   subcomponents: { RamaTopbar: RamaTopbar },
   decorators: [moduleMetadata({ imports: [RamaTopbar, RamaSidebar] })],

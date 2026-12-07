@@ -132,6 +132,29 @@
           }
         }
       }
+    },
+    "rama": {
+      "projectType": "library",
+      "root": "projects/rama",
+      "sourceRoot": "projects/rama",
+      "prefix": "rama",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/rama/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/rama/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/rama/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
     }
   }
 }

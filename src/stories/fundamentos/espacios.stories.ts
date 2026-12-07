@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { borderWidth, grids, radius, spacing } from '../../tokens/tokens';
+import { borderWidth, grids, radius, spacing } from '@pensemos/rama/tokens';
 
 const meta: Meta = { title: 'Fundamentos/Espacios, grillas y bordes', tags: ['!autodocs'], parameters: { controls: { disable: true }, layout: 'padded' } };
 export default meta;

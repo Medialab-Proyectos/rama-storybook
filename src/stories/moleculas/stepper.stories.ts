@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaStepper, StepperItem } from '../../lib/stepper/stepper.component';
-import { RamaButton } from '../../lib/button/button.component';
+import { RamaStepper, StepperItem } from '@pensemos/rama/stepper';
+import { RamaButton } from '@pensemos/rama/button';
 import { figma, pick, stateClass } from '../figma';
 
 const iniciarSesion: StepperItem[] = [

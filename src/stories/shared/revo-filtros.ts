@@ -3,15 +3,15 @@
 // usan las plantillas "Barra de filtros" y "Bandeja". Cada vista define sus campos (mismos del wireframe).
 import { computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RamaAutocomplete } from '../../lib/autocomplete/autocomplete.component';
-import { RamaButton } from '../../lib/button/button.component';
-import { RamaDatepicker } from '../../lib/calendar/datepicker.component';
-import type { DropdownOption } from '../../lib/dropdown-list/dropdown-list.component';
-import { RamaForm, RamaFormSection } from '../../lib/form/form.component';
-import { RamaInput } from '../../lib/input/input.component';
-import { RamaSearchInput, type SearchTreeNode } from '../../lib/search-input/search-input.component';
-import { RamaSearchTable } from '../../lib/search-table/search-table.component';
-import { RamaTag } from '../../lib/tag/tag.component';
+import { RamaAutocomplete } from '@pensemos/rama/autocomplete';
+import { RamaButton } from '@pensemos/rama/button';
+import { RamaDatepicker } from '@pensemos/rama/calendar';
+import type { DropdownOption } from '@pensemos/rama/dropdown-list';
+import { RamaForm, RamaFormSection } from '@pensemos/rama/form';
+import { RamaInput } from '@pensemos/rama/input';
+import { RamaSearchInput, type SearchTreeNode } from '@pensemos/rama/search-input';
+import { RamaSearchTable } from '@pensemos/rama/search-table';
+import { RamaTag } from '@pensemos/rama/tag';
 
 export const FILTER_IMPORTS = [FormsModule, RamaForm, RamaFormSection, RamaInput, RamaAutocomplete, RamaDatepicker, RamaSearchInput,
   RamaSearchTable, RamaButton, RamaTag];

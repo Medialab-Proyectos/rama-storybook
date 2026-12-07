@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaIcon } from '../../lib/icon/icon.component';
-import { RamaTopbar } from '../../lib/topbar/topbar.component';
+import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaTopbar } from '@pensemos/rama/topbar';
 
 /**
  * Plantilla "Home" (Figma 9.1 Home · "Home nuevo"): Top Bar y, sobre la foto con degradado negro al 60 %, la

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaTooltip } from '../../lib/tooltip/tooltip.component';
-import { RamaButton } from '../../lib/button/button.component';
+import { RamaTooltip } from '@pensemos/rama/tooltip';
+import { RamaButton } from '@pensemos/rama/button';
 import { figma } from '../figma';
 
 type Args = RamaTooltip;

@@ -1,9 +1,9 @@
 import { computed } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import type { BadgeType } from '../../lib/badge/badge.component';
-import { RamaButton } from '../../lib/button/button.component';
-import { RamaTable, type TableColumn, type TableRow } from '../../lib/table/table.component';
+import type { BadgeType } from '@pensemos/rama/badge';
+import { RamaButton } from '@pensemos/rama/button';
+import { RamaTable, type TableColumn, type TableRow } from '@pensemos/rama/table';
 import {
   AREAS, FILTER_BAR_STYLES, FILTER_IMPORTS, FILTROS_CONTENCION, FILTROS_ENTREGA_DOCUMENTAR, FILTROS_ENTREGA_REVISAR,
   createFilterState, filterBarTemplate, type FilterState, type FiltroDef,

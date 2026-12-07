@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaTag } from '../../lib/tag/tag.component';
+import { RamaTag } from '@pensemos/rama/tag';
 import { avatarPlaceholder } from '../shared/avatar-placeholder';
 import { figma, pick, lower } from '../figma';
 

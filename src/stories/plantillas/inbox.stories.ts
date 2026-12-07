@@ -1,15 +1,15 @@
 import { computed, signal, type WritableSignal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaAlert } from '../../lib/alert/alert.component';
-import { RamaBadge, type BadgeType } from '../../lib/badge/badge.component';
-import { RamaCheckbox } from '../../lib/checkbox/checkbox.component';
-import { RamaIcon } from '../../lib/icon/icon.component';
-import { RamaTextarea } from '../../lib/input/textarea.component';
-import { RamaPanelField } from '../../lib/side-panel/panel-field.component';
-import { RamaPanelSection } from '../../lib/side-panel/panel-section.component';
-import { RamaTable, type TableColumn } from '../../lib/table/table.component';
-import { RamaUploaderButton } from '../../lib/uploader/uploader-button.component';
+import { RamaAlert } from '@pensemos/rama/alert';
+import { RamaBadge, type BadgeType } from '@pensemos/rama/badge';
+import { RamaCheckbox } from '@pensemos/rama/checkbox';
+import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaTextarea } from '@pensemos/rama/input';
+import { RamaPanelField } from '@pensemos/rama/side-panel';
+import { RamaPanelSection } from '@pensemos/rama/side-panel';
+import { RamaTable, type TableColumn } from '@pensemos/rama/table';
+import { RamaUploaderButton } from '@pensemos/rama/uploader';
 import {
   AREAS, FILTER_BAR_STYLES, FILTER_IMPORTS, FILTROS_ENTREGA_REVISAR, FILTROS_NCR, createFilterState, filterBarTemplate,
 } from '../shared/revo-filtros';

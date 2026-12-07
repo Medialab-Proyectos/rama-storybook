@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaCalendar } from '../../lib/calendar/calendar.component';
-import { RamaDatepicker } from '../../lib/calendar/datepicker.component';
+import { RamaCalendar } from '@pensemos/rama/calendar';
+import { RamaDatepicker } from '@pensemos/rama/calendar';
 import { figma, lower, syncOpen } from '../figma';
 
 // Fechas fijas del ejemplo de Figma: hoy 17 de mayo de 2025, días anteriores deshabilitados.

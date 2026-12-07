@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { fontWeights, letterSpacings, responsiveText, responsiveTextTablet, textStyles } from '../../tokens/tokens';
+import { fontWeights, letterSpacings, responsiveText, responsiveTextTablet, textStyles } from '@pensemos/rama/tokens';
 
 const weights = Object.entries(fontWeights).filter(([k]) => k !== 'heavy').map(([name, value]) => ({ name, value }));
 

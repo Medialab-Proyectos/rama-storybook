@@ -1,12 +1,12 @@
 import { computed, signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaBadge, type BadgeType } from '../../lib/badge/badge.component';
-import { RamaButton } from '../../lib/button/button.component';
-import { RamaIcon } from '../../lib/icon/icon.component';
-import { RamaPanelField } from '../../lib/side-panel/panel-field.component';
-import { RamaPanelSection } from '../../lib/side-panel/panel-section.component';
-import { RamaSidePanel } from '../../lib/side-panel/side-panel.component';
+import { RamaBadge, type BadgeType } from '@pensemos/rama/badge';
+import { RamaButton } from '@pensemos/rama/button';
+import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaPanelField } from '@pensemos/rama/side-panel';
+import { RamaPanelSection } from '@pensemos/rama/side-panel';
+import { RamaSidePanel } from '@pensemos/rama/side-panel';
 
 /**
  * Plantilla "Mis responsabilidades": filas del dashboard REVO armadas con componentes existentes de Rama:

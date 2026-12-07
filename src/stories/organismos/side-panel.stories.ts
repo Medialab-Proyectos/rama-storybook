@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaAlert } from '../../lib/alert/alert.component';
-import { RamaButton } from '../../lib/button/button.component';
-import { RamaCheckbox } from '../../lib/checkbox/checkbox.component';
-import { RamaInput } from '../../lib/input/input.component';
-import { RamaTextarea } from '../../lib/input/textarea.component';
-import { RamaPanelChip } from '../../lib/side-panel/panel-chip.component';
-import { RamaPanelField } from '../../lib/side-panel/panel-field.component';
-import { RamaPanelSection } from '../../lib/side-panel/panel-section.component';
-import { RamaSidePanel } from '../../lib/side-panel/side-panel.component';
-import { RamaTable } from '../../lib/table/table.component';
-import { RamaUploaderButton } from '../../lib/uploader/uploader-button.component';
+import { RamaAlert } from '@pensemos/rama/alert';
+import { RamaButton } from '@pensemos/rama/button';
+import { RamaCheckbox } from '@pensemos/rama/checkbox';
+import { RamaInput } from '@pensemos/rama/input';
+import { RamaTextarea } from '@pensemos/rama/input';
+import { RamaPanelChip } from '@pensemos/rama/side-panel';
+import { RamaPanelField } from '@pensemos/rama/side-panel';
+import { RamaPanelSection } from '@pensemos/rama/side-panel';
+import { RamaSidePanel } from '@pensemos/rama/side-panel';
+import { RamaTable } from '@pensemos/rama/table';
+import { RamaUploaderButton } from '@pensemos/rama/uploader';
 import { figma, lower } from '../figma';
 
 const meta: Meta<RamaSidePanel> = {

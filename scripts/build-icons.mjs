@@ -1,12 +1,12 @@
 // Convierte los SVG de public/icons/ (exportados de Figma, página "1.3 Iconos") al registro de íconos.
 //
 // - public/icons/*.svg (planos, "core"): el nombre del archivo es el nombre del ícono. Van a
-//   src/lib/icon/icons.generated.ts y se cargan de forma síncrona (los usan los componentes).
+//   projects/rama/icon/icons.generated.ts y se cargan de forma síncrona (los usan los componentes).
 // - public/icons/rama/<categoria>/<nombre>.svg (set completo de Figma, ~2200): el nombre en el
 //   registro es la ruta en kebab-case sin el prefijo "rama/" (p. ej. rama/arrows/arrow-left.svg →
-//   "arrows-arrow-left"). Se generan en trozos por categoría, src/lib/icon/rama/<categoria>.generated.ts,
+//   "arrows-arrow-left"). Se generan en trozos por categoría, projects/rama/icon/rama/<categoria>.generated.ts,
 //   que <rama-icon> importa bajo demanda (import() dinámico) para no inflar el bundle.
-//   El índice (solo nombres + loaders) va en src/lib/icon/icons-rama.generated.ts.
+//   El índice (solo nombres + loaders) va en projects/rama/icon/icons-rama.generated.ts.
 // Se conserva el viewBox original; fill/stroke pasan a currentColor salvo none, url(...) y var(...).
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve, basename, relative, sep } from 'node:path';
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = resolve(root, 'public/icons');
-const libDir = resolve(root, 'src/lib/icon');
+const libDir = resolve(root, 'projects/rama/icon');
 const chunkDir = resolve(libDir, 'rama');
 
 const kebab = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -72,4 +72,4 @@ writeFileSync(resolve(libDir, 'icons-rama.generated.ts'), header.replace('— no
   + 'export const ramaIconChunks: Record<string, () => Promise<{ icons: Record<string, string> }>> = {\n'
   + cats.map(c => `  ${JSON.stringify(c)}: () => import('./rama/${c}.generated'),`).join('\n') + '\n};\n');
 
-console.log(`${Object.keys(core).length} íconos core en icons.generated.ts; ${total} íconos del set Figma en ${cats.length} chunks (src/lib/icon/rama/).`);
+console.log(`${Object.keys(core).length} íconos core en icons.generated.ts; ${total} íconos del set Figma en ${cats.length} chunks (projects/rama/icon/rama/).`);

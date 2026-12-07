@@ -1,16 +1,16 @@
 import { computed, signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaAvatar } from '../../lib/avatar/avatar.component';
-import { RamaBreadcrumb } from '../../lib/breadcrumb/breadcrumb.component';
-import { RamaButton } from '../../lib/button/button.component';
-import { RamaButtonGroup } from '../../lib/button-group/button-group.component';
-import { RamaDatepicker } from '../../lib/calendar/datepicker.component';
-import { RamaIcon } from '../../lib/icon/icon.component';
-import { RamaInput } from '../../lib/input/input.component';
-import { RamaTextarea } from '../../lib/input/textarea.component';
-import { RamaTabs } from '../../lib/tabs/tabs.component';
-import { RamaTopbar } from '../../lib/topbar/topbar.component';
+import { RamaAvatar } from '@pensemos/rama/avatar';
+import { RamaBreadcrumb } from '@pensemos/rama/breadcrumb';
+import { RamaButton } from '@pensemos/rama/button';
+import { RamaButtonGroup } from '@pensemos/rama/button-group';
+import { RamaDatepicker } from '@pensemos/rama/calendar';
+import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaInput } from '@pensemos/rama/input';
+import { RamaTextarea } from '@pensemos/rama/input';
+import { RamaTabs } from '@pensemos/rama/tabs';
+import { RamaTopbar } from '@pensemos/rama/topbar';
 
 /**
  * Plantilla "Barra de búsqueda" (Figma 9.2 Search bar · "Editar perfil"): encabezado de página de trabajo

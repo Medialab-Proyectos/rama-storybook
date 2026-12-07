@@ -19,8 +19,8 @@ const gen = resolve(root, 'src/elements');
 const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(resolve(dir, e.name)) : [resolve(dir, e.name)]);
 
 // 1. Lee el decorador @Component de cada archivo, con Angular sustituido por un doble que solo guarda los metadatos.
-const files = walk(resolve(root, 'src/lib')).filter(f => f.endsWith('.component.ts')).sort();
-const names = new Set(walk(resolve(root, 'src/lib')).filter(f => f.endsWith('.ts') && !f.includes('.generated')).flatMap(f =>
+const files = walk(resolve(root, 'projects/rama')).filter(f => f.endsWith('.component.ts')).sort();
+const names = new Set(walk(resolve(root, 'projects/rama')).filter(f => f.endsWith('.ts') && !f.includes('.generated')).flatMap(f =>
   [...readFileSync(f, 'utf8').matchAll(/import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*'(?:@angular|rxjs)[^']*'/g)]
     .flatMap(m => m[1].split(',').map(x => x.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0]).filter(Boolean))));
 names.delete('Component');
@@ -31,11 +31,15 @@ ${[...names].map(n => `export const ${n} = any();`).join(String.fromCharCode(10)
 const entry = files.map(f => `import ${JSON.stringify(f.replace(/\\/g, '/'))};`).join('\n');
 const bundle = await esbuild.build({
   stdin: { contents: entry, resolveDir: root, loader: 'ts' }, bundle: true, write: false, format: 'cjs', platform: 'node', keepNames: true, logLevel: 'error',
+  // El paquete declara sideEffects: false; aquí sí se necesita ejecutar cada decorador.
+  ignoreAnnotations: true,
   tsconfigRaw: { compilerOptions: { experimentalDecorators: true, useDefineForClassFields: false } },
   plugins: [{ name: 'angular-stub', setup(b) {
     b.onResolve({ filter: /^(@angular|rxjs|tslib)/ }, () => ({ path: 'stub', namespace: 'stub' }));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: stub, loader: 'js' }));
     b.onResolve({ filter: /rama\/.*\.generated$/ }, a => ({ path: a.path, external: true }));
+    // Imports entre componentes por su nombre público.
+    b.onResolve({ filter: /^@pensemos\/rama\// }, a => ({ path: resolve(root, 'projects/rama', a.path.slice('@pensemos/rama/'.length), 'index.ts') }));
   } }],
 });
 globalThis.__rama = [];
@@ -122,7 +126,7 @@ for (const c of comps) c.out = c.css.trim() ? transform(c) : '';
 
 // API pública de cada componente (para la página «Librería JavaScript»).
 const aliases = {};
-for (const f of walk(resolve(root, 'src/lib')).filter(f => f.endsWith('.ts') && !f.includes('.generated')))
+for (const f of walk(resolve(root, 'projects/rama')).filter(f => f.endsWith('.ts') && !f.includes('.generated')))
   for (const m of readFileSync(f, 'utf8').matchAll(/export type (\w+) =\s*([^;]+);/g)) aliases[m[1]] = m[2].replace(/\s+/g, ' ').trim();
 const apiOf = {};
 for (const f of files) {
@@ -150,7 +154,7 @@ const note = '// Generado por scripts/build-html.mjs — no editar a mano.\n';
 const imports = files.map(f => {
   const src = readFileSync(f, 'utf8');
   const names = [...src.matchAll(/export class (Rama\w+)/g)].map(m => m[1]).filter(n => comps.some(c => c.name === n));
-  return names.length ? { names, path: relative(gen, f).replace(/\\/g, '/').replace(/\.ts$/, '') } : null;
+  return names.length ? { names, path: '@pensemos/rama/' + relative(resolve(root, 'projects/rama'), f).replace(/\\/g, '/').split('/')[0] } : null;
 }).filter(Boolean);
 // rama-radio va después de su grupo: lo necesita para crearse.
 const order = imports.flatMap(i => i.names).sort((a, b) => Number(a === 'RamaRadio') - Number(b === 'RamaRadio'));
@@ -159,7 +163,7 @@ writeFileSync(resolve(gen, 'manifest.generated.ts'), note + `export interface Ht
   Object.fromEntries(comps.map(c => [c.selector, { classes: [...c.classes], host: [...c.host], tags: [...c.tags], css: c.out, api: apiOf[c.selector] }])), null, 1)};\n`);
 
 // 4. rama.css
-const read = f => readFileSync(resolve(root, 'src/styles', f), 'utf8').trim();
+const read = f => readFileSync(resolve(root, 'projects/rama/styles', f), 'utf8').trim();
 const font = readFileSync(resolve(root, 'src/styles.scss'), 'utf8').match(/@import url\([^)]*googleapis[^)]*\);/)?.[0] ?? '';
 const scope = `[class^="rama-"], [class*=" rama-"], ${[...selectors].join(', ')}`;
 const base = `:where(${scope}), :where(${scope}) :where(*, *::before, *::after) { box-sizing: border-box; }

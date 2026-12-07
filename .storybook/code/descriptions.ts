@@ -148,13 +148,16 @@ export const DESCRIPTIONS: Record<string, Usage> = {
     avoid: ['Para plantillas que el sistema procesa: usa Uploader masivo.', 'Para varios documentos de un trámite: usa Uploader de documentos.'],
     a11y: ['El botón se activa con Enter o con la barra espaciadora y abre el selector de archivos.', 'El estado (cargando, cargado, error) se anuncia al cambiar.'],
   },
-  'Organismos/Menú y Sidebar': {
-    what: 'Navegación principal: barra superior y menú lateral con los módulos.',
-    use: ['Top Bar en todas las pantallas, fija arriba.', 'Menú lateral al pulsar el botón de menú: módulos y, al elegir uno, su submenú.', 'Los mismos nombres de módulo en menú, breadcrumb y títulos.', 'En Entradas rápidas, solo lo que más se usa (5–7 enlaces).'],
+  'Organismos/Menú y Sidebar (Nuevo)': {
+    what: 'Menú nuevo (blanco) del sistema de diseño Rama: barra superior y menú lateral con los módulos. Se usará cuando toda la plataforma se actualice al nuevo sistema de diseño; mientras tanto, las pantallas usan Menú y Sidebar (Actual).',
+    use: ['Diferencias: el actual es gris (barra de 80 px, hamburguesa azul, «Búsquedas Personalizadas», enlaces de texto y accesos de calendario, galería y pantalla); el nuevo es blanco (barra de 72 px, «Entradas rápidas», buscador central y menú lateral con submenús y ayudas).', 'Top Bar en todas las pantallas, fija arriba.', 'Menú lateral al pulsar el botón de menú: módulos y, al elegir uno, su submenú.', 'Los mismos nombres de módulo en menú, breadcrumb y títulos.', 'En Entradas rápidas, solo lo que más se usa (5–7 enlaces).'],
     avoid: ['Para navegar entre vistas de una misma página: usa Tabs.', 'Para acciones de una pantalla (guardar, exportar): van en la página.', 'Más de un nivel de submenú.'],
     a11y: ['El menú se anuncia como navegación; cada módulo indica si está abierto o cerrado.', 'Escape y un clic fuera cierran el submenú y las Entradas rápidas.', 'Los botones que solo tienen ícono tienen un nombre para lectores de pantalla.'],
   },
-  'Organismos/Menú y Sidebar · versión actual': { what: 'Navegación que está hoy en el producto. Sirve de referencia; en pantallas nuevas usa Menú y Sidebar.' },
+  'Organismos/Menú y Sidebar (Actual)': {
+    what: 'Menú actual (gris): el que usa hoy la plataforma y viene de la plataforma Visión Empresarial. Se usa en las pantallas de hoy, hasta que toda la plataforma pase al nuevo sistema de diseño.',
+    use: ['Diferencias: el actual es gris (barra de 80 px, hamburguesa azul, «Búsquedas Personalizadas», enlaces de texto y accesos de calendario, galería y pantalla); el nuevo es blanco (barra de 72 px, «Entradas rápidas», buscador central y menú lateral con submenús y ayudas).'],
+  },
   'Plantillas/Formulario': {
     what: 'Organiza los campos de una tarea en secciones y columnas.',
     use: ['Contenido de modales y páginas donde se captura información.', 'Agrupa campos relacionados en una sección con título.', 'Se adapta solo al ancho: en espacios angostos pasa a una columna.'],

@@ -1,59 +1,43 @@
-# RamaStorybook
+# Rama · Sistema de diseño
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.29.
+Componentes de Angular del sistema de diseño Rama, su versión para HTML y JavaScript, y la documentación en Storybook.
 
-## Development server
+- Documentación: https://rama-storybook.vercel.app
+- Diseño de origen: archivo **Rama** de Figma.
 
-To start a local development server, run:
+## Estructura
 
-```bash
-ng serve
+```
+projects/rama/            La librería @pensemos/rama (lo que se instala)
+  <componente>/            Un componente por carpeta = un punto de entrada: @pensemos/rama/<componente>
+    *.component.ts         Código del componente
+    index.ts               Lo que la carpeta hace público
+    ng-package.json        Declara el punto de entrada
+  tokens/tokens.ts         Fuente única de colores, tipografía, espacios, radios y sombras
+  styles/                  CSS que viaja con el paquete (tokens.css se genera)
+  public-api.ts            Todo Rama en un solo import
+
+src/stories/              Documentación: una historia por componente, organizada por nivel (Atomic Design)
+src/elements/             rama.js: los mismos componentes como etiquetas <rama-*> para HTML
+.storybook/               Configuración de Storybook y bloques de las páginas Docs
+scripts/                  Generadores: tokens, íconos y versión HTML
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Una sola fuente: los componentes de `projects/rama`. De ahí salen el paquete de Angular, `rama.css`, `rama.js` y la documentación.
 
-## Code scaffolding
+## Comandos
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Comando | Qué hace |
+|---|---|
+| `npm run storybook` | Documentación en local, en http://localhost:6006 |
+| `npm run build:lib` | Compila el paquete en `dist/rama` |
+| `npm run build-storybook` | Compila la documentación en `storybook-static` (también regenera tokens y la versión HTML) |
+| `npm run tokens` | Regenera `projects/rama/styles/tokens.css` desde `tokens.ts` |
+| `npm run icons` | Regenera los íconos desde `scripts/figma-icons` |
+| `npm run html` | Regenera `rama.css`, `rama.js` y el ejemplo HTML en `public/rama` |
 
-```bash
-ng generate component component-name
-```
+## Publicación
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Cada cambio en `main` publica la documentación en Vercel y en GitHub Pages.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Para agregar o cambiar un componente, sigue [CONTRIBUTING.md](CONTRIBUTING.md).

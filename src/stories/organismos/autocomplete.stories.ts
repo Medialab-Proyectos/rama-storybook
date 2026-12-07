@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { FormsModule } from '@angular/forms';
-import { RamaAutocomplete } from '../../lib/autocomplete/autocomplete.component';
-import { DropdownOption } from '../../lib/dropdown-list/dropdown-list.component';
+import { RamaAutocomplete } from '@pensemos/rama/autocomplete';
+import { DropdownOption } from '@pensemos/rama/dropdown-list';
 import { figma, syncOpen } from '../figma';
 
 const puestos: DropdownOption[] = [

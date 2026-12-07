@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { FormsModule } from '@angular/forms';
-import { RamaRadio, RamaRadioGroup } from '../../lib/radio/radio.component';
+import { RamaRadio, RamaRadioGroup } from '@pensemos/rama/radio';
 import { figma, stateClass, lower } from '../figma';
 
 const states = [

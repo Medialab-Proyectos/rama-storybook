@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaButton } from '../../lib/button/button.component';
-import { aliasPalettes, buildThemeMapped, mapped, okrs, palettes, themePalettes, themes, transparencyLevels, type ThemeName } from '../../tokens/tokens';
+import { RamaButton } from '@pensemos/rama/button';
+import { aliasPalettes, buildThemeMapped, mapped, okrs, palettes, themePalettes, themes, transparencyLevels, type ThemeName } from '@pensemos/rama/tokens';
 import { baseTokens, brandTokens, buttonStates, contrastPairs, families, layers, paletteScope, primaryRoles, rulesNo, rulesYes } from './colores.guia';
 
 function onColor(hex: string): string {

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaSidebarLegacy } from '../../lib/sidebar/sidebar-legacy.component';
-import { RamaTopbarLegacy } from '../../lib/topbar/topbar-legacy.component';
+import { RamaSidebarLegacy } from '@pensemos/rama/sidebar';
+import { RamaTopbarLegacy } from '@pensemos/rama/topbar';
 
 const meta: Meta = {
-  title: 'Organismos/Menú y Sidebar · versión actual',
+  title: 'Organismos/Menú y Sidebar (Actual)',
   decorators: [moduleMetadata({ imports: [RamaTopbarLegacy, RamaSidebarLegacy] })],
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
 };
@@ -18,9 +18,9 @@ export const Topbar: StoryObj = {
   render: (_, { viewMode }) => ({
     template: `
       ${fit(viewMode === 'docs', '<rama-topbar-legacy />')}
-      <p class="sb-lead" style="padding:16px 24px">Versión que usa hoy la plataforma: barra gris de 80px,
+      <p class="sb-lead" style="padding:16px 24px">Menú actual: el que usa hoy la plataforma y viene de la plataforma Visión Empresarial. Barra gris de 80px,
         hamburguesa azul, "Búsquedas Personalizadas", enlaces de texto, usuario y accesos de calendario, galería y pantalla.
-        La versión nueva está en <b>Organismos / Menú y Sidebar</b>.</p>`,
+        El nuevo está en <b>Organismos / Menú y Sidebar (Nuevo)</b> y se usará cuando toda la plataforma se actualice al nuevo sistema de diseño.</p>`,
   }),
 };
 

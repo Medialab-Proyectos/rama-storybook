@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaButton } from '../../lib/button/button.component';
-import { RamaModal } from '../../lib/modal/modal.component';
-import { RamaTable } from '../../lib/table/table.component';
+import { RamaButton } from '@pensemos/rama/button';
+import { RamaModal } from '@pensemos/rama/modal';
+import { RamaTable } from '@pensemos/rama/table';
 import { FORM_IMPORTS, FORM_OPTIONS, SENTENCIA_FORM } from '../shared/sentencia-form';
 import { figma, pick, lower } from '../figma';
 

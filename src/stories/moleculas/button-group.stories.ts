@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { ButtonGroupOption, RamaButtonGroup } from '../../lib/button-group/button-group.component';
+import { ButtonGroupOption, RamaButtonGroup } from '@pensemos/rama/button-group';
 import { figma, stateClass, lower } from '../figma';
 
 const turnos: ButtonGroupOption[] = [

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaLoading } from '../../lib/loading/loading.component';
+import { RamaLoading } from '@pensemos/rama/loading';
 
 const meta: Meta<RamaLoading> = {
   title: 'Átomos/Animación de carga',

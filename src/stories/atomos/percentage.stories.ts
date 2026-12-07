@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaPercentage } from '../../lib/table/percentage.component';
+import { RamaPercentage } from '@pensemos/rama/table';
 import { figma, lower } from '../figma';
 
 const meta: Meta = {

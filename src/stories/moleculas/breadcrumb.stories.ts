@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { BreadcrumbItem, RamaBreadcrumb } from '../../lib/breadcrumb/breadcrumb.component';
+import { BreadcrumbItem, RamaBreadcrumb } from '@pensemos/rama/breadcrumb';
 import { figma, pick, stateClass } from '../figma';
 
 const ruta: BreadcrumbItem[] = [

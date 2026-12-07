@@ -1,5 +1,5 @@
 import { create } from 'storybook/theming';
-import { fontFamily, mapped, palettes, radius } from '../src/tokens/tokens';
+import { fontFamily, mapped, palettes, radius } from '../projects/rama/tokens/tokens' // el panel de Storybook no usa el alias;
 
 const text = mapped.text, bg = mapped.background, border = mapped.border, primary = palettes['primary'];
 

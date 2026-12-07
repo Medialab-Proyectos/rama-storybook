@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaUploader, UploadItem } from '../../lib/uploader/uploader.component';
-import { RamaUploaderCard } from '../../lib/uploader/uploader-card.component';
-import { RamaUploaderButton } from '../../lib/uploader/uploader-button.component';
+import { RamaUploader, UploadItem } from '@pensemos/rama/uploader';
+import { RamaUploaderCard } from '@pensemos/rama/uploader';
+import { RamaUploaderButton } from '@pensemos/rama/uploader';
 import { figma } from '../figma';
 
 const meta: Meta<RamaUploaderButton> = {

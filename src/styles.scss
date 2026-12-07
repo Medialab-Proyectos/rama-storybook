@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Lato:wght@700;900&family=Roboto:wght@400;500&display=swap');
-@import './styles/tokens.css';
-@import './styles/typography.css';
-@import './styles/utilities.css';
+@import '../projects/rama/styles/tokens.css';
+@import '../projects/rama/styles/typography.css';
+@import '../projects/rama/styles/utilities.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body {

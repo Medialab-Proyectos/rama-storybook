@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { FormsModule } from '@angular/forms';
-import { RamaInput } from '../../lib/input/input.component';
+import { RamaInput } from '@pensemos/rama/input';
 import { figma, pick, stateClass, lower } from '../figma';
 
 type Args = RamaInput & { valor: string };

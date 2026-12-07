@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaSearchTable } from '../../lib/search-table/search-table.component';
-import { RamaTable, TableColumn, TableRow } from '../../lib/table/table.component';
+import { RamaSearchTable } from '@pensemos/rama/search-table';
+import { RamaTable, TableColumn, TableRow } from '@pensemos/rama/table';
 import { figma, stateClass } from '../figma';
 
 const columns: TableColumn[] = [

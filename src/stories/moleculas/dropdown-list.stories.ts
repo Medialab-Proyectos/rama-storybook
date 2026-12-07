@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { FormsModule } from '@angular/forms';
-import { DropdownOption, RamaDropdownList } from '../../lib/dropdown-list/dropdown-list.component';
-import { RamaAvatar } from '../../lib/avatar/avatar.component';
+import { DropdownOption, RamaDropdownList } from '@pensemos/rama/dropdown-list';
+import { RamaAvatar } from '@pensemos/rama/avatar';
 import { figma, lower, pick } from '../figma';
 
 const opciones: DropdownOption[] = [

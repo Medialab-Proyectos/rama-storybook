@@ -1,7 +1,7 @@
 import type { Decorator, Preview } from '@storybook/angular-vite';
 import { RamaDocsPage } from './code/code-options';
 import { ramaTheme } from './rama-theme';
-import { themes } from '../src/tokens/tokens';
+import { themes } from '@pensemos/rama/tokens';
 
 const withTheme: Decorator = (story, context) => {
   const theme = context.globals['theme'] ?? 'rama';
@@ -55,12 +55,12 @@ const preview: Preview = {
       // Dentro de cada nivel, el orden de ORDER (de lo más simple a lo más compuesto); luego, el orden de las historias.
       // @ts-ignore -- Storybook evalúa esta función como JavaScript plano: no admite anotaciones de tipo.
       storySort: (a, b) => {
-        const LEVELS = ['Introducción', 'HTML, CSS y JavaScript', 'Librería JavaScript', 'Changelog', 'Fundamentos', 'Átomos', 'Moléculas', 'Organismos', 'Plantillas', 'Páginas', 'Guías'];
+        const LEVELS = ['Introducción', 'Angular', 'HTML, CSS y JavaScript', 'Librería JavaScript', 'Changelog', 'Fundamentos', 'Átomos', 'Moléculas', 'Organismos', 'Plantillas', 'Páginas', 'Guías'];
         const ORDER = [
           'Logos', 'Colores', 'Tipografía', 'Íconos', 'Sombras y desenfoques', 'Espacios, grillas y bordes',
           'Button', 'Badge', 'Tag', 'Avatar', 'Label', 'Tooltip', 'Scroll bar', 'Checkbox', 'Radio', 'Table button', 'Porcentaje', 'Animación de carga',
           'Input text', 'Text area', 'Button group', 'Breadcrumb', 'Tabs', 'Stepper', 'Search table', 'Dropdown list', 'Calendar', 'Alert', 'Card', 'File state', 'Uploader button',
-          'Menú y Sidebar', 'Menú y Sidebar · versión actual', 'Autocomplete', 'Search input', 'Datepicker', 'Table', 'Modal y PopUp', 'Panel lateral', 'Uploader masivo', 'Uploader de documentos',
+          'Menú y Sidebar (Actual)', 'Menú y Sidebar (Nuevo)', 'Autocomplete', 'Search input', 'Datepicker', 'Table', 'Modal y PopUp', 'Panel lateral', 'Uploader masivo', 'Uploader de documentos',
           'Home', 'Formulario', 'Barra de búsqueda', 'Mis responsabilidades', 'Barra de filtros', 'Bandeja',
           'Badge vs Tag',
         ];
