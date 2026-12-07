@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { BadgeType, RamaBadge } from '@pensemos/rama/badge';
+import { BadgeType, RamaBadge } from '@medialab-proyectos/rama/badge';
 import { RamaPercentage } from './percentage.component';
 import { RamaTableButton } from './table-button.component';
 

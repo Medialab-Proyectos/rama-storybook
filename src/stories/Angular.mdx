@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Usar Rama en Angular
 
-Rama es una librería de Angular: `@pensemos/rama`. Cada componente se importa por separado, así el proyecto solo carga lo que usa. Si el proyecto no es Angular, usa la página **HTML, CSS y JavaScript**.
+Rama es una librería de Angular: `@medialab-proyectos/rama`. Cada componente se importa por separado, así el proyecto solo carga lo que usa. Si el proyecto no es Angular, usa la página **HTML, CSS y JavaScript**.
 
 <table className="sb-table">
   <thead><tr><th>Necesitas</th><th>Versión</th></tr></thead>
@@ -16,15 +16,39 @@ Rama es una librería de Angular: `@pensemos/rama`. Cada componente se importa p
 
 ## 1. Instalar
 
-```bash
-npm install @pensemos/rama
+El paquete está en GitHub Packages, el registro de paquetes de GitHub. Para instalarlo hace falta una cuenta de GitHub con acceso a la organización **Medialab-Proyectos** y un token.
+
+**1.1 Crear el token** (una sola vez por persona): en GitHub, *Settings › Developer settings › Personal access tokens › Tokens (classic) › Generate new token*, con el permiso `read:packages`. Guárdalo en una variable de entorno llamada `GITHUB_TOKEN`; nunca lo escribas dentro del proyecto.
+
+**1.2 Indicar el registro**: crea un archivo `.npmrc` en la raíz del proyecto:
+
+```text
+@medialab-proyectos:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
-Mientras el paquete no esté publicado en el registro de la empresa, se genera desde este repositorio con `npm run build:lib` y se instala desde la carpeta `dist/rama`:
+**1.3 Instalar:**
 
 ```bash
-npm install ../rama-storybook/dist/rama
+npm install @medialab-proyectos/rama
 ```
+
+En la integración continua del proyecto (GitHub Actions u otra) se usa el mismo `.npmrc` con un token que tenga `read:packages`.
+
+### Versiones
+
+Cada versión publicada tiene su sección en **Changelog**. Las versiones siguen la regla *mayor.menor.corrección*:
+
+<table className="sb-table">
+  <thead><tr><th>Cambia</th><th>Ejemplo</th><th>¿Hay que tocar el proyecto?</th></tr></thead>
+  <tbody>
+    <tr><td>Corrección</td><td>1.2.0 → 1.2.1</td><td>No: se corrige algo sin cambiar cómo se usa.</td></tr>
+    <tr><td>Menor</td><td>1.2.0 → 1.3.0</td><td>No: llega algo nuevo (componente, propiedad, variante).</td></tr>
+    <tr><td>Mayor</td><td>1.2.0 → 2.0.0</td><td>Sí: algo se quitó o cambió de nombre. El Changelog dice qué cambiar.</td></tr>
+  </tbody>
+</table>
+
+Con `"@medialab-proyectos/rama": "^1.2.0"` en `package.json`, `npm update` trae las correcciones y lo nuevo, pero nunca una versión mayor.
 
 ## 2. Agregar los estilos
 
@@ -32,9 +56,9 @@ Los tokens (colores, tipografía, espacios), la tipografía y las utilidades van
 
 ```json
 "styles": [
-  "node_modules/@pensemos/rama/styles/tokens.css",
-  "node_modules/@pensemos/rama/styles/typography.css",
-  "node_modules/@pensemos/rama/styles/utilities.css",
+  "node_modules/@medialab-proyectos/rama/styles/tokens.css",
+  "node_modules/@medialab-proyectos/rama/styles/typography.css",
+  "node_modules/@medialab-proyectos/rama/styles/utilities.css",
   "src/styles.scss"
 ]
 ```
@@ -47,12 +71,12 @@ Y la fuente Inter en `src/index.html`:
 
 ## 3. Importar un componente
 
-Cada componente tiene su propia ruta: `@pensemos/rama/<componente>`.
+Cada componente tiene su propia ruta: `@medialab-proyectos/rama/<componente>`.
 
 ```ts
 import { Component } from '@angular/core';
-import { RamaButton } from '@pensemos/rama/button';
-import { RamaInput } from '@pensemos/rama/input';
+import { RamaButton } from '@medialab-proyectos/rama/button';
+import { RamaInput } from '@medialab-proyectos/rama/input';
 
 @Component({
   selector: 'app-registrar-ronda',
@@ -75,8 +99,8 @@ Los campos funcionan con `formControlName` y `ngModel`: input, text area, autoco
 
 ```ts
 import { ReactiveFormsModule, FormControl, FormGroup } from '@angular/forms';
-import { RamaInput } from '@pensemos/rama/input';
-import { RamaDatepicker } from '@pensemos/rama/calendar';
+import { RamaInput } from '@medialab-proyectos/rama/input';
+import { RamaDatepicker } from '@medialab-proyectos/rama/calendar';
 
 // imports: [ReactiveFormsModule, RamaInput, RamaDatepicker]
 form = new FormGroup({ responsable: new FormControl('') });
@@ -103,5 +127,5 @@ Rama es el tema base. Para Ecopetrol, en `src/index.html`:
 Usa las variables `--rama-*` por su función, no el color de la paleta. Ejemplos en **Introducción › Cómo usar los tokens**. Los valores también se pueden leer desde TypeScript:
 
 ```ts
-import { themes } from '@pensemos/rama/tokens';
+import { themes } from '@medialab-proyectos/rama/tokens';
 ```

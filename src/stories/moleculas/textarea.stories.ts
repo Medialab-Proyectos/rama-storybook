@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { FormsModule } from '@angular/forms';
-import { RamaTextarea } from '@pensemos/rama/input';
-import { RamaButton } from '@pensemos/rama/button';
+import { RamaTextarea } from '@medialab-proyectos/rama/input';
+import { RamaButton } from '@medialab-proyectos/rama/button';
 import { figma, stateClass, lower } from '../figma';
 
 const meta: Meta = {

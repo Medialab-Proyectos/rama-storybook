@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 
 export type TagSize = 'xs' | 'small' | 'medium' | 'large';
 

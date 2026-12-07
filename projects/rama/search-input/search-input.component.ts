@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { FIELD_STYLES, FieldSize, uniqueFieldId } from '@pensemos/rama/input';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { FIELD_STYLES, FieldSize, uniqueFieldId } from '@medialab-proyectos/rama/input';
 
 /**
  * Nodo del árbol. Un nodo con `children` (aunque sea `[]`) es una carpeta (Type=Tree) que se

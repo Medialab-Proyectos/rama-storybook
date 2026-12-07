@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaBadge } from '@pensemos/rama/badge';
+import { RamaBadge } from '@medialab-proyectos/rama/badge';
 import { avatarPlaceholder } from '../shared/avatar-placeholder';
 import { figma, pick, lower } from '../figma';
 

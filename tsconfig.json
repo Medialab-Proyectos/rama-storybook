@@ -15,8 +15,8 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@pensemos/rama": ["./projects/rama/public-api.ts"],
-      "@pensemos/rama/*": ["./projects/rama/*"]
+      "@medialab-proyectos/rama": ["./projects/rama/public-api.ts"],
+      "@medialab-proyectos/rama/*": ["./projects/rama/*"]
     }
   },
   "angularCompilerOptions": {

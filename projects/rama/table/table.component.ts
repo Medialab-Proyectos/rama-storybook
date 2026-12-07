@@ -3,15 +3,15 @@ import {
   effect, inject, input, linkedSignal, model, output, signal, viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { RamaButton } from '@pensemos/rama/button';
-import { RamaCheckbox } from '@pensemos/rama/checkbox';
-import { RamaBadge, BadgeType } from '@pensemos/rama/badge';
-import { RamaAvatar } from '@pensemos/rama/avatar';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { RamaButton } from '@medialab-proyectos/rama/button';
+import { RamaCheckbox } from '@medialab-proyectos/rama/checkbox';
+import { RamaBadge, BadgeType } from '@medialab-proyectos/rama/badge';
+import { RamaAvatar } from '@medialab-proyectos/rama/avatar';
 import { RamaTableButton, TableButtonType } from './table-button.component';
 import { RamaPercentage } from './percentage.component';
 import { RamaTableMobileCard } from './table-mobile-card.component';
-import { DropdownOption, RamaDropdownList } from '@pensemos/rama/dropdown-list';
+import { DropdownOption, RamaDropdownList } from '@medialab-proyectos/rama/dropdown-list';
 import { RamaTableMobilePagination } from './table-mobile-pagination.component';
 
 /**

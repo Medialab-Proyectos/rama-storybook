@@ -1,12 +1,12 @@
 // Formulario de ejemplo "Crear sentencia" (Figma 20 Modals · Type=Modal, slot del modal).
 // Se reutiliza en la historia de Formulario y en las de Modal para que ambas muestren lo mismo.
-import { RamaAutocomplete } from '@pensemos/rama/autocomplete';
-import { RamaButton } from '@pensemos/rama/button';
-import { RamaDatepicker } from '@pensemos/rama/calendar';
-import { RamaCard } from '@pensemos/rama/card';
-import { RamaForm, RamaFormDivider, RamaFormSection } from '@pensemos/rama/form';
-import { RamaInput } from '@pensemos/rama/input';
-import { RamaTextarea } from '@pensemos/rama/input';
+import { RamaAutocomplete } from '@medialab-proyectos/rama/autocomplete';
+import { RamaButton } from '@medialab-proyectos/rama/button';
+import { RamaDatepicker } from '@medialab-proyectos/rama/calendar';
+import { RamaCard } from '@medialab-proyectos/rama/card';
+import { RamaForm, RamaFormDivider, RamaFormSection } from '@medialab-proyectos/rama/form';
+import { RamaInput } from '@medialab-proyectos/rama/input';
+import { RamaTextarea } from '@medialab-proyectos/rama/input';
 
 export const FORM_IMPORTS = [RamaForm, RamaFormSection, RamaFormDivider, RamaInput, RamaTextarea, RamaAutocomplete, RamaDatepicker, RamaCard, RamaButton];
 

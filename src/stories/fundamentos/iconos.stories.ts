@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { icons } from '@pensemos/rama/icon';
-import { generatedIcons } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { icons } from '@medialab-proyectos/rama/icon';
+import { generatedIcons } from '@medialab-proyectos/rama/icon';
 // Solo el índice de nombres (≈60 KB); los SVG del set completo se cargan por categoría al renderizarse.
-import { ramaIconNames } from '@pensemos/rama/icon';
+import { ramaIconNames } from '@medialab-proyectos/rama/icon';
 
 const coreNames = Object.keys(icons).sort();
 const fromFigma = Object.keys(generatedIcons).length;

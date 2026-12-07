@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaAlert } from '@pensemos/rama/alert';
-import { RamaButton } from '@pensemos/rama/button';
-import { RamaCheckbox } from '@pensemos/rama/checkbox';
-import { RamaInput } from '@pensemos/rama/input';
-import { RamaTextarea } from '@pensemos/rama/input';
-import { RamaPanelChip } from '@pensemos/rama/side-panel';
-import { RamaPanelField } from '@pensemos/rama/side-panel';
-import { RamaPanelSection } from '@pensemos/rama/side-panel';
-import { RamaSidePanel } from '@pensemos/rama/side-panel';
-import { RamaTable } from '@pensemos/rama/table';
-import { RamaUploaderButton } from '@pensemos/rama/uploader';
+import { RamaAlert } from '@medialab-proyectos/rama/alert';
+import { RamaButton } from '@medialab-proyectos/rama/button';
+import { RamaCheckbox } from '@medialab-proyectos/rama/checkbox';
+import { RamaInput } from '@medialab-proyectos/rama/input';
+import { RamaTextarea } from '@medialab-proyectos/rama/input';
+import { RamaPanelChip } from '@medialab-proyectos/rama/side-panel';
+import { RamaPanelField } from '@medialab-proyectos/rama/side-panel';
+import { RamaPanelSection } from '@medialab-proyectos/rama/side-panel';
+import { RamaSidePanel } from '@medialab-proyectos/rama/side-panel';
+import { RamaTable } from '@medialab-proyectos/rama/table';
+import { RamaUploaderButton } from '@medialab-proyectos/rama/uploader';
 import { figma, lower } from '../figma';
 
 const meta: Meta<RamaSidePanel> = {

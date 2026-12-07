@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, input, model, viewChild } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 
 /**
  * Buscador de tablas (Figma: 18 Search table). Estados: Default, Hovered (fondo gris),

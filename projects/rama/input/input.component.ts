@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, forwardRef, input, output, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 import { FIELD_STYLES, FieldSize, LabelColor, uniqueFieldId } from './field.styles';
 
 export type PasswordStrength = 'weak' | 'moderate' | 'strong';

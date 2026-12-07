@@ -1,12 +1,12 @@
 import { computed, signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaBadge, type BadgeType } from '@pensemos/rama/badge';
-import { RamaButton } from '@pensemos/rama/button';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { RamaPanelField } from '@pensemos/rama/side-panel';
-import { RamaPanelSection } from '@pensemos/rama/side-panel';
-import { RamaSidePanel } from '@pensemos/rama/side-panel';
+import { RamaBadge, type BadgeType } from '@medialab-proyectos/rama/badge';
+import { RamaButton } from '@medialab-proyectos/rama/button';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { RamaPanelField } from '@medialab-proyectos/rama/side-panel';
+import { RamaPanelSection } from '@medialab-proyectos/rama/side-panel';
+import { RamaSidePanel } from '@medialab-proyectos/rama/side-panel';
 
 /**
  * Plantilla "Mis responsabilidades": filas del dashboard REVO armadas con componentes existentes de Rama:

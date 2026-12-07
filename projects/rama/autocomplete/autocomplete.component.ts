@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, forwardRef, inject, input, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { RamaTag } from '@pensemos/rama/tag';
-import { DropdownOption, DropdownSize, RAMA_SHEET_MEDIA, RamaDropdownList } from '@pensemos/rama/dropdown-list';
-import { FIELD_STYLES, FieldSize, uniqueFieldId } from '@pensemos/rama/input';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { RamaTag } from '@medialab-proyectos/rama/tag';
+import { DropdownOption, DropdownSize, RAMA_SHEET_MEDIA, RamaDropdownList } from '@medialab-proyectos/rama/dropdown-list';
+import { FIELD_STYLES, FieldSize, uniqueFieldId } from '@medialab-proyectos/rama/input';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 

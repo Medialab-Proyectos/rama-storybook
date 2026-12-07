@@ -1,4 +1,4 @@
-// Punto de entrada público: @pensemos/rama/uploader
+// Punto de entrada público: @medialab-proyectos/rama/uploader
 export * from './file-state.component';
 export * from './upload-note.component';
 export * from './uploader-button.component';

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaBadge } from '@pensemos/rama/badge';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { RamaTag } from '@pensemos/rama/tag';
+import { RamaBadge } from '@medialab-proyectos/rama/badge';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { RamaTag } from '@medialab-proyectos/rama/tag';
 
 /** Guía de uso de la página "Tag" de Figma (Rama (3)): "Badge vs. Tag: Diferencie". */
 const meta: Meta = {

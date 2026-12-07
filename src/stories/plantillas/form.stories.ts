@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaForm } from '@pensemos/rama/form';
+import { RamaForm } from '@medialab-proyectos/rama/form';
 import { FORM_IMPORTS, FORM_OPTIONS, SENTENCIA_FORM } from '../shared/sentencia-form';
 
 const meta: Meta<RamaForm> = {

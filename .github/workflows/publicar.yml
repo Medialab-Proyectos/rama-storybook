@@ -1,0 +1,62 @@
+# Publica la librería en GitHub Packages cuando main tiene una versión que todavía no está publicada
+# (la versión está en projects/rama/package.json y se sube con npm run nueva-version).
+# Crea también la etiqueta vX.Y.Z y la publicación («Release») en GitHub.
+name: Publicar librería
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@medialab-proyectos'
+      - name: ¿Ya está publicada esta versión?
+        id: v
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=$(node -p "require('./projects/rama/package.json').version")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if npm view "@medialab-proyectos/rama@$V" version >/dev/null 2>&1; then
+            echo "La versión $V ya está publicada: no hay nada que hacer."
+            echo "publicar=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "publicar=si" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.v.outputs.publicar == 'si'
+        run: npm ci
+      - if: steps.v.outputs.publicar == 'si'
+        run: node scripts/revisar-version.mjs
+      - if: steps.v.outputs.publicar == 'si'
+        run: npm run build:lib
+      - name: Publicar en GitHub Packages
+        if: steps.v.outputs.publicar == 'si'
+        working-directory: dist/rama
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish
+      - name: Etiqueta y Release
+        if: steps.v.outputs.publicar == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=${{ steps.v.outputs.version }}
+          gh release create "v$V" --target "$GITHUB_SHA" --title "Rama $V" \
+            --notes "Instalación: \`npm install @medialab-proyectos/rama@$V\` (guía en https://rama-storybook.vercel.app/?path=/docs/angular--docs). Cambios: https://rama-storybook.vercel.app/?path=/docs/changelog--docs"

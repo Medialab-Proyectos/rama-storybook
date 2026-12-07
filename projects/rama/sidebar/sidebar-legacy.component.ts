@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, input, model, output, viewChild } from '@angular/core';
-import { DialogFocus } from '@pensemos/rama/modal';
+import { DialogFocus } from '@medialab-proyectos/rama/modal';
 import { LEGACY_COLUMNS, LEGACY_MODULES, LegacyNavColumn, LegacyNavModule } from './nav-legacy-data';
 
 export type { LegacyNavColumn, LegacyNavModule } from './nav-legacy-data';

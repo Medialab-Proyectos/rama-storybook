@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaSidebarLegacy } from '@pensemos/rama/sidebar';
-import { RamaTopbarLegacy } from '@pensemos/rama/topbar';
+import { RamaSidebarLegacy } from '@medialab-proyectos/rama/sidebar';
+import { RamaTopbarLegacy } from '@medialab-proyectos/rama/topbar';
 
 const meta: Meta = {
   title: 'Organismos/Menú y Sidebar (Actual)',

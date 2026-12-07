@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, linkedSignal, output } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 import { RamaUploadNote } from './upload-note.component';
 
 export type FileStateStatus = 'default' | 'loading' | 'success' | 'error';

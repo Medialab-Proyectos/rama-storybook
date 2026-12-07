@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 
 export type BadgeType = 'primary' | 'info' | 'success' | 'caution' | 'warning' | 'error' | 'error-okr' | 'neutral';
 export type BadgeSize = 'small' | 'medium' | 'large';

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaButton } from '@pensemos/rama/button';
+import { RamaButton } from '@medialab-proyectos/rama/button';
 import { figma, pick, stateClass, lower } from '../figma';
 
 const variants = ['filled', 'outlined', 'ghost'];

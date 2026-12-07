@@ -1,2 +1,2 @@
-// Punto de entrada público: @pensemos/rama/search-input
+// Punto de entrada público: @medialab-proyectos/rama/search-input
 export * from './search-input.component';

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaUploader, UploadItem } from '@pensemos/rama/uploader';
+import { RamaUploader, UploadItem } from '@medialab-proyectos/rama/uploader';
 import { signal } from '@angular/core';
 import { useArgs } from 'storybook/preview-api';
-import { RamaUploaderCard, UploaderCardState } from '@pensemos/rama/uploader';
-import { RamaUploaderButton } from '@pensemos/rama/uploader';
+import { RamaUploaderCard, UploaderCardState } from '@medialab-proyectos/rama/uploader';
+import { RamaUploaderButton } from '@medialab-proyectos/rama/uploader';
 import { figma } from '../figma';
 
 const meta: Meta<RamaUploaderCard> = {

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 import { FieldSize, LABEL_STYLES } from './field.styles';
 
 /** Colores del Label de Figma, incluido Disabled (en los campos, Disabled sale solo del estado). */

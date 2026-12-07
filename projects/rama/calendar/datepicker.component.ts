@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, model, signal } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 import { CalendarMode, RamaCalendar } from './calendar.component';
 import { DateRange, formatDDMMYYYY, startOfDay } from './date-utils';
 

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 
 export interface LegacyTopbarLink { label: string; hasMenu?: boolean; }
 export interface LegacyTopbarUser { name: string; role: string; initials: string; }

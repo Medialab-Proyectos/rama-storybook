@@ -1,2 +1,2 @@
-// Punto de entrada público: @pensemos/rama/tokens
+// Punto de entrada público: @medialab-proyectos/rama/tokens
 export * from './tokens';

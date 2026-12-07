@@ -8,8 +8,8 @@ Componentes de Angular del sistema de diseño Rama, su versión para HTML y Java
 ## Estructura
 
 ```
-projects/rama/            La librería @pensemos/rama (lo que se instala)
-  <componente>/            Un componente por carpeta = un punto de entrada: @pensemos/rama/<componente>
+projects/rama/            La librería @medialab-proyectos/rama (lo que se instala)
+  <componente>/            Un componente por carpeta = un punto de entrada: @medialab-proyectos/rama/<componente>
     *.component.ts         Código del componente
     index.ts               Lo que la carpeta hace público
     ng-package.json        Declara el punto de entrada
@@ -35,9 +35,14 @@ Una sola fuente: los componentes de `projects/rama`. De ahí salen el paquete de
 | `npm run tokens` | Regenera `projects/rama/styles/tokens.css` desde `tokens.ts` |
 | `npm run icons` | Regenera los íconos desde `scripts/figma-icons` |
 | `npm run html` | Regenera `rama.css`, `rama.js` y el ejemplo HTML en `public/rama` |
+| `npm test` | Pruebas de componentes |
+| `npm run revisar` | Todo lo que revisa GitHub en un pull request, salvo la comparación visual |
+| `npm run nuevo-componente -- chip --nivel atomos` | Crea un componente con su prueba, su historia y su lugar en el menú |
+| `npm run nueva-version -- minor` | Sube la versión de la librería y abre su sección en el Changelog |
 
 ## Publicación
 
-Cada cambio en `main` publica la documentación en Vercel y en GitHub Pages.
+- **Documentación:** cada cambio que entra a `main` se publica en Vercel y en GitHub Pages.
+- **Librería:** cuando `main` tiene una versión nueva en `projects/rama/package.json`, GitHub la publica en GitHub Packages como `@medialab-proyectos/rama` y crea la etiqueta `vX.Y.Z`. Cómo instalarla: página **Angular** de la documentación.
 
-Para agregar o cambiar un componente, sigue [CONTRIBUTING.md](CONTRIBUTING.md).
+`main` está protegida: todo entra por pull request y pasa la revisión automática. Para agregar o cambiar un componente, sigue [CONTRIBUTING.md](CONTRIBUTING.md).

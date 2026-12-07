@@ -1,7 +1,7 @@
 import type { Decorator, Preview } from '@storybook/angular-vite';
 import { RamaDocsPage } from './code/code-options';
 import { ramaTheme } from './rama-theme';
-import { themes } from '@pensemos/rama/tokens';
+import { themes } from '@medialab-proyectos/rama/tokens';
 
 const withTheme: Decorator = (story, context) => {
   const theme = context.globals['theme'] ?? 'rama';

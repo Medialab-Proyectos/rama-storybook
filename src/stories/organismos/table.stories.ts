@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaTable, TableColumn, TableLayout, TableRow } from '@pensemos/rama/table';
-import { RamaTableButton } from '@pensemos/rama/table';
-import { RamaTableMobileCard } from '@pensemos/rama/table';
-import { RamaTableMobilePagination } from '@pensemos/rama/table';
-import { RamaButton } from '@pensemos/rama/button';
-import { RamaPercentage } from '@pensemos/rama/table';
-import type { BadgeType } from '@pensemos/rama/badge';
+import { RamaTable, TableColumn, TableLayout, TableRow } from '@medialab-proyectos/rama/table';
+import { RamaTableButton } from '@medialab-proyectos/rama/table';
+import { RamaTableMobileCard } from '@medialab-proyectos/rama/table';
+import { RamaTableMobilePagination } from '@medialab-proyectos/rama/table';
+import { RamaButton } from '@medialab-proyectos/rama/button';
+import { RamaPercentage } from '@medialab-proyectos/rama/table';
+import type { BadgeType } from '@medialab-proyectos/rama/badge';
 import { figma, pick } from '../figma';
 
 const estadoTypes: Record<string, BadgeType> = {

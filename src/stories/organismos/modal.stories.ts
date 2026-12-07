@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaButton } from '@pensemos/rama/button';
-import { RamaModal } from '@pensemos/rama/modal';
-import { RamaTable } from '@pensemos/rama/table';
+import { RamaButton } from '@medialab-proyectos/rama/button';
+import { RamaModal } from '@medialab-proyectos/rama/modal';
+import { RamaTable } from '@medialab-proyectos/rama/table';
 import { FORM_IMPORTS, FORM_OPTIONS, SENTENCIA_FORM } from '../shared/sentencia-form';
 import { figma, pick, lower } from '../figma';
 

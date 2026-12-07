@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, forwardRef, inject, input, model, output, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { RamaSearchTable } from '@pensemos/rama/search-table';
-import { uniqueFieldId } from '@pensemos/rama/input';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { RamaSearchTable } from '@medialab-proyectos/rama/search-table';
+import { uniqueFieldId } from '@medialab-proyectos/rama/input';
 
 export interface DropdownOption {
   value: string;

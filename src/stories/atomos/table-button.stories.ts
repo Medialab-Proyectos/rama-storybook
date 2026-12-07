@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaTableButton } from '@pensemos/rama/table';
+import { RamaTableButton } from '@medialab-proyectos/rama/table';
 import { figma, pick, stateClass, lower } from '../figma';
 
 const meta: Meta = {
