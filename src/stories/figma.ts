@@ -13,7 +13,7 @@ export function figma(props: Record<string, FigmaProp | ReturnType<typeof pick>>
     const variant = Array.isArray(v) ? { initial: v[0], options: v } : typeof v === 'object' ? v as ReturnType<typeof pick> : null;
     args[name] = variant ? variant.initial : v;
     argTypes[name] = {
-      name, table: { category: 'Propiedades de Figma' },
+      name, table: { category: 'Propiedades' },
       control: variant ? { type: variant.options.length > 5 ? 'select' : 'inline-radio' } : typeof v === 'boolean' ? 'boolean' : typeof v === 'number' ? 'number' : 'text',
       ...(variant ? { options: variant.options } : {}),
     };

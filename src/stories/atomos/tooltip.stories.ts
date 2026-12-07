@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { RamaTooltip } from '../../lib/tooltip/tooltip.component';
 import { RamaButton } from '../../lib/button/button.component';
+import { figma } from '../figma';
 
 type Args = RamaTooltip;
 
@@ -15,18 +16,25 @@ const meta: Meta<Args> = {
 };
 export default meta;
 
-export const Playground: StoryObj<Args> = {
-  parameters: { controls: { disable: true } },
-  render: (args) => ({
-    props: args,
+export const Playground: StoryObj<Args> = figma({ Texto: 'Ver detalle', 'Posición': ['top', 'bottom', 'left', 'right'] }, (p) => ({
+    props: { text: p['Texto'], placement: p['Posición'] },
     template: `
-      <div style="padding:40px 64px 8px">
-        <rama-tooltip [text]="text" [placement]="placement" [forceOpen]="forceOpen">
-          <rama-button variant="ghost" leadIcon="eye" [iconOnly]="true" ariaLabel="Ver" />
-        </rama-tooltip>
+      <div class="sb-doc">
+        <p class="sb-lead">El tooltip nombra un botón que solo tiene ícono. Pasa el cursor o llega con <b>Tab</b> a cada botón para verlo; se cierra con <b>Esc</b>. Cambia el texto del primero y la posición de todos en las propiedades de abajo.</p>
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:48px 96px;border:1px dashed var(--rama-border-inset);border-radius:8px">
+          <span style="font:400 14px/16px var(--rama-font);color:var(--rama-text-muted);margin-right:8px">Acciones de la fila:</span>
+          <rama-tooltip [text]="text" [placement]="placement">
+            <rama-button variant="ghost" leadIcon="eye" [iconOnly]="true" [ariaLabel]="text" />
+          </rama-tooltip>
+          <rama-tooltip text="Editar" [placement]="placement">
+            <rama-button variant="ghost" leadIcon="edit-2" [iconOnly]="true" ariaLabel="Editar" />
+          </rama-tooltip>
+          <rama-tooltip text="Eliminar" [placement]="placement">
+            <rama-button variant="ghost" leadIcon="trash-2" [iconOnly]="true" ariaLabel="Eliminar" />
+          </rama-tooltip>
+        </div>
       </div>`,
-  }),
-};
+}));
 
 export const Anatomia: StoryObj<Args> = {
   parameters: { controls: { disable: true } },
