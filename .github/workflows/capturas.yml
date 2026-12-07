@@ -1,0 +1,37 @@
+# Actualiza las capturas de referencia de la comparación visual en una rama.
+# Úsalo cuando un pull request cambia el aspecto a propósito: Actions › Actualizar capturas › Run workflow › elegir la rama.
+# Guarda las capturas en la rama y vuelve a lanzar la revisión.
+name: Actualizar capturas
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  capturas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build-storybook
+      - run: npm run test:visual:actualizar
+      - name: Guardar en la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual
+          git diff --cached --quiet && echo "Sin cambios en las capturas." && exit 0
+          git commit -m "test: actualizar capturas de referencia"
+          git push
+      - name: Volver a lanzar la revisión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run revision.yml --ref "${{ github.ref_name }}"

@@ -153,6 +153,14 @@
             }
           },
           "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/rama/tsconfig.spec.json",
+            "runner": "vitest",
+            "buildTarget": "rama-storybook:build:development"
+          }
         }
       }
     }
