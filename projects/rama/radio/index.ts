@@ -1,2 +1,2 @@
-// Punto de entrada público: @pensemos/rama/radio
+// Punto de entrada público: @medialab-proyectos/rama/radio
 export * from './radio.component';

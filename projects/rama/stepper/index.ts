@@ -1,2 +1,2 @@
-// Punto de entrada público: @pensemos/rama/stepper
+// Punto de entrada público: @medialab-proyectos/rama/stepper
 export * from './stepper.component';

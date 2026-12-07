@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaAlert } from '@pensemos/rama/alert';
+import { RamaAlert } from '@medialab-proyectos/rama/alert';
 import { figma, lower } from '../figma';
 
 const states = ['success', 'information', 'error'];

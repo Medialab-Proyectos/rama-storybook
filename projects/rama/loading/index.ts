@@ -1,2 +1,2 @@
-// Punto de entrada público: @pensemos/rama/loading
+// Punto de entrada público: @medialab-proyectos/rama/loading
 export * from './loading.component';

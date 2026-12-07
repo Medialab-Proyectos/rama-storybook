@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { RamaLoading } from '@pensemos/rama/loading';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { RamaLoading } from '@medialab-proyectos/rama/loading';
 import { uploaderCirclesSvg } from './uploader-circles';
 import { RamaUploadNote } from './upload-note.component';
 

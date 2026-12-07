@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, model, output } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { DEFAULT_HELP, DEFAULT_QUICK_ENTRIES, HelpGroup, QuickEntryGroup } from '@pensemos/rama/sidebar';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { DEFAULT_HELP, DEFAULT_QUICK_ENTRIES, HelpGroup, QuickEntryGroup } from '@medialab-proyectos/rama/sidebar';
 
 export interface TopbarUser { name: string; role: string; initials: string; }
-export type { QuickEntryGroup } from '@pensemos/rama/sidebar';
+export type { QuickEntryGroup } from '@medialab-proyectos/rama/sidebar';
 
 /**
  * Top Bar Rama (Figma: 2 Menu / Sidebar navigator [NEW] · "Top Bar", 59078:16159).

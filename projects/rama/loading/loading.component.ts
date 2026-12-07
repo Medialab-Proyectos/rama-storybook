@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 
 /**
  * Animación de carga Rama (Figma: 6.2 Animaciones · "Animación de carga"). Ícono de 18 px que gira y

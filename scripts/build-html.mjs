@@ -39,7 +39,7 @@ const bundle = await esbuild.build({
     b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: stub, loader: 'js' }));
     b.onResolve({ filter: /rama\/.*\.generated$/ }, a => ({ path: a.path, external: true }));
     // Imports entre componentes por su nombre público.
-    b.onResolve({ filter: /^@pensemos\/rama\// }, a => ({ path: resolve(root, 'projects/rama', a.path.slice('@pensemos/rama/'.length), 'index.ts') }));
+    b.onResolve({ filter: /^@medialab-proyectos\/rama\// }, a => ({ path: resolve(root, 'projects/rama', a.path.slice('@medialab-proyectos/rama/'.length), 'index.ts') }));
   } }],
 });
 globalThis.__rama = [];
@@ -154,7 +154,7 @@ const note = '// Generado por scripts/build-html.mjs — no editar a mano.\n';
 const imports = files.map(f => {
   const src = readFileSync(f, 'utf8');
   const names = [...src.matchAll(/export class (Rama\w+)/g)].map(m => m[1]).filter(n => comps.some(c => c.name === n));
-  return names.length ? { names, path: '@pensemos/rama/' + relative(resolve(root, 'projects/rama'), f).replace(/\\/g, '/').split('/')[0] } : null;
+  return names.length ? { names, path: '@medialab-proyectos/rama/' + relative(resolve(root, 'projects/rama'), f).replace(/\\/g, '/').split('/')[0] } : null;
 }).filter(Boolean);
 // rama-radio va después de su grupo: lo necesita para crearse.
 const order = imports.flatMap(i => i.names).sort((a, b) => Number(a === 'RamaRadio') - Number(b === 'RamaRadio'));

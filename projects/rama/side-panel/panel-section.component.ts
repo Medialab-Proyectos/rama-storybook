@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 
 let nextId = 0;
 

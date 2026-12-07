@@ -1,4 +1,4 @@
-// Punto de entrada público: @pensemos/rama/table
+// Punto de entrada público: @medialab-proyectos/rama/table
 export * from './percentage.component';
 export * from './table-button.component';
 export * from './table-mobile-card.component';

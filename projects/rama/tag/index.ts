@@ -1,2 +1,2 @@
-// Punto de entrada público: @pensemos/rama/tag
+// Punto de entrada público: @medialab-proyectos/rama/tag
 export * from './tag.component';

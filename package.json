@@ -18,7 +18,9 @@
     "test:stories": "node scripts/test-stories.mjs",
     "test:visual": "node scripts/test-visual.mjs",
     "test:visual:actualizar": "node scripts/test-visual.mjs --actualizar",
-    "revisar": "npm run build:lib && npm test && npm run build-storybook && npm run test:stories"
+    "revisar": "node scripts/revisar-version.mjs && npm run build:lib && npm test && npm run build-storybook && npm run test:stories",
+    "nuevo-componente": "node scripts/nuevo-componente.mjs",
+    "nueva-version": "node scripts/nueva-version.mjs"
   },
   "private": true,
   "packageManager": "npm@11.9.0",

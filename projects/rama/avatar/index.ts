@@ -1,2 +1,2 @@
-// Punto de entrada público: @pensemos/rama/avatar
+// Punto de entrada público: @medialab-proyectos/rama/avatar
 export * from './avatar.component';

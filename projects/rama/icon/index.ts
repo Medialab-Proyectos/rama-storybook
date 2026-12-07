@@ -1,4 +1,4 @@
-// Punto de entrada público: @pensemos/rama/icon
+// Punto de entrada público: @medialab-proyectos/rama/icon
 export * from './icon-loader';
 export * from './icon.component';
 export * from './icons';

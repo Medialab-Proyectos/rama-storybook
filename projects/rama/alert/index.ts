@@ -1,2 +1,2 @@
-// Punto de entrada público: @pensemos/rama/alert
+// Punto de entrada público: @medialab-proyectos/rama/alert
 export * from './alert.component';

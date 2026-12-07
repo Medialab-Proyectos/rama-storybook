@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, input, model, output, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { DialogFocus } from '@pensemos/rama/modal';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { DialogFocus } from '@medialab-proyectos/rama/modal';
 
 let nextId = 0;
 

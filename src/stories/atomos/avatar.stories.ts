@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaAvatar } from '@pensemos/rama/avatar';
+import { RamaAvatar } from '@medialab-proyectos/rama/avatar';
 import { figma, pick, lower } from '../figma';
 
 // Imagen de ejemplo abstracta (no es la foto de una persona real).

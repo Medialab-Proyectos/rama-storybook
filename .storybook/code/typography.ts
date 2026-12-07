@@ -1,6 +1,6 @@
 // Bloques de la guía de tipografía (contenido de Figma 1.2 Tipografías; medidas desde los tokens).
 import { createElement as h, Fragment, type ReactNode } from 'react';
-import { fontWeights, letterSpacings, responsiveText, responsiveTextTablet, textStyles } from '@pensemos/rama/tokens';
+import { fontWeights, letterSpacings, responsiveText, responsiveTextTablet, textStyles } from '@medialab-proyectos/rama/tokens';
 import { code, font, nowrap, rules, table } from './guide';
 
 const WEIGHTS: [string, string, string][] = [

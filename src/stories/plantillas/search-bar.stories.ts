@@ -1,16 +1,16 @@
 import { computed, signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaAvatar } from '@pensemos/rama/avatar';
-import { RamaBreadcrumb } from '@pensemos/rama/breadcrumb';
-import { RamaButton } from '@pensemos/rama/button';
-import { RamaButtonGroup } from '@pensemos/rama/button-group';
-import { RamaDatepicker } from '@pensemos/rama/calendar';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { RamaInput } from '@pensemos/rama/input';
-import { RamaTextarea } from '@pensemos/rama/input';
-import { RamaTabs } from '@pensemos/rama/tabs';
-import { RamaTopbar } from '@pensemos/rama/topbar';
+import { RamaAvatar } from '@medialab-proyectos/rama/avatar';
+import { RamaBreadcrumb } from '@medialab-proyectos/rama/breadcrumb';
+import { RamaButton } from '@medialab-proyectos/rama/button';
+import { RamaButtonGroup } from '@medialab-proyectos/rama/button-group';
+import { RamaDatepicker } from '@medialab-proyectos/rama/calendar';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { RamaInput } from '@medialab-proyectos/rama/input';
+import { RamaTextarea } from '@medialab-proyectos/rama/input';
+import { RamaTabs } from '@medialab-proyectos/rama/tabs';
+import { RamaTopbar } from '@medialab-proyectos/rama/topbar';
 
 /**
  * Plantilla "Barra de búsqueda" (Figma 9.2 Search bar · "Editar perfil"): encabezado de página de trabajo

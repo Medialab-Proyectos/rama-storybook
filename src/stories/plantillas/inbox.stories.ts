@@ -1,15 +1,15 @@
 import { computed, signal, type WritableSignal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaAlert } from '@pensemos/rama/alert';
-import { RamaBadge, type BadgeType } from '@pensemos/rama/badge';
-import { RamaCheckbox } from '@pensemos/rama/checkbox';
-import { RamaIcon } from '@pensemos/rama/icon';
-import { RamaTextarea } from '@pensemos/rama/input';
-import { RamaPanelField } from '@pensemos/rama/side-panel';
-import { RamaPanelSection } from '@pensemos/rama/side-panel';
-import { RamaTable, type TableColumn } from '@pensemos/rama/table';
-import { RamaUploaderButton } from '@pensemos/rama/uploader';
+import { RamaAlert } from '@medialab-proyectos/rama/alert';
+import { RamaBadge, type BadgeType } from '@medialab-proyectos/rama/badge';
+import { RamaCheckbox } from '@medialab-proyectos/rama/checkbox';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
+import { RamaTextarea } from '@medialab-proyectos/rama/input';
+import { RamaPanelField } from '@medialab-proyectos/rama/side-panel';
+import { RamaPanelSection } from '@medialab-proyectos/rama/side-panel';
+import { RamaTable, type TableColumn } from '@medialab-proyectos/rama/table';
+import { RamaUploaderButton } from '@medialab-proyectos/rama/uploader';
 import {
   AREAS, FILTER_BAR_STYLES, FILTER_IMPORTS, FILTROS_ENTREGA_REVISAR, FILTROS_NCR, createFilterState, filterBarTemplate,
 } from '../shared/revo-filtros';

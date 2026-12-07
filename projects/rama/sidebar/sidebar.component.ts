@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output, signal } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 import {
   DEFAULT_FOOTER, DEFAULT_HELP, DEFAULT_MODULES, DEFAULT_USER,
   HelpGroup, NavFooterLink, NavLink, NavModule, NavUser,

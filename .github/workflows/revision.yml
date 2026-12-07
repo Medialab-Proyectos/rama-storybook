@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: La versión tiene su sección en el Changelog
+        run: node scripts/revisar-version.mjs
       - name: La librería compila
         run: npm run build:lib
       - name: Pruebas de componentes

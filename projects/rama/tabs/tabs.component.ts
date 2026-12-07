@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, input, model, viewChildren } from '@angular/core';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 
 export interface TabItem { label: string; icon?: string; count?: number; dot?: boolean; disabled?: boolean; }
 export type TabsVariant = 'primary' | 'secondary';

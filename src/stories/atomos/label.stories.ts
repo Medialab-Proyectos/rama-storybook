@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { RamaLabel } from '@pensemos/rama/input';
-import { RamaInput } from '@pensemos/rama/input';
+import { RamaLabel } from '@medialab-proyectos/rama/input';
+import { RamaInput } from '@medialab-proyectos/rama/input';
 import { figma, pick, lower } from '../figma';
 
 const meta: Meta = {

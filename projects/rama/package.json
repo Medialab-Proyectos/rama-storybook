@@ -1,6 +1,6 @@
 {
-  "name": "@pensemos/rama",
-  "version": "0.1.0",
+  "name": "@medialab-proyectos/rama",
+  "version": "1.2.0",
   "description": "Rama, sistema de diseño de Pensemos: componentes Angular.",
   "peerDependencies": {
     "@angular/common": "^21.2.0",
@@ -11,5 +11,14 @@
   "dependencies": {
     "tslib": "^2.3.0"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Medialab-Proyectos/rama-storybook.git",
+    "directory": "projects/rama"
+  },
+  "homepage": "https://rama-storybook.vercel.app",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
 }

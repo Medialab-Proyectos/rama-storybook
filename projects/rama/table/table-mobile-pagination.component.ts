@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { RamaButton } from '@pensemos/rama/button';
-import { RamaIcon } from '@pensemos/rama/icon';
+import { RamaButton } from '@medialab-proyectos/rama/button';
+import { RamaIcon } from '@medialab-proyectos/rama/icon';
 
 /**
  * Barra superior de la tabla en móvil (Figma: 5.1 Tables · "Top pagination mobile", 390×53): botón de agregar,

@@ -1,6 +1,6 @@
 // Guías de espacios, grillas, bordes, sombras, desenfoques e íconos (contenido de Figma 1.3 a 1.8; medidas desde los tokens).
 import { createElement as h, Fragment, type CSSProperties, type ReactNode } from 'react';
-import { blur, borderWidth, radius, shadowBlur, shadows, shadowSpread, spacing } from '@pensemos/rama/tokens';
+import { blur, borderWidth, radius, shadowBlur, shadows, shadowSpread, spacing } from '@medialab-proyectos/rama/tokens';
 import { code, nowrap, rules, table } from './guide';
 
 /* Espacios */

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { FormsModule } from '@angular/forms';
-import { RamaSearchInput, SearchTreeNode } from '@pensemos/rama/search-input';
+import { RamaSearchInput, SearchTreeNode } from '@medialab-proyectos/rama/search-input';
 import { figma, lower, syncOpen } from '../figma';
 
 /** Árbol de áreas REVO en tres niveles: Gerencia (0) → Departamento (1) → Estación / Sección (2). */
