@@ -9,7 +9,7 @@ const FILES: [string, string, string][] = [
   ['rama-html.zip', 'Descargar todo (.zip)', 'CSS, JavaScript y página de ejemplo.'],
   ['rama.js', 'rama.js', 'La librería: todas las etiquetas <rama-*> con su comportamiento.'],
   ['rama.css', 'rama.css', 'Tokens, tipografía y clases de cada componente.'],
-  ['ejemplo.html', 'Página de ejemplo', 'Un formulario completo en HTML, sin Angular.'],
+  ['ejemplo.html', 'Página de ejemplo', 'Un formulario completo en HTML.'],
 ];
 
 export function Downloads(): ReactNode {

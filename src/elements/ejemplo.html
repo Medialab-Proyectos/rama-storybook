@@ -9,6 +9,7 @@
   <script type="module" src="rama.js"></script>
   <style>
     body { margin: 0; padding: 32px; font-family: var(--rama-font); color: var(--rama-text-default-black); }
+    #aviso { max-width: 480px; margin-top: 24px; }
     form { display: grid; gap: 24px; max-width: 480px; }
     .fila { display: flex; gap: 12px; }
   </style>
@@ -31,17 +32,19 @@
     <rama-button modal-footer variant="outlined" size="xs" id="no">Volver</rama-button>
     <rama-button modal-footer size="xs" id="si">Guardar</rama-button>
   </rama-modal>
-  <pre id="salida" aria-live="polite"></pre>
+  <div id="aviso" role="status" hidden>
+    <rama-alert state="success" variant="compact" title="Ronda guardada">La ronda quedó registrada.</rama-alert>
+  </div>
 
   <script>
     const $ = id => document.getElementById(id);
     $('area').options = [{ value: 'a1', label: 'Área 1' }, { value: 'a2', label: 'Área 2' }];
+    document.querySelector('#aviso rama-alert').addEventListener('closed', () => { $('aviso').hidden = true; });
     $('guardar').addEventListener('click', () => { $('confirmar').open = true; });
     $('no').addEventListener('click', () => { $('confirmar').open = false; });
     $('si').addEventListener('click', () => {
       $('confirmar').open = false;
-      const datos = Object.fromEntries(new FormData($('ronda')));
-      $('salida').textContent = JSON.stringify(datos, null, 2);
+      $('aviso').hidden = false;
     });
   </script>
 </body>
