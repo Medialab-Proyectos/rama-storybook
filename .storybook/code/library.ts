@@ -6,9 +6,9 @@ const kebab = (s: string) => s.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
 const n = (x: number, one: string, many: string) => `${x} ${x === 1 ? one : many}`;
 const asset = (f: string) => new URL(`rama/${f}`, document.baseURI).href;
 const FILES: [string, string, string][] = [
-  ['rama-html.zip', 'Descargar todo (.zip)', 'CSS, JavaScript y página de ejemplo.'],
-  ['rama.js', 'rama.js', 'La librería: todas las etiquetas <rama-*> con su comportamiento.'],
-  ['rama.css', 'rama.css', 'Tokens, tipografía y clases de cada componente.'],
+  ['rama-html.zip', 'Descargar todo (.zip)', 'Carpetas por componente (como en Angular), rama.css, rama.js y página de ejemplo.'],
+  ['rama.js', 'rama.js', 'El núcleo: activa las etiquetas <rama-*> y carga solo los componentes que la página usa.'],
+  ['rama.css', 'rama.css', 'Todo el CSS en un archivo: tokens, tipografía y clases de cada componente.'],
   ['ejemplo.html', 'Página de ejemplo', 'Un formulario completo en HTML.'],
 ];
 

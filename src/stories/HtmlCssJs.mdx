@@ -13,7 +13,7 @@ Los componentes se pueden usar en Angular o en cualquier página HTML. Los dos s
   <thead><tr><th>Opción</th><th>Cuándo</th><th>Qué necesitas</th></tr></thead>
   <tbody>
     <tr><td><b>Angular</b></td><td>El proyecto es Angular.</td><td>Importar el componente.</td></tr>
-    <tr><td><b>HTML + CSS</b></td><td>Solo necesitas la parte visual, o ya tienes tu propio JavaScript.</td><td><code>rama.css</code></td></tr>
+    <tr><td><b>HTML + CSS</b></td><td>Solo necesitas la parte visual, o ya tienes tu propio JavaScript.</td><td><code>rama.css</code>, o solo las hojas que uses (ver <a href="#estructura-de-los-archivos">Estructura de los archivos</a>)</td></tr>
     <tr><td><b>JavaScript</b></td><td>Necesitas el componente funcionando: calendario, tabla, modal, autocompletar, cargar archivos.</td><td><code>rama.css</code> y <code>rama.js</code></td></tr>
   </tbody>
 </table>
@@ -27,6 +27,42 @@ O descárgalos y sírvelos desde tu proyecto:
 <Downloads />
 
 `rama.js` es un módulo: la página debe abrirse desde un servidor (no con doble clic sobre el archivo).
+
+### Estructura de los archivos
+
+El .zip está organizado igual que la librería de Angular: una carpeta por componente, y los tokens y estilos aparte. `button/` aquí es `@medialab-proyectos/rama/button` en Angular.
+
+```text
+rama/
+├── tokens/tokens.css          colores, espacios, radios y sombras (temas Rama y Ecopetrol)
+├── styles/
+│   ├── typography.css         tipografía
+│   ├── utilities.css          utilidades (.rama-scroll…)
+│   └── base.css               fuente Inter y reglas base de los componentes
+├── button/
+│   ├── button.css             estilos del componente
+│   └── button.js              comportamiento del componente
+├── modal/  autocomplete/  calendar/  …   una carpeta por componente, igual que button/
+├── nucleo/                    código compartido por los componentes
+├── iconos/                    íconos que se cargan al usarse
+├── rama.css                   todo el CSS en un solo archivo
+├── rama.js                    el núcleo: carga solo las carpetas que la página usa
+└── ejemplo.html
+```
+
+**JavaScript:** enlaza solo `rama.js`. Busca en la página las etiquetas `<rama-*>` y descarga la carpeta de cada una; las que se agregan después (por ejemplo con `innerHTML`) se cargan al aparecer. Una página con un botón y un modal no descarga la tabla ni el calendario. Cuando terminan de cargar las etiquetas de la página, el documento emite el evento `rama:ready`.
+
+**CSS:** `rama.css` trae todo. Si prefieres cargar solo lo que usas, enlaza primero los tokens, la tipografía y la base, y después la hoja de cada componente. Cada hoja ya importa las de los componentes que lleva por dentro (por ejemplo, `autocomplete.css` importa la del campo, la lista y las etiquetas):
+
+```html
+<link rel="stylesheet" href="rama/tokens/tokens.css">
+<link rel="stylesheet" href="rama/styles/typography.css">
+<link rel="stylesheet" href="rama/styles/base.css">
+<link rel="stylesheet" href="rama/button/button.css">
+<link rel="stylesheet" href="rama/modal/modal.css">
+```
+
+Todos los archivos se generan desde los componentes de Angular: no se editan a mano. Si cambias algo, cámbialo en el componente y vuelve a generar.
 
 ## 2. Copiar el código
 

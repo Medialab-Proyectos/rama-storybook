@@ -3,6 +3,9 @@ import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
 
 /** Piezas que dibuja Angular dentro de un componente (p. ej. el ícono de un botón): ya funcionan, no se vuelven a crear. */
 const inner = new WeakSet<Element>();
+/** Etiqueta dibujada por Angular dentro de otro componente: no necesita su carpeta. */
+export function isInner(el: Element): boolean { return inner.has(el); }
+
 export function markInnerElements(app: ApplicationRef): void {
   const factory = app.injector.get(RendererFactory2);
   const create = factory.createRenderer.bind(factory);
@@ -204,7 +207,7 @@ export function defineRamaElement(component: Type<unknown>, app: ApplicationRef)
 }
 
 const registered = new Set<string>();
-/** Registra primero todos los nombres: un contenedor debe reconocer a sus hijas aunque aún no estén definidas. */
-export function registerNames(list: Type<unknown>[]): void {
-  for (const c of list) registered.add(reflectComponentType(c)!.selector);
+/** Registra primero todos los nombres: un contenedor debe reconocer a sus hijas aunque aún no estén definidas (cada carpeta se carga aparte). */
+export function registerSelectors(list: string[]): void {
+  for (const s of list) registered.add(s);
 }
