@@ -78,6 +78,14 @@ Descarga **diferencias-visuales** en la ejecución que falló (Actions › la ej
 
 Las capturas se generan siempre en GitHub (Linux): en Windows o macOS la letra se dibuja con diferencias mínimas, por eso `npm run test:visual` en tu equipo puede fallar aunque no hayas cambiado nada.
 
+### Pruebas de componentes
+
+Cada componente con comportamiento (abrir, cerrar, elegir, validar, teclado, foco) tiene su archivo `*.component.spec.ts` junto al componente. Prueba lo que hace la persona y lo que recibe la página, no los detalles internos: «Escape cierra el modal y emite `closed`», «el formulario recibe el valor elegido», «el foco vuelve al botón que abrió el panel». Un componente nuevo entra con sus pruebas (`npm run nuevo-componente` ya crea el archivo).
+
+Las pruebas corren en jsdom, que no calcula el diseño: no hay `offsetParent` ni `scrollIntoView`. Si el componente los usa, simúlalos en la prueba como en `modal.component.spec.ts` y `autocomplete.component.spec.ts`.
+
+**En Windows**, si `npm test` falla en todos los archivos con *Vitest failed to find the runner*, la terminal está en `c:\…` con minúscula. Abre la carpeta del proyecto con `C:\…` (mayúscula) y vuelve a correrlo.
+
 ### Accesibilidad
 
 `tests/a11y-pendientes.json` lista los problemas que ya existían (sobre todo contraste de colores). La revisión solo falla por problemas nuevos. Cuando arregles uno, quítalo de la lista; no agregues nuevos.
