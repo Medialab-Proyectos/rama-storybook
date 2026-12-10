@@ -16,24 +16,69 @@ Rama es una librería de Angular: `@medialab-proyectos/rama`. Cada componente se
 
 ## 1. Instalar
 
-El paquete está en GitHub Packages, el registro de paquetes de GitHub. Para instalarlo hace falta una cuenta de GitHub con acceso a la organización **Medialab-Proyectos** y un token.
+El paquete está en GitHub Packages, el registro de paquetes de GitHub. Para instalarlo hace falta una cuenta de GitHub con acceso a la organización **Medialab-Proyectos** y un token. GitHub Packages siempre pide token para instalar, aunque el paquete sea visible.
 
-**1.1 Crear el token** (una sola vez por persona): en GitHub, *Settings › Developer settings › Personal access tokens › Tokens (classic) › Generate new token*, con el permiso `read:packages`. Guárdalo en una variable de entorno llamada `GITHUB_TOKEN`; nunca lo escribas dentro del proyecto.
+**1.1 Crear el token** (una sola vez por persona): en GitHub, *Settings › Developer settings › Personal access tokens › Tokens (classic) › Generate new token*, con el permiso `read:packages`. Tiene que ser *classic*: los tokens *fine-grained* no sirven para instalar paquetes de npm desde GitHub. Ponle una fecha de vencimiento y anótala para renovarlo.
 
-**1.2 Indicar el registro**: crea un archivo `.npmrc` en la raíz del proyecto:
+**1.2 Guardar el token en tu equipo**, en una variable de entorno llamada `GITHUB_TOKEN`. Nunca lo escribas dentro del proyecto.
+
+<table className="sb-table">
+  <thead><tr><th>Sistema</th><th>Comando (una sola vez)</th><th>Después</th></tr></thead>
+  <tbody>
+    <tr><td>Windows</td><td><code>setx GITHUB_TOKEN "ghp_tu_token"</code></td><td>Cierra y vuelve a abrir la terminal y el editor.</td></tr>
+    <tr><td>macOS</td><td><code>echo 'export GITHUB_TOKEN=ghp_tu_token' &gt;&gt; ~/.zshrc</code></td><td>Abre una terminal nueva.</td></tr>
+    <tr><td>Linux</td><td><code>echo 'export GITHUB_TOKEN=ghp_tu_token' &gt;&gt; ~/.bashrc</code></td><td>Abre una terminal nueva.</td></tr>
+  </tbody>
+</table>
+
+**1.3 Indicar el registro**: crea un archivo `.npmrc` en la raíz del proyecto:
 
 ```text
 @medialab-proyectos:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
-**1.3 Instalar:**
+Este archivo **sí** se sube al repositorio del proyecto: no tiene el token, solo el nombre de la variable. Así cada persona del equipo usa el suyo.
+
+**1.4 Instalar y comprobar:**
 
 ```bash
 npm install @medialab-proyectos/rama
+npm ls @medialab-proyectos/rama
 ```
 
-En la integración continua del proyecto (GitHub Actions u otra) se usa el mismo `.npmrc` con un token que tenga `read:packages`.
+El segundo comando muestra la versión instalada, por ejemplo `@medialab-proyectos/rama@1.2.0`.
+
+### En la integración continua
+
+El servidor que compila el proyecto también necesita el token. En GitHub Actions:
+
+```yaml
+- uses: actions/setup-node@v4
+  with:
+    node-version: 24
+    registry-url: https://npm.pkg.github.com
+    scope: '@medialab-proyectos'
+- run: npm ci
+  env:
+    NODE_AUTH_TOKEN: ${{ secrets.RAMA_PACKAGES_TOKEN }}
+```
+
+`RAMA_PACKAGES_TOKEN` es un secreto del repositorio (*Settings › Secrets and variables › Actions*) con un token *classic* con `read:packages`. Si el repositorio es de la organización Medialab-Proyectos, también sirve `secrets.GITHUB_TOKEN`, siempre que el paquete le dé acceso (en el paquete: *Package settings › Manage Actions access*).
+
+En otros servidores (Azure DevOps, Vercel, Docker, etc.) basta con crear la variable de entorno `GITHUB_TOKEN` con ese token: el `.npmrc` del proyecto la lee.
+
+### Si la instalación falla
+
+<table className="sb-table">
+  <thead><tr><th>Error</th><th>Qué pasa</th><th>Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td><code>401 Unauthorized</code></td><td>npm no encuentra el token, o venció.</td><td>Revisa que la variable exista en esa terminal (<code>echo %GITHUB_TOKEN%</code> en Windows, <code>echo $GITHUB_TOKEN</code> en macOS/Linux). Si está vacía, repite el paso 1.2 y abre una terminal nueva. Si venció, crea otro token.</td></tr>
+    <tr><td><code>403 Forbidden</code></td><td>El token no tiene permiso.</td><td>Crea el token con <code>read:packages</code> y confirma que tu cuenta está en la organización Medialab-Proyectos.</td></tr>
+    <tr><td><code>404 Not Found</code> (en registry.npmjs.org)</td><td>npm buscó el paquete en el registro público.</td><td>Falta el <code>.npmrc</code>, no está en la raíz del proyecto o le falta la primera línea.</td></tr>
+    <tr><td><code>ERESOLVE</code> con <code>@angular/core</code></td><td>El proyecto usa una versión de Angular anterior a la 21.</td><td>Actualiza Angular o usa la versión <strong>HTML, CSS y JavaScript</strong>.</td></tr>
+  </tbody>
+</table>
 
 ### Versiones
 
@@ -49,6 +94,13 @@ Cada versión publicada tiene su sección en **Changelog**. Las versiones siguen
 </table>
 
 Con `"@medialab-proyectos/rama": "^1.2.0"` en `package.json`, `npm update` trae las correcciones y lo nuevo, pero nunca una versión mayor.
+
+Antes de actualizar, lee en **Changelog** qué trae la versión nueva:
+
+```bash
+npm update @medialab-proyectos/rama          # correcciones y novedades de la misma versión mayor
+npm install @medialab-proyectos/rama@latest  # salto de versión mayor: revisa el Changelog antes
+```
 
 ## 2. Agregar los estilos
 
