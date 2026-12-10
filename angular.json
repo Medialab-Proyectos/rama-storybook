@@ -84,6 +84,7 @@
                 "browser": ""
               },
               "outputHashing": "none",
+              "namedChunks": true,
               "assets": [],
               "styles": [],
               "optimization": true,

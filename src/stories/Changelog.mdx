@@ -7,6 +7,19 @@ import { Inventory, Kind, To } from '../../.storybook/code/changelog';
 
 Qué cambia en cada versión del sistema de diseño Rama, en Figma y en código. La versión más reciente va arriba.
 
+## Versión 1.3.0
+
+10 dic 2026
+
+<table className="sb-table">
+  <thead><tr><th scope="col">Tipo</th><th scope="col">Dónde</th><th scope="col">Qué cambia</th></tr></thead>
+  <tbody>
+    <tr><td><Kind t="Cambia" /></td><td><a href="./?path=/docs/html-css-y-javascript--docs" target="_top">HTML, CSS y JavaScript</a></td><td>El .zip tiene la misma estructura que la librería de Angular: <code>tokens/</code>, <code>styles/</code> y una carpeta por componente con su <code>.css</code> y su <code>.js</code>. <code>rama.js</code> pasa de 574 kB a 8 kB: carga solo los componentes que la página usa. <code>rama.css</code> sigue trayendo todo. Las páginas que ya usan <code>rama.js</code> y <code>rama.css</code> no cambian.</td></tr>
+    <tr><td><Kind t="Nuevo" /></td><td><a href="./?path=/docs/angular--docs" target="_top">Angular</a></td><td>Guía de instalación completa: token por sistema operativo, integración continua y errores frecuentes.</td></tr>
+    <tr><td><Kind t="Nuevo" /></td><td><To c="Organismos/Modal y PopUp" />, <To c="Organismos/Autocomplete" />, <To c="Organismos/Datepicker" />, <To c="Organismos/Panel lateral" />, <To c="Organismos/Uploader de documentos" /></td><td>Pruebas automáticas de su comportamiento: foco, teclado, cierre, formularios y validaciones.</td></tr>
+  </tbody>
+</table>
+
 ## Versión 1.2.0
 
 7 dic 2026

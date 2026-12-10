@@ -1,8 +1,12 @@
-// Genera la versión HTML/CSS/JS de la librería a partir de los componentes Angular (única fuente):
-//  - public/rama/rama.css  tokens, tipografía y estilos de cada componente con clases .rama-<componente>__<parte>
-//  - public/rama/rama.js   etiquetas <rama-*> listas para cualquier página (compila src/elements con Angular)
-//  - public/rama/rama-html.zip  todo lo anterior y una página de ejemplo
-//  - src/elements/*.generated.*  registro de componentes y manifiesto que usa Storybook (pestañas HTML y CSS)
+// Genera la versión HTML/CSS/JS de la librería a partir de los componentes Angular (única fuente),
+// con la misma división que el paquete de Angular (@medialab-proyectos/rama/<carpeta>):
+//  - public/rama/rama.css            todo junto: tokens, tipografía y estilos de cada componente (.rama-<componente>__<parte>)
+//  - public/rama/tokens/, styles/    tokens, tipografía, utilidades y base por separado
+//  - public/rama/<carpeta>/          <carpeta>.css y <carpeta>.js de cada punto de entrada (button, modal…)
+//  - public/rama/rama.js             núcleo: carga solo las carpetas de las etiquetas <rama-*> que hay en la página
+//  - public/rama/nucleo/, iconos/    código compartido e íconos que se cargan al usarse
+//  - public/rama/rama-html.zip       todo lo anterior y una página de ejemplo
+//  - src/elements/*.generated.*, src/elements/carpetas/  registro por carpeta y manifiesto que usa Storybook (pestañas HTML y CSS)
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -156,13 +160,25 @@ const imports = files.map(f => {
   const names = [...src.matchAll(/export class (Rama\w+)/g)].map(m => m[1]).filter(n => comps.some(c => c.name === n));
   return names.length ? { names, path: '@medialab-proyectos/rama/' + relative(resolve(root, 'projects/rama'), f).replace(/\\/g, '/').split('/')[0] } : null;
 }).filter(Boolean);
-// rama-radio va después de su grupo: lo necesita para crearse.
-const order = imports.flatMap(i => i.names).sort((a, b) => Number(a === 'RamaRadio') - Number(b === 'RamaRadio'));
-writeFileSync(resolve(gen, 'components.generated.ts'), note + imports.map(i => `import { ${i.names.join(', ')} } from '${i.path}';`).join('\n') + `\n\nexport const components = [\n  ${order.join(',\n  ')},\n];\n`);
+// Una carpeta por punto de entrada de Angular (button, modal…): rama.js carga solo las que la página usa.
+const folders = new Map();
+for (const i of imports) { const k = i.path.split('/').pop(); folders.set(k, { path: i.path, names: [...(folders.get(k)?.names ?? []), ...i.names] }); }
+const selectorOf = n => comps.find(c => c.name === n).selector;
+const folderGen = resolve(gen, 'carpetas');
+rmSync(folderGen, { recursive: true, force: true });
+mkdirSync(folderGen, { recursive: true });
+for (const [k, { path, names }] of folders) {
+  // rama-radio va después de su grupo: lo necesita para crearse.
+  const order = [...names].sort((a, b) => Number(a === 'RamaRadio') - Number(b === 'RamaRadio'));
+  writeFileSync(resolve(folderGen, k + '.ts'), note + `import { ${names.join(', ')} } from '${path}';\n\nexport const components = [${order.join(', ')}];\n`);
+}
+writeFileSync(resolve(gen, 'carpetas.generated.ts'), note + `import type { Type } from '@angular/core';\n\nexport type Carpeta = () => Promise<{ components: Type<unknown>[] }>;\n\n`
+  + `const carpeta: Record<string, Carpeta> = {\n${[...folders.keys()].map(k => `  ${JSON.stringify(k)}: () => import('./carpetas/${k}'),`).join('\n')}\n};\n\n`
+  + `/** Carpeta de cada etiqueta. */\nexport const carpetaDe: Record<string, Carpeta> = {\n${[...folders].flatMap(([k, f]) => f.names.map(n => `  '${selectorOf(n)}': carpeta[${JSON.stringify(k)}],`)).join('\n')}\n};\n`);
 writeFileSync(resolve(gen, 'manifest.generated.ts'), note + `export interface HtmlComponent { classes: string[]; host: string[]; tags: string[]; css: string; api: { inputs: { name: string; type: string; def: string; required: boolean; doc: string }[]; outputs: { name: string; type: string; doc: string }[]; slots: string[]; form: boolean }; }\nexport const manifest: Record<string, HtmlComponent> = ${JSON.stringify(
   Object.fromEntries(comps.map(c => [c.selector, { classes: [...c.classes], host: [...c.host], tags: [...c.tags], css: c.out, api: apiOf[c.selector] }])), null, 1)};\n`);
 
-// 4. rama.css
+// 4. CSS: rama.css con todo y, con la misma división que Angular, tokens/, styles/ y una hoja por carpeta.
 const read = f => readFileSync(resolve(root, 'projects/rama/styles', f), 'utf8').trim();
 const font = readFileSync(resolve(root, 'src/styles.scss'), 'utf8').match(/@import url\([^)]*googleapis[^)]*\);/)?.[0] ?? '';
 const scope = `[class^="rama-"], [class*=" rama-"], ${[...selectors].join(', ')}`;
@@ -171,24 +187,55 @@ const base = `:where(${scope}), :where(${scope}) :where(*, *::before, *::after) 
 :where(${[...selectors].flatMap(s => [s, '.' + s]).join(', ')}) { font-family: var(--rama-font); }
 :where(${scope}) :where(button, input, select, textarea) { font-family: inherit; }
 :where(${scope}):focus-visible { outline: 2px solid var(--rama-primary-400); outline-offset: 2px; }`;
+const head = '/* Rama · Sistema de diseño. Generado desde los componentes: no editar a mano. */';
 // El contenedor puede ser <div> o <span>: sin display propio se comporta como la etiqueta de Angular (inline).
-const css = [font, '/* Rama · Sistema de diseño. Generado desde los componentes: no editar a mano. */', read('tokens.css').replace(/^\/\*.*?\*\/\s*/, ''), read('typography.css'), read('utilities.css'), '/* Base (solo dentro de Rama: no afecta el resto de la página) */', base,
-  ...comps.filter(c => c.out || true).map(c => `/* ---------- ${c.selector} ---------- */\n:where(.${c.selector}) { display: inline; }\n${c.out}`)].join('\n\n') + '\n';
+const block = c => `/* ---------- ${c.selector} ---------- */\n:where(.${c.selector}) { display: inline; }\n${c.out}`;
+const baseCss = '/* Base (solo dentro de Rama: no afecta el resto de la página) */\n' + base;
+const css = [font, head, read('tokens.css').replace(/^\/\*.*?\*\/\s*/, ''), read('typography.css'), read('utilities.css'), baseCss, ...comps.map(block)].join('\n\n') + '\n';
 postcss.parse(css);
-mkdirSync(out, { recursive: true });
-writeFileSync(resolve(out, 'rama.css'), css);
+const jsToo = !process.argv.includes('--css-only');
+// Sin --css-only se rehace la carpeta completa (quedan fuera archivos de versiones anteriores).
+if (jsToo) rmSync(out, { recursive: true, force: true });
+const put = (f, text) => { mkdirSync(dirname(resolve(out, f)), { recursive: true }); writeFileSync(resolve(out, f), text); };
+put('rama.css', css);
+put('tokens/tokens.css', read('tokens.css') + '\n');
+put('styles/typography.css', read('typography.css') + '\n');
+put('styles/utilities.css', read('utilities.css') + '\n');
+put('styles/base.css', [font, head, baseCss].filter(Boolean).join('\n\n') + '\n');
+// Carpetas que usa cada carpeta (sus imports de @medialab-proyectos/rama/<x>): su hoja las importa.
+const usesOf = k => [...new Set(walk(resolve(root, 'projects/rama', k)).filter(f => f.endsWith('.ts') && !f.endsWith('.spec.ts'))
+  .flatMap(f => [...readFileSync(f, 'utf8').matchAll(/from '@medialab-proyectos\/rama\/([\w-]+)'/g)].map(m => m[1])))].filter(d => d !== k && folders.has(d)).sort();
+for (const [k, { names }] of folders) {
+  const own = comps.filter(c => names.includes(c.name));
+  const uses = usesOf(k);
+  put(`${k}/${k}.css`, [`/* Rama · ${k}. Generado desde los componentes: no editar a mano. Necesita tokens/tokens.css y styles/base.css. */`,
+    ...uses.map(d => `@import url("../${d}/${d}.css");`), '', ...own.map(block)].join('\n') + '\n');
+}
 
-// 5. rama.js
-if (!process.argv.includes('--css-only')) {
+// 5. JavaScript: rama.js es el núcleo (carga solo las carpetas de las etiquetas que hay en la página),
+//    <carpeta>/<carpeta>.js los componentes, nucleo/ el código compartido e iconos/ los íconos que se cargan al usarse.
+if (jsToo) {
   execSync('npx ng build rama-storybook --configuration elements', { cwd: root, stdio: 'inherit', shell: true });
   const built = resolve(root, 'dist/elements');
-  for (const f of readdirSync(out)) if (f.endsWith('.js')) rmSync(resolve(out, f));
-  for (const f of readdirSync(built)) if (f.endsWith('.js')) writeFileSync(resolve(out, f === 'main.js' ? 'rama.js' : f), readFileSync(resolve(built, f)));
-  for (const f of readdirSync(out)) if (f.endsWith('.js')) {
-    const p = resolve(out, f); writeFileSync(p, readFileSync(p, 'utf8').replaceAll('"./main.js"', '"./rama.js"'));
+  const dest = {};
+  for (const f of readdirSync(built).filter(f => f.endsWith('.js'))) {
+    const m = f.match(/^(.+?)(\.generated)?-[A-Z0-9]{8}\.js$/);
+    dest[f] = f === 'main.js' ? 'rama.js' : m?.[2] ? `iconos/${m[1]}.js` : m && folders.has(m[1]) ? `${m[1]}/${m[1]}.js` : `nucleo/${f}`;
   }
+  const taken = Object.values(dest);
+  if (new Set(taken).size !== taken.length) throw new Error('Dos archivos de JavaScript irían al mismo lugar: ' + taken.join(', '));
+  for (const [f, to] of Object.entries(dest)) {
+    const from = dirname(to);
+    const text = readFileSync(resolve(built, f), 'utf8').replace(/"\.\/([\w.-]+\.js)"/g, (all, ref) => {
+      if (!dest[ref]) throw new Error(`${f} usa ${ref}, que no salió en la compilación.`);
+      const rel = relative(from, dest[ref]).replace(/\\/g, '/');
+      return JSON.stringify(rel.startsWith('.') ? rel : './' + rel);
+    });
+    put(to, text);
+  }
+  for (const k of folders.keys()) if (!existsSync(resolve(out, k, k + '.js'))) throw new Error(`La carpeta ${k} no tiene su JavaScript.`);
 }
-writeFileSync(resolve(out, 'ejemplo.html'), readFileSync(resolve(root, 'src/elements/ejemplo.html')));
+put('ejemplo.html', readFileSync(resolve(root, 'src/elements/ejemplo.html')));
 
 // 6. ZIP
 const entries = walk(out).filter(f => !f.endsWith('.zip'));
